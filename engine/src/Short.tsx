@@ -1,4 +1,5 @@
 import React from 'react';
+import {Character} from './Character';
 import {AbsoluteFill, Audio, Sequence, staticFile, useCurrentFrame, useVideoConfig, interpolate, spring} from 'remotion';
 
 const RED = '#E0533D', INK = '#1d1b19';
@@ -48,7 +49,7 @@ const Captions: React.FC<{text: string; dur: number}> = ({text, dur}) => {
   let cur = starts.findIndex((s, i) => f >= s && (i === words.length - 1 || f < starts[i + 1])); if (cur < 0) cur = 0;
   const chunk = Math.floor(cur / 3) * 3; const shown = words.slice(chunk, chunk + 3);
   return (
-    <div style={{position: 'absolute', bottom: 300, left: 60, right: 60, textAlign: 'center'}}>
+    <div style={{position: 'absolute', bottom: 680, left: 60, right: 60, textAlign: 'center'}}>
       {shown.map((w, i) => {
         const on = chunk + i === cur;
         return <span key={chunk + i} style={{display: 'inline-block', margin: '0 12px', fontFamily: 'Inter', fontWeight: 900, fontSize: 84, textTransform: 'uppercase',
@@ -67,12 +68,12 @@ const Visual: React.FC<{v: any; dur: number}> = ({v, dur}) => {
   const f = useCurrentFrame(); const {fps} = useVideoConfig();
   const p = ease(f, fps, 6, 10);
   const bob = Math.sin(f / 9) * 10;
-  const wrap: React.CSSProperties = {position: 'absolute', top: 520, left: 0, right: 0, height: 800, display: 'flex', alignItems: 'center', justifyContent: 'center'};
+  const wrap: React.CSSProperties = {position: 'absolute', top: 440, left: 0, right: 0, height: 600, display: 'flex', alignItems: 'center', justifyContent: 'center'};
   if (v.type === 'emoji') {
     return <div style={wrap}>
-      <div style={{fontSize: 360, transform: `scale(${p}) translateY(${bob}px) rotate(${Math.sin(f / 14) * 5}deg)`, filter: 'drop-shadow(0 30px 30px rgba(0,0,0,0.25))'}}>{v.emoji}</div>
+      <div style={{fontSize: 300, transform: `scale(${p}) translateY(${bob}px) rotate(${Math.sin(f / 14) * 5}deg)`, filter: 'drop-shadow(0 30px 30px rgba(0,0,0,0.25))'}}>{v.emoji}</div>
       {(v.side || []).map((e: string, i: number) => { const q = ease(f, fps, 14 + i * 6, 9); const ang = (i / (v.side.length)) * Math.PI * 2 + f / 60;
-        return <div key={i} style={{position: 'absolute', fontSize: 130, left: 540 + Math.cos(ang) * 340 - 65, top: 410 + Math.sin(ang) * 300 - 65, transform: `scale(${q})`}}>{e}</div>; })}
+        return <div key={i} style={{position: 'absolute', fontSize: 130, left: 540 + Math.cos(ang) * 340 - 65, top: 320 + Math.sin(ang) * 250 - 65, transform: `scale(${q})`}}>{e}</div>; })}
       {v.badge && <div style={{position: 'absolute', bottom: 40, transform: `rotate(-4deg) scale(${ease(f, fps, 20, 8)})`, background: '#F6D84A', border: `4px solid ${INK}`, padding: '18px 40px', fontFamily: 'Charter, DejaVu Serif', fontStyle: 'italic', fontSize: 72, color: INK, boxShadow: '0 12px 0 rgba(0,0,0,0.15)'}}>{v.badge}</div>}
     </div>;
   }
@@ -106,6 +107,7 @@ const Visual: React.FC<{v: any; dur: number}> = ({v, dur}) => {
   return null;
 };
 
+const POSE_CYCLE: any[] = ['wave','point','open','think','shrug','point','open','cross'];
 export const Short: React.FC<{spec: any}> = ({spec}) => {
   const {fps} = useVideoConfig();
   let start = 0;
@@ -121,6 +123,7 @@ export const Short: React.FC<{spec: any}> = ({spec}) => {
             <Kicker text={`// ${String(i + 1).padStart(2, '0')} · ${sc.kicker}`} />
             <Headline text={sc.headline} />
             <Visual v={sc.visual} dur={d} />
+            <Character pose={sc.pose || POSE_CYCLE[i % POSE_CYCLE.length]} prevPose={i ? (spec.scenes[i-1].pose || POSE_CYCLE[(i-1) % POSE_CYCLE.length]) : 'wave'} env={(spec.envs || [])[i] || []} />
             <Captions text={sc.vo} dur={d} />
             <Audio src={staticFile(`${spec.audioDir}/s${i}.wav`)} />
           </SceneWrap>

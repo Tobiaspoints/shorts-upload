@@ -1,6 +1,6 @@
 # Daily "What if...?" Shorts runbook (channel shorts.9)
 
-Goal: 3 new, unique 30-40s "What if...?" shorts per day, scheduled 12:00, 16:00, 20:00 UK.
+Goal: 3 new, unique 30-40s "What if...?" shorts per day, scheduled 12:00, 16:00, 20:00 UK. Voice am_echo speed 1.15. Presenter Milo (engine/src/Character.tsx), give each scene a "pose": wave|point|open|shrug|think|cross.
 
 1. Pick 3 new titles not in titles.txt. Varied topics (space, body, earth, animals, history, tech, money). Original script, real facts, a twist, end "Follow for a new what if every day."
 2. Write jobs/<slug>.json (see jobs/moon.json): 7-9 scenes, ~4-5s each, visuals: emoji | stat | bars | cta. Headline accent word wrapped in *stars*. Total 30-40s.
