@@ -41,7 +41,7 @@ export const Character: React.FC<{pose: Pose; env: number[]; prevPose?: Pose}> =
   const brow = mix(a.brow, b.brow) * 10 + amp * 6;
   const enter = interpolate(t, [0, 1], [0, 1]);
   return (
-    <svg width={580} height={674} viewBox="0 0 400 465" style={{position: 'absolute', bottom: -40, right: 150, overflow: 'visible', filter: 'drop-shadow(0 20px 25px rgba(0,0,0,0.25))'}}>
+    <svg width={580} height={674} viewBox="0 0 400 465" style={{position: 'absolute', bottom: -40, right: 150, overflow: 'visible'}}>
       <g transform={`translate(0 ${bob})`}>
         {/* body */}
         <path d="M70 465 C70 330 120 290 200 290 C280 290 330 330 330 465 Z" fill={HOOD} stroke={INK} strokeWidth={6} />

@@ -74,16 +74,16 @@ const Visual: React.FC<{v: any; dur: number}> = ({v, dur}) => {
       <div style={{fontSize: 300, transform: `scale(${p}) translateY(${bob}px) rotate(${Math.sin(f / 14) * 5}deg)`, filter: 'drop-shadow(0 30px 30px rgba(0,0,0,0.25))'}}>{v.emoji}</div>
       {(v.side || []).map((e: string, i: number) => { const q = ease(f, fps, 14 + i * 6, 9); const ang = (i / (v.side.length)) * Math.PI * 2 + f / 60;
         return <div key={i} style={{position: 'absolute', fontSize: 130, left: 540 + Math.cos(ang) * 340 - 65, top: 320 + Math.sin(ang) * 250 - 65, transform: `scale(${q})`}}>{e}</div>; })}
-      {v.badge && <div style={{position: 'absolute', bottom: 40, transform: `rotate(-4deg) scale(${ease(f, fps, 20, 8)})`, background: '#F6D84A', border: `4px solid ${INK}`, padding: '18px 40px', fontFamily: 'Charter, DejaVu Serif', fontStyle: 'italic', fontSize: 72, color: INK, boxShadow: '0 12px 0 rgba(0,0,0,0.15)'}}>{v.badge}</div>}
+      {v.badge && <div style={{position: 'absolute', bottom: 110, transform: `rotate(-4deg) scale(${ease(f, fps, 20, 8)})`, background: '#F6D84A', border: `4px solid ${INK}`, padding: '18px 40px', fontFamily: 'Charter, DejaVu Serif', fontStyle: 'italic', fontSize: 72, color: INK, boxShadow: '0 12px 0 rgba(0,0,0,0.15)'}}>{v.badge}</div>}
     </div>;
   }
   if (v.type === 'stat') {
-    return <div style={{...wrap, flexDirection: 'column', gap: 40}}>
+    return <div style={{...wrap, flexDirection: 'column', gap: 28}}>
       {v.items.map((it: any, i: number) => { const q = ease(f, fps, 8 + i * 12, 12);
         const n = Math.round(interpolate(f, [8 + i * 12, 40 + i * 12], [0, it.value], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'}));
-        return <Card key={i} style={{width: 820, padding: '34px 50px', display: 'flex', alignItems: 'center', gap: 40, transform: `translateX(${(1 - q) * (i % 2 ? 900 : -900)}px) rotate(${i % 2 ? 1.5 : -1.5}deg)`}}>
-          <div style={{fontSize: 130}}>{it.emoji}</div>
-          <div><div style={{fontFamily: 'Inter Display', fontWeight: 800, fontSize: 130, color: it.hot ? RED : INK, lineHeight: 1}}>{n}{it.unit}</div>
+        return <Card key={i} style={{width: 820, padding: '26px 44px', display: 'flex', alignItems: 'center', gap: 40, transform: `translateX(${(1 - q) * (i % 2 ? 900 : -900)}px) rotate(${i % 2 ? 1.5 : -1.5}deg)`}}>
+          <div style={{fontSize: 100}}>{it.emoji}</div>
+          <div><div style={{fontFamily: 'Inter Display', fontWeight: 800, fontSize: 100, color: it.hot ? RED : INK, lineHeight: 1, whiteSpace: 'nowrap'}}>{n}{it.unit}</div>
           <div style={{fontFamily: 'JetBrains Mono', fontSize: 38, color: '#6b645c'}}>{it.label}</div></div>
         </Card>; })}
     </div>;
