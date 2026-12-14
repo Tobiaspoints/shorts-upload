@@ -7,7 +7,11 @@ gap = spec.get("gap", 0.18); polish = spec.get("polish", True)
 os.makedirs(out, exist_ok=True)
 durs=[]; envs=[]
 for i, sc in enumerate(spec["scenes"]):
-    s, sr = k.create(sc["vo"], voice=voice, speed=spec.get("speed",1.0), lang="en-gb" if voice.startswith("b") else "en-us")
+    ext = os.environ.get("EXT_VOICE_DIR")
+    if ext:
+        s, sr = sf.read(f"{ext}/s{i}.wav"); s = s if s.ndim == 1 else s.mean(axis=1)
+    else:
+        s, sr = k.create(sc["vo"], voice=voice, speed=spec.get("speed",1.0), lang="en-gb" if voice.startswith("b") else "en-us")
     s = np.concatenate([s, np.zeros(int(sr*gap))])
     raw = f"{out}/raw{i}.wav"; sf.write(raw, s, sr)
     if polish:
