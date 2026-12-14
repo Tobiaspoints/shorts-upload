@@ -1,9 +1,9 @@
 {
- "title": "What if you took a smartphone to medieval England? 📱 #shorts",
+ "title": "What if you took a smartphone to medieval England? \ud83d\udcf1 #shorts",
  "question": "What if you took a *phone* to *medieval England?*",
  "theme": "night",
- "voice": "am_michael",
- "speed": 1.05,
+ "voice": "am_echo",
+ "speed": 1.15,
  "gap": 0.1,
  "scenes": [
   {
@@ -11,7 +11,7 @@
    "vo": "You land in medieval England with a fully charged phone. You've got about one day before it becomes useless. Unless...",
    "visual": {
     "type": "hero",
-    "emoji": "📱",
+    "emoji": "\ud83d\udcf1",
     "tag": "100%",
     "fx": "flash"
    }
@@ -21,7 +21,7 @@
    "vo": "No signal, no internet, no maps. Satellites won't exist for over six hundred years.",
    "visual": {
     "type": "hero",
-    "emoji": "📵",
+    "emoji": "\ud83d\udcf5",
     "tag": "NO SIGNAL"
    }
   },
@@ -30,12 +30,12 @@
    "vo": "But your camera and torch would look like magic. And that's dangerous.",
    "visual": {
     "type": "hero",
-    "emoji": "🔦",
+    "emoji": "\ud83d\udd26",
     "fx": "shake",
     "side": [
-     "👀",
-     "🙀",
-     "⛪"
+     "\ud83d\udc40",
+     "\ud83d\ude40",
+     "\u26ea"
     ]
    }
   },
@@ -44,7 +44,7 @@
    "vo": "Your battery is dying, and the first electric power station is five centuries away.",
    "visual": {
     "type": "meter",
-    "emoji": "🔋",
+    "emoji": "\ud83d\udd0b",
     "label": "Battery",
     "from": 100,
     "to": 3,
@@ -57,7 +57,7 @@
    "vo": "Your best move? Use it while it lasts. Your calculator, offline notes and photos could make you the smartest person in the country.",
    "visual": {
     "type": "hero",
-    "emoji": "🧠",
+    "emoji": "\ud83e\udde0",
     "tag": "GENIUS"
    },
    "bg": "gold"
@@ -67,7 +67,7 @@
    "vo": "Then it's just a very shiny rock. So, what if you took a phone to medieval England?",
    "visual": {
     "type": "hero",
-    "emoji": "🪨",
+    "emoji": "\ud83e\udea8",
     "tag": "0%"
    }
   }

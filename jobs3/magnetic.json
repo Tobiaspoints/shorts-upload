@@ -1,9 +1,9 @@
 {
- "title": "What if Earth lost its magnetic field? 🧲 #shorts",
+ "title": "What if Earth lost its magnetic field? \ud83e\uddf2 #shorts",
  "question": "What if Earth lost its *magnetic field?*",
  "theme": "space",
- "voice": "am_michael",
- "speed": 1.05,
+ "voice": "am_echo",
+ "speed": 1.15,
  "gap": 0.1,
  "scenes": [
   {
@@ -11,7 +11,7 @@
    "vo": "Earth's magnetic field just switched off. You can't see it. But Mars shows us what happens next.",
    "visual": {
     "type": "hero",
-    "emoji": "🧲",
+    "emoji": "\ud83e\uddf2",
     "tag": "OFF",
     "fx": "flash"
    }
@@ -21,11 +21,11 @@
    "vo": "Every compass on Earth stops pointing north. Birds and sea turtles that navigate with it get lost.",
    "visual": {
     "type": "hero",
-    "emoji": "🧭",
+    "emoji": "\ud83e\udded",
     "fx": "spin",
     "side": [
-     "🐦",
-     "🐢"
+     "\ud83d\udc26",
+     "\ud83d\udc22"
     ]
    }
   },
@@ -34,12 +34,12 @@
    "vo": "The Sun's particles slam into our atmosphere. Northern lights appear all over the world.",
    "visual": {
     "type": "hero",
-    "emoji": "🌌",
+    "emoji": "\ud83c\udf0c",
     "tag": "AURORAS",
     "side": [
-     "✨",
-     "✨",
-     "✨"
+     "\u2728",
+     "\u2728",
+     "\u2728"
     ]
    },
    "bg": "night"
@@ -49,7 +49,7 @@
    "vo": "Satellites and power grids get hit harder by solar storms. Pilots and astronauts get more radiation.",
    "visual": {
     "type": "hero",
-    "emoji": "🛰️",
+    "emoji": "\ud83d\udef0\ufe0f",
     "tag": "DAMAGED",
     "fx": "shake"
    }
@@ -59,11 +59,11 @@
    "vo": "Slowly, the solar wind strips away our air. That's likely what happened to Mars.",
    "visual": {
     "type": "versus",
-    "left": "🌍",
+    "left": "\ud83c\udf0d",
     "leftLabel": "Earth",
-    "right": "🔴",
+    "right": "\ud83d\udd34",
     "rightLabel": "Mars",
-    "mid": "→"
+    "mid": "\u2192"
    },
    "bg": "fire"
   },
@@ -72,7 +72,7 @@
    "vo": "The thing keeping our sky is invisible. So, what if Earth lost its magnetic field?",
    "visual": {
     "type": "hero",
-    "emoji": "🛡️",
+    "emoji": "\ud83d\udee1\ufe0f",
     "tag": "INVISIBLE"
    }
   }

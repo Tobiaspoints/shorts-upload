@@ -1,9 +1,9 @@
 {
- "title": "What if all the ice on Earth melted? 🧊 #shorts",
+ "title": "What if all the ice on Earth melted? \ud83e\uddca #shorts",
  "question": "What if all the *ice* on Earth *melted?*",
  "theme": "ice",
- "voice": "am_michael",
- "speed": 1.05,
+ "voice": "am_echo",
+ "speed": 1.15,
  "gap": 0.1,
  "scenes": [
   {
@@ -14,7 +14,7 @@
     "value": 70,
     "unit": " m",
     "label": "sea level rise",
-    "emoji": "🌊",
+    "emoji": "\ud83c\udf0a",
     "hot": true,
     "from": 0,
     "prefix": ""
@@ -25,11 +25,11 @@
    "vo": "Most of that water is locked in Antarctica. Its ice is up to four kilometres thick.",
    "visual": {
     "type": "hero",
-    "emoji": "🧊",
+    "emoji": "\ud83e\uddca",
     "tag": "4 KM THICK",
     "side": [
-     "🐧",
-     "🐧"
+     "\ud83d\udc27",
+     "\ud83d\udc27"
     ]
    }
   },
@@ -39,12 +39,12 @@
    "visual": {
     "type": "swarm",
     "items": [
-     "🏙️",
-     "🌊",
-     "🗽",
-     "🌊",
-     "🏰",
-     "🌊"
+     "\ud83c\udfd9\ufe0f",
+     "\ud83c\udf0a",
+     "\ud83d\uddfd",
+     "\ud83c\udf0a",
+     "\ud83c\udff0",
+     "\ud83c\udf0a"
     ]
    },
    "bg": "ocean"
@@ -54,7 +54,7 @@
    "vo": "Whole countries shrink. The coastline of every continent is redrawn.",
    "visual": {
     "type": "hero",
-    "emoji": "🗺️",
+    "emoji": "\ud83d\uddfa\ufe0f",
     "tag": "REDRAWN",
     "fx": "shrink"
    },
@@ -68,7 +68,7 @@
     "value": 5000,
     "unit": " yrs",
     "label": "to melt it all",
-    "emoji": "⏳",
+    "emoji": "\u23f3",
     "hot": false,
     "from": 0,
     "prefix": ""
@@ -80,7 +80,7 @@
    "vo": "But even a few metres would flood cities where hundreds of millions live. So, what if all the ice melted?",
    "visual": {
     "type": "hero",
-    "emoji": "🏘️",
+    "emoji": "\ud83c\udfd8\ufe0f",
     "tag": "FLOODED",
     "fx": "shake"
    },

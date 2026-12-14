@@ -1,9 +1,9 @@
 {
- "title": "What if you shrank to the size of an ant? 🐜 #shorts",
+ "title": "What if you shrank to the size of an ant? \ud83d\udc1c #shorts",
  "question": "What if you shrank to the size of an *ant?*",
  "theme": "toxic",
- "voice": "am_michael",
- "speed": 1.05,
+ "voice": "am_echo",
+ "speed": 1.15,
  "gap": 0.1,
  "scenes": [
   {
@@ -11,7 +11,7 @@
    "vo": "You've just shrunk to the size of an ant. You could survive falling off a skyscraper. But a raindrop could kill you.",
    "visual": {
     "type": "hero",
-    "emoji": "🐜",
+    "emoji": "\ud83d\udc1c",
     "tag": "TINY",
     "fx": "shrink"
    }
@@ -21,10 +21,10 @@
    "vo": "Tiny things fall slowly because air resistance beats gravity. You'd float down and land fine.",
    "visual": {
     "type": "hero",
-    "emoji": "🏢",
+    "emoji": "\ud83c\udfe2",
     "tag": "NO DAMAGE",
     "side": [
-     "🧍"
+     "\ud83e\uddcd"
     ]
    },
    "bg": "sky"
@@ -34,7 +34,7 @@
    "vo": "But water is a trap. Surface tension makes a single drop feel like glue you can't escape.",
    "visual": {
     "type": "hero",
-    "emoji": "💧",
+    "emoji": "\ud83d\udca7",
     "tag": "TRAPPED",
     "fx": "shake"
    },
@@ -45,7 +45,7 @@
    "vo": "You lose body heat so fast you'd need to eat almost constantly just to stay warm.",
    "visual": {
     "type": "meter",
-    "emoji": "🌡️",
+    "emoji": "\ud83c\udf21\ufe0f",
     "label": "Body heat",
     "from": 100,
     "to": 30,
@@ -59,9 +59,9 @@
    "vo": "And a house spider is now the size of a lion.",
    "visual": {
     "type": "versus",
-    "left": "🧍",
+    "left": "\ud83e\uddcd",
     "leftLabel": "You",
-    "right": "🕷️",
+    "right": "\ud83d\udd77\ufe0f",
     "rightLabel": "Spider",
     "mid": "VS"
    },
@@ -72,7 +72,7 @@
    "vo": "At least your weekly food shop would be one crumb. So, what if you shrank to the size of an ant?",
    "visual": {
     "type": "hero",
-    "emoji": "🍞",
+    "emoji": "\ud83c\udf5e",
     "tag": "1 CRUMB"
    }
   }

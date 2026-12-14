@@ -1,9 +1,9 @@
 {
- "title": "What if you swam to the bottom of the ocean? 🌊 #shorts",
+ "title": "What if you swam to the bottom of the ocean? \ud83c\udf0a #shorts",
  "question": "What if you swam to the *bottom* of the *ocean?*",
  "theme": "ocean",
- "voice": "am_michael",
- "speed": 1.05,
+ "voice": "am_echo",
+ "speed": 1.15,
  "gap": 0.1,
  "scenes": [
   {
@@ -14,7 +14,7 @@
     "value": 11,
     "unit": " km",
     "label": "to the bottom",
-    "emoji": "🤿",
+    "emoji": "\ud83e\udd3f",
     "hot": false,
     "from": 0,
     "prefix": ""
@@ -25,7 +25,7 @@
    "vo": "At a hundred metres the light is fading and the pressure is already eleven times stronger than on the surface.",
    "visual": {
     "type": "meter",
-    "emoji": "☀️",
+    "emoji": "\u2600\ufe0f",
     "label": "Light",
     "from": 100,
     "to": 5,
@@ -38,11 +38,11 @@
    "vo": "At one kilometre it's pitch black. Only glowing animals light the water.",
    "visual": {
     "type": "hero",
-    "emoji": "🐙",
+    "emoji": "\ud83d\udc19",
     "side": [
-     "🦑",
-     "🐟",
-     "✨"
+     "\ud83e\udd91",
+     "\ud83d\udc1f",
+     "\u2728"
     ]
    },
    "bg": "night"
@@ -52,7 +52,7 @@
    "vo": "The water is near freezing. Without a sub, your lungs would have collapsed long ago.",
    "visual": {
     "type": "hero",
-    "emoji": "🫁",
+    "emoji": "\ud83e\udec1",
     "tag": "CRUSHED",
     "fx": "shrink"
    }
@@ -65,7 +65,7 @@
     "value": 1000,
     "unit": "x",
     "label": "surface pressure",
-    "emoji": "🚗",
+    "emoji": "\ud83d\ude97",
     "hot": true,
     "from": 1,
     "prefix": ""
@@ -76,7 +76,7 @@
    "vo": "And yet, tiny animals live down here, totally fine. So, what if you swam to the bottom of the ocean?",
    "visual": {
     "type": "hero",
-    "emoji": "🦐",
+    "emoji": "\ud83e\udd90",
     "tag": "ALIVE"
    }
   }

@@ -1,9 +1,9 @@
 {
- "title": "What if you got struck by lightning? ⚡ #shorts",
+ "title": "What if you got struck by lightning? \u26a1 #shorts",
  "question": "What if you got *struck* by *lightning?*",
  "theme": "night",
- "voice": "am_michael",
- "speed": 1.05,
+ "voice": "am_echo",
+ "speed": 1.15,
  "gap": 0.1,
  "scenes": [
   {
@@ -11,7 +11,7 @@
    "vo": "A lightning bolt is heading straight for you. It's five times hotter than the surface of the Sun. But you'd probably survive.",
    "visual": {
     "type": "hero",
-    "emoji": "⚡",
+    "emoji": "\u26a1",
     "tag": "STRIKE",
     "fx": "flash"
    }
@@ -24,7 +24,7 @@
     "value": 300,
     "unit": " million V",
     "label": "in one bolt",
-    "emoji": "⚡",
+    "emoji": "\u26a1",
     "hot": true,
     "from": 0,
     "prefix": ""
@@ -35,12 +35,12 @@
    "vo": "Most of the current flows over your skin, not through you. Sweat and rain can even help.",
    "visual": {
     "type": "hero",
-    "emoji": "🧍",
+    "emoji": "\ud83e\uddcd",
     "fx": "shake",
     "side": [
-     "💧",
-     "⚡",
-     "💧"
+     "\ud83d\udca7",
+     "\u26a1",
+     "\ud83d\udca7"
     ]
    }
   },
@@ -49,7 +49,7 @@
    "vo": "It can blow off your shoes and leave a strange tree shaped pattern on your skin.",
    "visual": {
     "type": "hero",
-    "emoji": "👟",
+    "emoji": "\ud83d\udc5f",
     "tag": "BLOWN OFF",
     "fx": "fall"
    }
@@ -59,7 +59,7 @@
    "vo": "Around nine in ten people who get struck survive, though many have lasting injuries.",
    "visual": {
     "type": "meter",
-    "emoji": "🧑‍⚕️",
+    "emoji": "\ud83e\uddd1\u200d\u2695\ufe0f",
     "label": "Survive",
     "from": 0,
     "to": 90,
@@ -76,7 +76,7 @@
     "value": 7,
     "unit": "x",
     "label": "times struck",
-    "emoji": "🎯",
+    "emoji": "\ud83c\udfaf",
     "hot": false,
     "from": 1,
     "prefix": ""

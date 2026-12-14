@@ -1,9 +1,9 @@
 {
- "title": "What if a T. rex chased you? 🦖 #shorts",
+ "title": "What if a T. rex chased you? \ud83e\udd96 #shorts",
  "question": "What if a *T. rex* chased *you?*",
  "theme": "night",
- "voice": "am_michael",
- "speed": 1.05,
+ "voice": "am_echo",
+ "speed": 1.15,
  "gap": 0.1,
  "scenes": [
   {
@@ -11,7 +11,7 @@
    "vo": "A T. rex has spotted you and starts to run. Good news, you might actually be faster.",
    "visual": {
     "type": "hero",
-    "emoji": "🦖",
+    "emoji": "\ud83e\udd96",
     "tag": "RUN",
     "fx": "shake"
    }
@@ -24,7 +24,7 @@
     "value": 20,
     "unit": " km/h",
     "label": "T. rex top speed",
-    "emoji": "🦖",
+    "emoji": "\ud83e\udd96",
     "hot": true,
     "from": 0,
     "prefix": ""
@@ -35,11 +35,11 @@
    "vo": "A fit person can sprint about that fast. Usain Bolt hit over forty.",
    "visual": {
     "type": "versus",
-    "left": "🏃",
+    "left": "\ud83c\udfc3",
     "leftLabel": "You",
-    "right": "🦖",
+    "right": "\ud83e\udd96",
     "rightLabel": "T. rex",
-    "mid": "≈"
+    "mid": "\u2248"
    },
    "bg": "sky"
   },
@@ -48,11 +48,11 @@
    "vo": "But don't stop. Its sense of smell was one of the best of any animal ever.",
    "visual": {
     "type": "hero",
-    "emoji": "👃",
+    "emoji": "\ud83d\udc43",
     "tag": "TRACKING",
     "side": [
-     "💨",
-     "👣"
+     "\ud83d\udca8",
+     "\ud83d\udc63"
     ]
    }
   },
@@ -61,7 +61,7 @@
    "vo": "And if it catches you, that bite could crush bone with over three tonnes of force.",
    "visual": {
     "type": "hero",
-    "emoji": "🦷",
+    "emoji": "\ud83e\uddb7",
     "tag": "CHOMP",
     "fx": "flash"
    },
@@ -72,7 +72,7 @@
    "vo": "So your best chance isn't hiding. It's cardio. So, what if a T. rex chased you?",
    "visual": {
     "type": "hero",
-    "emoji": "🏃",
+    "emoji": "\ud83c\udfc3",
     "tag": "KEEP GOING"
    }
   }

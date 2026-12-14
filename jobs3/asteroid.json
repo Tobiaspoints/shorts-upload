@@ -1,9 +1,9 @@
 {
- "title": "What if an asteroid as big as Everest hit London? ☄️ #shorts",
+ "title": "What if an asteroid as big as Everest hit London? \u2604\ufe0f #shorts",
  "question": "What if an *Everest-sized* asteroid hit *London?*",
  "theme": "fire",
- "voice": "am_michael",
- "speed": 1.05,
+ "voice": "am_echo",
+ "speed": 1.15,
  "gap": 0.1,
  "scenes": [
   {
@@ -11,7 +11,7 @@
    "vo": "An asteroid as big as Mount Everest is about to hit London. This exact thing has happened before. Ask the dinosaurs.",
    "visual": {
     "type": "hero",
-    "emoji": "☄️",
+    "emoji": "\u2604\ufe0f",
     "tag": "9 KM WIDE",
     "fx": "fall"
    },
@@ -22,7 +22,7 @@
    "vo": "It hits at around twenty kilometres per second. London is gone in an instant.",
    "visual": {
     "type": "hero",
-    "emoji": "💥",
+    "emoji": "\ud83d\udca5",
     "tag": "IMPACT",
     "fx": "flash"
    }
@@ -35,7 +35,7 @@
     "value": 180,
     "unit": " km",
     "label": "crater width",
-    "emoji": "🕳️",
+    "emoji": "\ud83d\udd73\ufe0f",
     "hot": true,
     "from": 0,
     "prefix": ""
@@ -46,12 +46,12 @@
    "vo": "Molten rock rains down across the planet and sets forests on fire.",
    "visual": {
     "type": "hero",
-    "emoji": "🔥",
+    "emoji": "\ud83d\udd25",
     "fx": "shake",
     "side": [
-     "🌲",
-     "🌲",
-     "🌲"
+     "\ud83c\udf32",
+     "\ud83c\udf32",
+     "\ud83c\udf32"
     ]
    }
   },
@@ -60,7 +60,7 @@
    "vo": "Then dust blocks out the Sun. Crops fail everywhere. This is roughly what wiped out the dinosaurs.",
    "visual": {
     "type": "meter",
-    "emoji": "☀️",
+    "emoji": "\u2600\ufe0f",
     "label": "Sunlight",
     "from": 100,
     "to": 10,
@@ -74,7 +74,7 @@
    "vo": "The good news? NASA tracks rocks this big, and none of the known ones are heading our way. So, what if it hit London?",
    "visual": {
     "type": "hero",
-    "emoji": "🔭",
+    "emoji": "\ud83d\udd2d",
     "tag": "WATCHING"
    },
    "bg": "space"

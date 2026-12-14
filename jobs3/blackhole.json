@@ -1,9 +1,9 @@
 {
- "title": "What if Earth turned into a black hole? 🕳️ #shorts",
+ "title": "What if Earth turned into a black hole? \ud83d\udd73\ufe0f #shorts",
  "question": "What if *Earth* became a *black hole?*",
  "theme": "space",
- "voice": "am_michael",
- "speed": 1.05,
+ "voice": "am_echo",
+ "speed": 1.15,
  "gap": 0.1,
  "scenes": [
   {
@@ -11,7 +11,7 @@
    "vo": "If Earth turned into a black hole, it would be smaller than a marble. But the Moon wouldn't even notice.",
    "visual": {
     "type": "hero",
-    "emoji": "🌍",
+    "emoji": "\ud83c\udf0d",
     "fx": "shrink"
    }
   },
@@ -23,7 +23,7 @@
     "value": 2,
     "unit": " cm",
     "label": "Earth's new size",
-    "emoji": "🔮",
+    "emoji": "\ud83d\udd2e",
     "hot": false,
     "from": 0,
     "prefix": ""
@@ -34,13 +34,13 @@
    "vo": "Everything on the surface, you, the oceans, the cities, gets pulled in and crushed.",
    "visual": {
     "type": "hero",
-    "emoji": "🕳️",
+    "emoji": "\ud83d\udd73\ufe0f",
     "tag": "CRUSHED",
     "fx": "shake",
     "side": [
-     "🏙️",
-     "🌊",
-     "🧍"
+     "\ud83c\udfd9\ufe0f",
+     "\ud83c\udf0a",
+     "\ud83e\uddcd"
     ]
    }
   },
@@ -49,11 +49,11 @@
    "vo": "But the Moon keeps orbiting exactly as before. Same mass, same gravity, from far away.",
    "visual": {
     "type": "versus",
-    "left": "🌕",
+    "left": "\ud83c\udf15",
     "leftLabel": "Moon",
-    "right": "🕳️",
+    "right": "\ud83d\udd73\ufe0f",
     "rightLabel": "Tiny Earth",
-    "mid": "↻"
+    "mid": "\u21bb"
    }
   },
   {
@@ -61,9 +61,9 @@
    "vo": "And the black hole still goes around the Sun, every 365 days, like nothing happened.",
    "visual": {
     "type": "hero",
-    "emoji": "☀️",
+    "emoji": "\u2600\ufe0f",
     "side": [
-     "🕳️"
+     "\ud83d\udd73\ufe0f"
     ]
    },
    "bg": "gold"
@@ -73,7 +73,7 @@
    "vo": "From space, the only clue would be a missing blue planet. So, what if Earth became a black hole?",
    "visual": {
     "type": "hero",
-    "emoji": "👀",
+    "emoji": "\ud83d\udc40",
     "tag": "WHERE?"
    }
   }

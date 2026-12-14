@@ -1,9 +1,9 @@
 {
- "title": "What if Vesuvius erupted today? 🌋 #shorts",
+ "title": "What if Vesuvius erupted today? \ud83c\udf0b #shorts",
  "question": "What if *Vesuvius* erupted *today?*",
  "theme": "fire",
- "voice": "am_michael",
- "speed": 1.05,
+ "voice": "am_echo",
+ "speed": 1.15,
  "gap": 0.1,
  "scenes": [
   {
@@ -14,7 +14,7 @@
     "value": 3,
     "unit": " million",
     "label": "people nearby",
-    "emoji": "🏘️",
+    "emoji": "\ud83c\udfd8\ufe0f",
     "hot": true,
     "from": 0,
     "prefix": ""
@@ -25,7 +25,7 @@
    "vo": "It blasts a column of ash and rock tens of kilometres into the sky.",
    "visual": {
     "type": "hero",
-    "emoji": "🌋",
+    "emoji": "\ud83c\udf0b",
     "tag": "ERUPTION",
     "fx": "flash"
    }
@@ -35,11 +35,11 @@
    "vo": "The deadliest part is the pyroclastic flow. Gas and ash hotter than an oven, moving faster than a car.",
    "visual": {
     "type": "hero",
-    "emoji": "🔥",
+    "emoji": "\ud83d\udd25",
     "fx": "shake",
     "side": [
-     "💨",
-     "🏘️"
+     "\ud83d\udca8",
+     "\ud83c\udfd8\ufe0f"
     ]
    }
   },
@@ -51,7 +51,7 @@
     "value": 700000,
     "unit": "",
     "label": "people to evacuate",
-    "emoji": "🚌",
+    "emoji": "\ud83d\ude8c",
     "hot": false,
     "from": 0,
     "prefix": ""
@@ -63,7 +63,7 @@
    "vo": "Scientists watch it every second for warning signs, which Pompeii never had.",
    "visual": {
     "type": "hero",
-    "emoji": "📡",
+    "emoji": "\ud83d\udce1",
     "tag": "WATCHED"
    },
    "bg": "night"
@@ -73,7 +73,7 @@
    "vo": "In 79 AD, people didn't even know it was a volcano. So, what if Vesuvius erupted today?",
    "visual": {
     "type": "hero",
-    "emoji": "🏛️",
+    "emoji": "\ud83c\udfdb\ufe0f",
     "tag": "79 AD"
    }
   }

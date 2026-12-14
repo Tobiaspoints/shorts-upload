@@ -1,9 +1,9 @@
 {
- "title": "What if Yellowstone erupted? 🌋 #shorts",
+ "title": "What if Yellowstone erupted? \ud83c\udf0b #shorts",
  "question": "What if *Yellowstone* erupted *tomorrow?*",
  "theme": "fire",
- "voice": "am_michael",
- "speed": 1.05,
+ "voice": "am_echo",
+ "speed": 1.15,
  "gap": 0.1,
  "scenes": [
   {
@@ -11,7 +11,7 @@
    "vo": "Under Yellowstone park sits a supervolcano. If it fully erupted, ash would fall in cities over a thousand kilometres away.",
    "visual": {
     "type": "hero",
-    "emoji": "🌋",
+    "emoji": "\ud83c\udf0b",
     "tag": "SUPER",
     "fx": "flash"
    }
@@ -24,7 +24,7 @@
     "value": 640000,
     "unit": " yrs ago",
     "label": "last super eruption",
-    "emoji": "⏳",
+    "emoji": "\u23f3",
     "hot": false,
     "from": 0,
     "prefix": ""
@@ -36,11 +36,11 @@
    "vo": "Ash covers much of the United States, collapsing roofs and grounding planes.",
    "visual": {
     "type": "hero",
-    "emoji": "🌫️",
+    "emoji": "\ud83c\udf2b\ufe0f",
     "fx": "shake",
     "side": [
-     "🏠",
-     "✈️"
+     "\ud83c\udfe0",
+     "\u2708\ufe0f"
     ]
    }
   },
@@ -49,7 +49,7 @@
    "vo": "Ash in the sky cools the planet. Harvests fail around the world.",
    "visual": {
     "type": "meter",
-    "emoji": "🌡️",
+    "emoji": "\ud83c\udf21\ufe0f",
     "label": "Global temp",
     "from": 100,
     "to": 85,
@@ -66,7 +66,7 @@
     "value": 730000,
     "unit": "",
     "label": "1 in ... per year",
-    "emoji": "🎲",
+    "emoji": "\ud83c\udfb2",
     "hot": false,
     "from": 0,
     "prefix": "1 in "
@@ -78,7 +78,7 @@
    "vo": "You're far more likely to be hit by lightning. So, what if Yellowstone erupted tomorrow?",
    "visual": {
     "type": "hero",
-    "emoji": "⚡",
+    "emoji": "\u26a1",
     "tag": "MORE LIKELY",
     "fx": "flash"
    }

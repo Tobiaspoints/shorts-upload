@@ -1,9 +1,9 @@
 {
- "title": "What if friction stopped for 5 seconds? 😱 #shorts",
+ "title": "What if friction stopped for 5 seconds? \ud83d\ude31 #shorts",
  "question": "What if *friction* stopped for *5 seconds?*",
  "theme": "night",
- "voice": "am_michael",
- "speed": 1.05,
+ "voice": "am_echo",
+ "speed": 1.15,
  "gap": 0.1,
  "scenes": [
   {
@@ -11,7 +11,7 @@
    "vo": "If friction stopped for five seconds, you'd fall before you could blink. But that's not the worst part.",
    "visual": {
     "type": "hero",
-    "emoji": "🧍",
+    "emoji": "\ud83e\uddcd",
     "fx": "flash",
     "tag": "NO GRIP"
    },
@@ -23,7 +23,7 @@
    "bg": "ice",
    "visual": {
     "type": "meter",
-    "emoji": "🦶",
+    "emoji": "\ud83e\uddb6",
     "label": "Grip",
     "from": 100,
     "to": 0
@@ -35,13 +35,13 @@
    "vo": "Every car on the road can't brake or steer. They just keep sliding in a straight line.",
    "visual": {
     "type": "hero",
-    "emoji": "🚗",
+    "emoji": "\ud83d\ude97",
     "fx": "shake",
     "tag": "NO BRAKES",
     "side": [
-     "💥",
-     "🚙",
-     "🚕"
+     "\ud83d\udca5",
+     "\ud83d\ude99",
+     "\ud83d\ude95"
     ]
    },
    "pose": "shrug"
@@ -52,14 +52,14 @@
    "visual": {
     "type": "swarm",
     "items": [
-     "👟",
-     "🪢",
-     "🎀",
-     "👟",
-     "🪢",
-     "👞",
-     "🎀",
-     "👟"
+     "\ud83d\udc5f",
+     "\ud83e\udea2",
+     "\ud83c\udf80",
+     "\ud83d\udc5f",
+     "\ud83e\udea2",
+     "\ud83d\udc5e",
+     "\ud83c\udf80",
+     "\ud83d\udc5f"
     ]
    },
    "pose": "think"
@@ -70,13 +70,13 @@
    "bg": "fire",
    "visual": {
     "type": "hero",
-    "emoji": "🔩",
+    "emoji": "\ud83d\udd29",
     "fx": "shake",
     "tag": "LOOSE",
     "side": [
-     "🪑",
-     "🏠",
-     "🪵"
+     "\ud83e\ude91",
+     "\ud83c\udfe0",
+     "\ud83e\udeb5"
     ]
    },
    "pose": "point"
@@ -86,7 +86,7 @@
    "vo": "And the worst part? Your clothes are just threads held together by friction. They'd start to unravel.",
    "visual": {
     "type": "hero",
-    "emoji": "👕",
+    "emoji": "\ud83d\udc55",
     "fx": "shrink"
    },
    "pose": "cross"
@@ -97,7 +97,7 @@
    "bg": "space",
    "visual": {
     "type": "hero",
-    "emoji": "💥",
+    "emoji": "\ud83d\udca5",
     "fx": "flash",
     "tag": "STOP"
    },

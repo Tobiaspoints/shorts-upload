@@ -1,9 +1,9 @@
 {
- "title": "What if the Titanic never sank? 🚢 #shorts",
+ "title": "What if the Titanic never sank? \ud83d\udea2 #shorts",
  "question": "What if the *Titanic* never *sank?*",
  "theme": "ocean",
- "voice": "am_michael",
- "speed": 1.05,
+ "voice": "am_echo",
+ "speed": 1.15,
  "gap": 0.1,
  "scenes": [
   {
@@ -11,7 +11,7 @@
    "vo": "The Titanic misses the iceberg by a few metres and sails on to New York. You'd think it would be famous forever. It wouldn't.",
    "visual": {
     "type": "hero",
-    "emoji": "🚢",
+    "emoji": "\ud83d\udea2",
     "tag": "MISSED IT",
     "fx": "flash"
    }
@@ -21,10 +21,10 @@
    "vo": "It arrives in New York, one of the biggest ships in the world. But nobody remembers ships that arrive on time.",
    "visual": {
     "type": "hero",
-    "emoji": "🗽",
+    "emoji": "\ud83d\uddfd",
     "side": [
-     "🚢",
-     "🎉"
+     "\ud83d\udea2",
+     "\ud83c\udf89"
     ]
    },
    "bg": "sky"
@@ -34,7 +34,7 @@
    "vo": "It would likely have been turned into a troop ship for World War One, like its sister ships.",
    "visual": {
     "type": "hero",
-    "emoji": "🪖",
+    "emoji": "\ud83e\ude96",
     "tag": "WAR SHIP"
    },
    "bg": "night"
@@ -47,7 +47,7 @@
     "value": 24,
     "unit": " yrs",
     "label": "Olympic's career",
-    "emoji": "⚓",
+    "emoji": "\u2693",
     "hot": false,
     "from": 0,
     "prefix": ""
@@ -58,7 +58,7 @@
    "vo": "So the Titanic would probably have been scrapped too. No film, no song, no legend.",
    "visual": {
     "type": "hero",
-    "emoji": "🔩",
+    "emoji": "\ud83d\udd29",
     "tag": "SCRAPPED",
     "fx": "shake"
    },
@@ -69,7 +69,7 @@
    "vo": "The sinking is the only reason we remember it. So, what if the Titanic never sank?",
    "visual": {
     "type": "hero",
-    "emoji": "🎬",
+    "emoji": "\ud83c\udfac",
     "tag": "NO MOVIE"
    }
   }

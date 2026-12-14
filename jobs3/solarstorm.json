@@ -1,9 +1,9 @@
 {
- "title": "What if a giant solar storm hit Earth today? 🌞 #shorts",
+ "title": "What if a giant solar storm hit Earth today? \ud83c\udf1e #shorts",
  "question": "What if a *solar storm* hit Earth *today?*",
  "theme": "space",
- "voice": "am_michael",
- "speed": 1.05,
+ "voice": "am_echo",
+ "speed": 1.15,
  "gap": 0.1,
  "scenes": [
   {
@@ -11,7 +11,7 @@
    "vo": "In 1859, a solar storm made telegraph wires spark and shock their operators. Today, it would hit something much bigger.",
    "visual": {
     "type": "hero",
-    "emoji": "☀️",
+    "emoji": "\u2600\ufe0f",
     "tag": "1859",
     "fx": "flash"
    },
@@ -22,11 +22,11 @@
    "vo": "A blast of charged particles from the Sun reaches Earth in about a day.",
    "visual": {
     "type": "hero",
-    "emoji": "🌞",
+    "emoji": "\ud83c\udf1e",
     "fx": "grow",
     "side": [
-     "💨",
-     "💨"
+     "\ud83d\udca8",
+     "\ud83d\udca8"
     ]
    },
    "bg": "fire"
@@ -36,11 +36,11 @@
    "vo": "Northern lights appear so far south people can read by them at night.",
    "visual": {
     "type": "hero",
-    "emoji": "🌌",
+    "emoji": "\ud83c\udf0c",
     "tag": "AURORAS",
     "side": [
-     "✨",
-     "✨"
+     "\u2728",
+     "\u2728"
     ]
    },
    "bg": "night"
@@ -50,7 +50,7 @@
    "vo": "Power grids overload. Transformers burn out. Whole regions go dark.",
    "visual": {
     "type": "hero",
-    "emoji": "🔌",
+    "emoji": "\ud83d\udd0c",
     "tag": "BLACKOUT",
     "fx": "shake"
    },
@@ -61,11 +61,11 @@
    "vo": "Satellites, GPS and phones can fail. Repairs could take months.",
    "visual": {
     "type": "hero",
-    "emoji": "🛰️",
+    "emoji": "\ud83d\udef0\ufe0f",
     "tag": "OFFLINE",
     "side": [
-     "📵",
-     "🗺️"
+     "\ud83d\udcf5",
+     "\ud83d\uddfa\ufe0f"
     ]
    }
   },
@@ -77,7 +77,7 @@
     "value": 9,
     "unit": " days",
     "label": "how close we came",
-    "emoji": "😬",
+    "emoji": "\ud83d\ude2c",
     "hot": true,
     "from": 0,
     "prefix": ""

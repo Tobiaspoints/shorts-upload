@@ -1,9 +1,9 @@
 {
- "title": "What if dinosaurs were alive today? 🦖 #shorts",
+ "title": "What if dinosaurs were alive today? \ud83e\udd96 #shorts",
  "question": "What if *dinosaurs* were alive *today?*",
  "theme": "night",
- "voice": "am_michael",
- "speed": 1.05,
+ "voice": "am_echo",
+ "speed": 1.15,
  "gap": 0.1,
  "scenes": [
   {
@@ -11,7 +11,7 @@
    "vo": "Dinosaurs are back, today. Your first problem isn't the T. rex. It's the bugs and germs they've never met.",
    "visual": {
     "type": "hero",
-    "emoji": "🦖",
+    "emoji": "\ud83e\udd96",
     "tag": "THEY'RE BACK",
     "fx": "shake"
    }
@@ -24,7 +24,7 @@
     "value": 3,
     "unit": " tonnes",
     "label": "bite force",
-    "emoji": "🦷",
+    "emoji": "\ud83e\uddb7",
     "hot": true,
     "from": 0,
     "prefix": ""
@@ -35,11 +35,11 @@
    "vo": "The giant plant eaters would strip forests and farms bare. A big sauropod ate hundreds of kilos a day.",
    "visual": {
     "type": "hero",
-    "emoji": "🦕",
+    "emoji": "\ud83e\udd95",
     "side": [
-     "🌳",
-     "🌽",
-     "🥬"
+     "\ud83c\udf33",
+     "\ud83c\udf3d",
+     "\ud83e\udd6c"
     ]
    }
   },
@@ -48,7 +48,7 @@
    "vo": "But modern germs, plants and weather are all new to them. Many would get sick fast.",
    "visual": {
     "type": "hero",
-    "emoji": "🦠",
+    "emoji": "\ud83e\udda0",
     "tag": "NO IMMUNITY"
    },
    "bg": "toxic"
@@ -58,9 +58,9 @@
    "vo": "Here's the twist. Dinosaurs never fully left. Birds are living dinosaurs.",
    "visual": {
     "type": "versus",
-    "left": "🦖",
+    "left": "\ud83e\udd96",
     "leftLabel": "T. rex",
-    "right": "🐔",
+    "right": "\ud83d\udc14",
     "rightLabel": "Chicken",
     "mid": "="
    }
@@ -70,7 +70,7 @@
    "vo": "So the closest thing to a T. rex might be in your fridge. So, what if dinosaurs were alive today?",
    "visual": {
     "type": "hero",
-    "emoji": "🍗",
+    "emoji": "\ud83c\udf57",
     "tag": "RELATIVE"
    }
   }

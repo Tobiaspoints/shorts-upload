@@ -1,9 +1,9 @@
 {
- "title": "What if you took a modern tank to 1066? ⚔️ #shorts",
+ "title": "What if you took a modern tank to 1066? \u2694\ufe0f #shorts",
  "question": "What if you took a *tank* to *1066?*",
  "theme": "fire",
- "voice": "am_michael",
- "speed": 1.05,
+ "voice": "am_echo",
+ "speed": 1.15,
  "gap": 0.1,
  "scenes": [
   {
@@ -11,9 +11,9 @@
    "vo": "You drive a modern tank into the Battle of Hastings. Thousands of knights charge. But they're not your biggest problem.",
    "visual": {
     "type": "versus",
-    "left": "🪖",
+    "left": "\ud83e\ude96",
     "leftLabel": "Modern tank",
-    "right": "⚔️",
+    "right": "\u2694\ufe0f",
     "rightLabel": "7,000 knights",
     "mid": "VS"
    }
@@ -23,12 +23,12 @@
    "vo": "Arrows and swords bounce right off. Nothing in 1066 can scratch it.",
    "visual": {
     "type": "hero",
-    "emoji": "🛡️",
+    "emoji": "\ud83d\udee1\ufe0f",
     "tag": "NO DAMAGE",
     "side": [
-     "🏹",
-     "🗡️",
-     "🪓"
+     "\ud83c\udff9",
+     "\ud83d\udde1\ufe0f",
+     "\ud83e\ude93"
     ]
    }
   },
@@ -37,7 +37,7 @@
    "vo": "The noise alone would be terrifying. Most of these soldiers had never heard anything louder than thunder.",
    "visual": {
     "type": "hero",
-    "emoji": "🔊",
+    "emoji": "\ud83d\udd0a",
     "tag": "BOOM",
     "fx": "shake"
    }
@@ -47,7 +47,7 @@
    "vo": "But here's the problem. A tank like this burns a litre of fuel every few hundred metres.",
    "visual": {
     "type": "meter",
-    "emoji": "⛽",
+    "emoji": "\u26fd",
     "label": "Fuel",
     "from": 100,
     "to": 40,
@@ -63,7 +63,7 @@
     "value": 850,
     "unit": " yrs",
     "label": "until the first petrol station",
-    "emoji": "🛢️",
+    "emoji": "\ud83d\udee2\ufe0f",
     "hot": true,
     "from": 0,
     "prefix": ""
@@ -75,7 +75,7 @@
    "vo": "The tank becomes the world's heaviest statue. So, would you still take a tank to 1066?",
    "visual": {
     "type": "hero",
-    "emoji": "🗿",
+    "emoji": "\ud83d\uddff",
     "tag": "STUCK"
    },
    "bg": "night"

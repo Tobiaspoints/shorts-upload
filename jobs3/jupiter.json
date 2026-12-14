@@ -1,9 +1,9 @@
 {
- "title": "What if Earth was as big as Jupiter? 🪐 #shorts",
+ "title": "What if Earth was as big as Jupiter? \ud83e\ude90 #shorts",
  "question": "What if Earth was as *big* as *Jupiter?*",
  "theme": "space",
- "voice": "am_michael",
- "speed": 1.05,
+ "voice": "am_echo",
+ "speed": 1.15,
  "gap": 0.1,
  "scenes": [
   {
@@ -14,7 +14,7 @@
     "value": 11,
     "unit": "x",
     "label": "your weight",
-    "emoji": "⚖️",
+    "emoji": "\u2696\ufe0f",
     "hot": true,
     "from": 1,
     "prefix": ""
@@ -25,11 +25,11 @@
    "vo": "A seventy kilo person would suddenly weigh like a small car. You couldn't stand up.",
    "visual": {
     "type": "versus",
-    "left": "🧍",
+    "left": "\ud83e\uddcd",
     "leftLabel": "70 kg",
-    "right": "🚗",
+    "right": "\ud83d\ude97",
     "rightLabel": "770 kg",
-    "mid": "→"
+    "mid": "\u2192"
    }
   },
   {
@@ -37,7 +37,7 @@
    "vo": "Your heart can't pump blood up to your brain. You'd black out almost immediately.",
    "visual": {
     "type": "hero",
-    "emoji": "🫀",
+    "emoji": "\ud83e\udec0",
     "tag": "BLACKOUT",
     "fx": "shake"
    },
@@ -48,12 +48,12 @@
    "vo": "Trees snap, buildings collapse, mountains sink under their own weight.",
    "visual": {
     "type": "hero",
-    "emoji": "🏚️",
+    "emoji": "\ud83c\udfda\ufe0f",
     "fx": "shake",
     "side": [
-     "🌲",
-     "🏔️",
-     "🏢"
+     "\ud83c\udf32",
+     "\ud83c\udfd4\ufe0f",
+     "\ud83c\udfe2"
     ]
    }
   },
@@ -62,7 +62,7 @@
    "vo": "Any life that survived would be short, flat and incredibly strong.",
    "visual": {
     "type": "hero",
-    "emoji": "🐢",
+    "emoji": "\ud83d\udc22",
     "tag": "FLAT LIFE"
    },
    "bg": "toxic"
@@ -72,7 +72,7 @@
    "vo": "And the real Jupiter? It doesn't even have a surface to stand on. So, what if Earth was as big as Jupiter?",
    "visual": {
     "type": "hero",
-    "emoji": "🪐",
+    "emoji": "\ud83e\ude90",
     "fx": "spin"
    },
    "bg": "gold"
