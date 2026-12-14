@@ -1,0 +1,22 @@
+name: voice-samples
+on:
+  workflow_dispatch:
+  push:
+    paths: ["voice/cloud_samples.py", ".github/workflows/voice-samples.yml"]
+jobs:
+  samples:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: pip install --extra-index-url https://download.pytorch.org/whl/cpu chatterbox-tts
+      - run: python voice/cloud_samples.py
+      - name: mp3s
+        run: |
+          cd out
+          for f in whatif_*.wav unexplained_*.wav; do ffmpeg -y -loglevel error -i "$f" -b:a 160k "${f%.wav}.mp3"; done
+      - uses: actions/upload-artifact@v4
+        with: { name: voice-samples, path: "out/*.mp3" }
