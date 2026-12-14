@@ -16,7 +16,7 @@ for i, sc in enumerate(spec["scenes"]):
     raw = f"{out}/raw{i}.wav"; sf.write(raw, s, sr)
     if polish:
         subprocess.run(["ffmpeg","-loglevel","error","-y","-i",raw,"-af",
-          "highpass=f=70,equalizer=f=180:t=q:w=1:g=2.5,equalizer=f=3200:t=q:w=1.5:g=1.5,acompressor=threshold=-20dB:ratio=3:attack=5:release=80,aecho=0.8:0.5:40:0.12,loudnorm=I=-16:TP=-1.5",
+          f"atempo={spec.get('tempo', 1.0) if os.environ.get('EXT_VOICE_DIR') else 1.0},highpass=f=70,equalizer=f=180:t=q:w=1:g=2.5,equalizer=f=3200:t=q:w=1.5:g=1.5,acompressor=threshold=-20dB:ratio=3:attack=5:release=80,aecho=0.8:0.5:40:0.12,loudnorm=I=-16:TP=-1.5",
           "-ar",str(sr),f"{out}/s{i}.wav"],check=True)
         s, sr = sf.read(f"{out}/s{i}.wav")
     else:
