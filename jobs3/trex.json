@@ -1,0 +1,80 @@
+{
+ "title": "What if a T. rex chased you? 🦖 #shorts",
+ "question": "What if a *T. rex* chased *you?*",
+ "theme": "night",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "gap": 0.1,
+ "scenes": [
+  {
+   "clock": "0 SEC",
+   "vo": "A T. rex has spotted you and starts to run. Good news, you might actually be faster.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🦖",
+    "tag": "RUN",
+    "fx": "shake"
+   }
+  },
+  {
+   "clock": "5 SEC",
+   "vo": "Studies of its bones suggest a T. rex topped out around twenty kilometres an hour.",
+   "visual": {
+    "type": "stat",
+    "value": 20,
+    "unit": " km/h",
+    "label": "T. rex top speed",
+    "emoji": "🦖",
+    "hot": true,
+    "from": 0,
+    "prefix": ""
+   }
+  },
+  {
+   "clock": "10 SEC",
+   "vo": "A fit person can sprint about that fast. Usain Bolt hit over forty.",
+   "visual": {
+    "type": "versus",
+    "left": "🏃",
+    "leftLabel": "You",
+    "right": "🦖",
+    "rightLabel": "T. rex",
+    "mid": "≈"
+   },
+   "bg": "sky"
+  },
+  {
+   "clock": "20 SEC",
+   "vo": "But don't stop. Its sense of smell was one of the best of any animal ever.",
+   "visual": {
+    "type": "hero",
+    "emoji": "👃",
+    "tag": "TRACKING",
+    "side": [
+     "💨",
+     "👣"
+    ]
+   }
+  },
+  {
+   "clock": "30 SEC",
+   "vo": "And if it catches you, that bite could crush bone with over three tonnes of force.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🦷",
+    "tag": "CHOMP",
+    "fx": "flash"
+   },
+   "bg": "fire"
+  },
+  {
+   "clock": "THE TWIST",
+   "vo": "So your best chance isn't hiding. It's cardio. So, what if a T. rex chased you?",
+   "visual": {
+    "type": "hero",
+    "emoji": "🏃",
+    "tag": "KEEP GOING"
+   }
+  }
+ ]
+}

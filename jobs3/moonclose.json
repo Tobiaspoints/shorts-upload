@@ -1,0 +1,80 @@
+{
+ "title": "What if the Moon was as close as the Space Station? 🌕 #shorts",
+ "question": "What if the *Moon* was *400 km* away?",
+ "theme": "space",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "gap": 0.1,
+ "scenes": [
+  {
+   "clock": "0 SEC",
+   "vo": "If the Moon was as close as the Space Station, it would fill the whole sky. But it wouldn't stay a moon for long.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🌕",
+    "fx": "grow"
+   }
+  },
+  {
+   "clock": "1 MIN",
+   "vo": "It's normally three hundred and eighty thousand kilometres away. Now it's just four hundred.",
+   "visual": {
+    "type": "stat",
+    "value": 400,
+    "unit": " km",
+    "label": "to the Moon",
+    "emoji": "📏",
+    "hot": true,
+    "from": 384000,
+    "prefix": ""
+   }
+  },
+  {
+   "clock": "1 HOUR",
+   "vo": "Earth's gravity pulls the near side harder than the far side. The Moon starts to crack.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🌗",
+    "tag": "CRACKING",
+    "fx": "shake"
+   }
+  },
+  {
+   "clock": "1 DAY",
+   "vo": "Ocean tides would be enormous, flooding coasts around the world.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🌊",
+    "fx": "shake",
+    "side": [
+     "🏖️",
+     "🏘️"
+    ]
+   },
+   "bg": "ocean"
+  },
+  {
+   "clock": "1 YEAR",
+   "vo": "Eventually the Moon is torn apart into a giant ring around Earth, like Saturn's.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🪐",
+    "tag": "RINGS",
+    "fx": "spin"
+   }
+  },
+  {
+   "clock": "THE TWIST",
+   "vo": "Meteors from the ring would rain down for ages. So, what if the Moon was as close as the Space Station?",
+   "visual": {
+    "type": "hero",
+    "emoji": "☄️",
+    "fx": "fall",
+    "side": [
+     "☄️",
+     "☄️"
+    ]
+   }
+  }
+ ]
+}

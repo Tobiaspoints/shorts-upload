@@ -1,0 +1,83 @@
+{
+ "title": "What if an asteroid as big as Everest hit London? ☄️ #shorts",
+ "question": "What if an *Everest-sized* asteroid hit *London?*",
+ "theme": "fire",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "gap": 0.1,
+ "scenes": [
+  {
+   "clock": "T-10 SEC",
+   "vo": "An asteroid as big as Mount Everest is about to hit London. This exact thing has happened before. Ask the dinosaurs.",
+   "visual": {
+    "type": "hero",
+    "emoji": "☄️",
+    "tag": "9 KM WIDE",
+    "fx": "fall"
+   },
+   "bg": "space"
+  },
+  {
+   "clock": "IMPACT",
+   "vo": "It hits at around twenty kilometres per second. London is gone in an instant.",
+   "visual": {
+    "type": "hero",
+    "emoji": "💥",
+    "tag": "IMPACT",
+    "fx": "flash"
+   }
+  },
+  {
+   "clock": "1 MIN",
+   "vo": "The crater could be nearly two hundred kilometres wide. That's most of south east England.",
+   "visual": {
+    "type": "stat",
+    "value": 180,
+    "unit": " km",
+    "label": "crater width",
+    "emoji": "🕳️",
+    "hot": true,
+    "from": 0,
+    "prefix": ""
+   }
+  },
+  {
+   "clock": "1 HOUR",
+   "vo": "Molten rock rains down across the planet and sets forests on fire.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🔥",
+    "fx": "shake",
+    "side": [
+     "🌲",
+     "🌲",
+     "🌲"
+    ]
+   }
+  },
+  {
+   "clock": "1 YEAR",
+   "vo": "Then dust blocks out the Sun. Crops fail everywhere. This is roughly what wiped out the dinosaurs.",
+   "visual": {
+    "type": "meter",
+    "emoji": "☀️",
+    "label": "Sunlight",
+    "from": 100,
+    "to": 10,
+    "unit": "%",
+    "max": 100
+   },
+   "bg": "night"
+  },
+  {
+   "clock": "THE TWIST",
+   "vo": "The good news? NASA tracks rocks this big, and none of the known ones are heading our way. So, what if it hit London?",
+   "visual": {
+    "type": "hero",
+    "emoji": "🔭",
+    "tag": "WATCHING"
+   },
+   "bg": "space"
+  }
+ ]
+}

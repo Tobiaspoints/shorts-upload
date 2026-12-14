@@ -1,0 +1,82 @@
+{
+ "title": "What if Earth stopped orbiting the Sun? ☀️ #shorts",
+ "question": "What if Earth *stopped* orbiting the *Sun?*",
+ "theme": "space",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "gap": 0.1,
+ "scenes": [
+  {
+   "clock": "DAY 0",
+   "vo": "If Earth stopped orbiting the Sun, you'd have about two months left. But you wouldn't feel a thing at first.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🌍",
+    "tag": "STOPPED",
+    "fx": "flash"
+   }
+  },
+  {
+   "clock": "DAY 1",
+   "vo": "Right now we fly around the Sun at thirty kilometres every second. That speed is the only thing stopping us falling in.",
+   "visual": {
+    "type": "stat",
+    "value": 30,
+    "unit": " km/s",
+    "label": "Earth's orbit speed",
+    "emoji": "🚀",
+    "hot": false,
+    "from": 0,
+    "prefix": ""
+   }
+  },
+  {
+   "clock": "DAY 20",
+   "vo": "Without it, the Sun's gravity pulls us straight in. Slowly at first, then faster every day.",
+   "visual": {
+    "type": "hero",
+    "emoji": "☀️",
+    "fx": "grow"
+   },
+   "bg": "fire"
+  },
+  {
+   "clock": "DAY 50",
+   "vo": "The Sun fills more and more of the sky. Oceans start to boil. Everything outside burns.",
+   "visual": {
+    "type": "meter",
+    "emoji": "🌊",
+    "label": "Oceans",
+    "from": 100,
+    "to": 0,
+    "unit": "%",
+    "max": 100
+   },
+   "bg": "fire"
+  },
+  {
+   "clock": "DAY 65",
+   "vo": "After about sixty five days, Earth hits the Sun and is swallowed whole.",
+   "visual": {
+    "type": "hero",
+    "emoji": "💥",
+    "tag": "DAY 65",
+    "fx": "shake"
+   },
+   "bg": "fire"
+  },
+  {
+   "clock": "THE TWIST",
+   "vo": "And the Sun? It barely notices. We'd be like a raindrop falling into the ocean. So, what if Earth stopped orbiting the Sun?",
+   "visual": {
+    "type": "versus",
+    "left": "☀️",
+    "leftLabel": "The Sun",
+    "right": "🌍",
+    "rightLabel": "Us",
+    "mid": ">"
+   },
+   "bg": "space"
+  }
+ ]
+}

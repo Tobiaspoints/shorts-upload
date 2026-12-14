@@ -1,0 +1,87 @@
+{
+ "title": "What if Yellowstone erupted? 🌋 #shorts",
+ "question": "What if *Yellowstone* erupted *tomorrow?*",
+ "theme": "fire",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "gap": 0.1,
+ "scenes": [
+  {
+   "clock": "HOUR 0",
+   "vo": "Under Yellowstone park sits a supervolcano. If it fully erupted, ash would fall in cities over a thousand kilometres away.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🌋",
+    "tag": "SUPER",
+    "fx": "flash"
+   }
+  },
+  {
+   "clock": "HOUR 1",
+   "vo": "Its last super eruption was about six hundred and forty thousand years ago.",
+   "visual": {
+    "type": "stat",
+    "value": 640000,
+    "unit": " yrs ago",
+    "label": "last super eruption",
+    "emoji": "⏳",
+    "hot": false,
+    "from": 0,
+    "prefix": ""
+   },
+   "bg": "night"
+  },
+  {
+   "clock": "DAY 1",
+   "vo": "Ash covers much of the United States, collapsing roofs and grounding planes.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🌫️",
+    "fx": "shake",
+    "side": [
+     "🏠",
+     "✈️"
+    ]
+   }
+  },
+  {
+   "clock": "YEAR 1",
+   "vo": "Ash in the sky cools the planet. Harvests fail around the world.",
+   "visual": {
+    "type": "meter",
+    "emoji": "🌡️",
+    "label": "Global temp",
+    "from": 100,
+    "to": 85,
+    "unit": "%",
+    "max": 100
+   },
+   "bg": "ice"
+  },
+  {
+   "clock": "THE ODDS",
+   "vo": "The odds of a super eruption in any year? Roughly one in seven hundred thousand.",
+   "visual": {
+    "type": "stat",
+    "value": 730000,
+    "unit": "",
+    "label": "1 in ... per year",
+    "emoji": "🎲",
+    "hot": false,
+    "from": 0,
+    "prefix": "1 in "
+   },
+   "bg": "night"
+  },
+  {
+   "clock": "THE TWIST",
+   "vo": "You're far more likely to be hit by lightning. So, what if Yellowstone erupted tomorrow?",
+   "visual": {
+    "type": "hero",
+    "emoji": "⚡",
+    "tag": "MORE LIKELY",
+    "fx": "flash"
+   }
+  }
+ ]
+}

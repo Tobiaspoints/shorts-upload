@@ -1,0 +1,107 @@
+{
+ "title": "What if friction stopped for 5 seconds? 😱 #shorts",
+ "question": "What if *friction* stopped for *5 seconds?*",
+ "theme": "night",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "gap": 0.1,
+ "scenes": [
+  {
+   "clock": "0.0 SEC",
+   "vo": "If friction stopped for five seconds, you'd fall before you could blink. But that's not the worst part.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🧍",
+    "fx": "flash",
+    "tag": "NO GRIP"
+   },
+   "pose": "point"
+  },
+  {
+   "clock": "0.1 SEC",
+   "vo": "Friction is what grips your feet to the floor. Without it, everything is perfect ice.",
+   "bg": "ice",
+   "visual": {
+    "type": "meter",
+    "emoji": "🦶",
+    "label": "Grip",
+    "from": 100,
+    "to": 0
+   },
+   "pose": "open"
+  },
+  {
+   "clock": "0.5 SEC",
+   "vo": "Every car on the road can't brake or steer. They just keep sliding in a straight line.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🚗",
+    "fx": "shake",
+    "tag": "NO BRAKES",
+    "side": [
+     "💥",
+     "🚙",
+     "🚕"
+    ]
+   },
+   "pose": "shrug"
+  },
+  {
+   "clock": "1 SEC",
+   "vo": "Knots slip loose. Every shoelace on Earth unties itself.",
+   "visual": {
+    "type": "swarm",
+    "items": [
+     "👟",
+     "🪢",
+     "🎀",
+     "👟",
+     "🪢",
+     "👞",
+     "🎀",
+     "👟"
+    ]
+   },
+   "pose": "think"
+  },
+  {
+   "clock": "2 SEC",
+   "vo": "Nails and screws are only held in by friction. Shelves, furniture, even houses start coming apart.",
+   "bg": "fire",
+   "visual": {
+    "type": "hero",
+    "emoji": "🔩",
+    "fx": "shake",
+    "tag": "LOOSE",
+    "side": [
+     "🪑",
+     "🏠",
+     "🪵"
+    ]
+   },
+   "pose": "point"
+  },
+  {
+   "clock": "3 SEC",
+   "vo": "And the worst part? Your clothes are just threads held together by friction. They'd start to unravel.",
+   "visual": {
+    "type": "hero",
+    "emoji": "👕",
+    "fx": "shrink"
+   },
+   "pose": "cross"
+  },
+  {
+   "clock": "5 SEC",
+   "vo": "Then friction slams back on, and everything stops dead. So, would you still want friction to stop for five seconds?",
+   "bg": "space",
+   "visual": {
+    "type": "hero",
+    "emoji": "💥",
+    "fx": "flash",
+    "tag": "STOP"
+   },
+   "pose": "open"
+  }
+ ]
+}

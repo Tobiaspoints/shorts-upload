@@ -1,0 +1,84 @@
+{
+ "title": "What if you swam to the bottom of the ocean? 🌊 #shorts",
+ "question": "What if you swam to the *bottom* of the *ocean?*",
+ "theme": "ocean",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "gap": 0.1,
+ "scenes": [
+  {
+   "clock": "0 M",
+   "vo": "You dive towards the deepest point on Earth, eleven kilometres down. You won't make it far. Here's why.",
+   "visual": {
+    "type": "stat",
+    "value": 11,
+    "unit": " km",
+    "label": "to the bottom",
+    "emoji": "🤿",
+    "hot": false,
+    "from": 0,
+    "prefix": ""
+   }
+  },
+  {
+   "clock": "100 M",
+   "vo": "At a hundred metres the light is fading and the pressure is already eleven times stronger than on the surface.",
+   "visual": {
+    "type": "meter",
+    "emoji": "☀️",
+    "label": "Light",
+    "from": 100,
+    "to": 5,
+    "unit": "%",
+    "max": 100
+   }
+  },
+  {
+   "clock": "1 KM",
+   "vo": "At one kilometre it's pitch black. Only glowing animals light the water.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🐙",
+    "side": [
+     "🦑",
+     "🐟",
+     "✨"
+    ]
+   },
+   "bg": "night"
+  },
+  {
+   "clock": "4 KM",
+   "vo": "The water is near freezing. Without a sub, your lungs would have collapsed long ago.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🫁",
+    "tag": "CRUSHED",
+    "fx": "shrink"
+   }
+  },
+  {
+   "clock": "11 KM",
+   "vo": "At the bottom, the pressure is over a thousand times the surface. Like a car parked on every thumb.",
+   "visual": {
+    "type": "stat",
+    "value": 1000,
+    "unit": "x",
+    "label": "surface pressure",
+    "emoji": "🚗",
+    "hot": true,
+    "from": 1,
+    "prefix": ""
+   }
+  },
+  {
+   "clock": "THE TWIST",
+   "vo": "And yet, tiny animals live down here, totally fine. So, what if you swam to the bottom of the ocean?",
+   "visual": {
+    "type": "hero",
+    "emoji": "🦐",
+    "tag": "ALIVE"
+   }
+  }
+ ]
+}

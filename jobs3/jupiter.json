@@ -1,0 +1,81 @@
+{
+ "title": "What if Earth was as big as Jupiter? 🪐 #shorts",
+ "question": "What if Earth was as *big* as *Jupiter?*",
+ "theme": "space",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "gap": 0.1,
+ "scenes": [
+  {
+   "clock": "0 SEC",
+   "vo": "If Earth was the size of Jupiter, you'd instantly weigh eleven times more. And that would be fatal.",
+   "visual": {
+    "type": "stat",
+    "value": 11,
+    "unit": "x",
+    "label": "your weight",
+    "emoji": "⚖️",
+    "hot": true,
+    "from": 1,
+    "prefix": ""
+   }
+  },
+  {
+   "clock": "1 SEC",
+   "vo": "A seventy kilo person would suddenly weigh like a small car. You couldn't stand up.",
+   "visual": {
+    "type": "versus",
+    "left": "🧍",
+    "leftLabel": "70 kg",
+    "right": "🚗",
+    "rightLabel": "770 kg",
+    "mid": "→"
+   }
+  },
+  {
+   "clock": "10 SEC",
+   "vo": "Your heart can't pump blood up to your brain. You'd black out almost immediately.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🫀",
+    "tag": "BLACKOUT",
+    "fx": "shake"
+   },
+   "bg": "fire"
+  },
+  {
+   "clock": "1 HOUR",
+   "vo": "Trees snap, buildings collapse, mountains sink under their own weight.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🏚️",
+    "fx": "shake",
+    "side": [
+     "🌲",
+     "🏔️",
+     "🏢"
+    ]
+   }
+  },
+  {
+   "clock": "1 YEAR",
+   "vo": "Any life that survived would be short, flat and incredibly strong.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🐢",
+    "tag": "FLAT LIFE"
+   },
+   "bg": "toxic"
+  },
+  {
+   "clock": "THE TWIST",
+   "vo": "And the real Jupiter? It doesn't even have a surface to stand on. So, what if Earth was as big as Jupiter?",
+   "visual": {
+    "type": "hero",
+    "emoji": "🪐",
+    "fx": "spin"
+   },
+   "bg": "gold"
+  }
+ ]
+}

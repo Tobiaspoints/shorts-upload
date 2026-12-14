@@ -1,0 +1,75 @@
+{
+ "title": "What if you took a smartphone to medieval England? 📱 #shorts",
+ "question": "What if you took a *phone* to *medieval England?*",
+ "theme": "night",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "gap": 0.1,
+ "scenes": [
+  {
+   "clock": "1300 AD",
+   "vo": "You land in medieval England with a fully charged phone. You've got about one day before it becomes useless. Unless...",
+   "visual": {
+    "type": "hero",
+    "emoji": "📱",
+    "tag": "100%",
+    "fx": "flash"
+   }
+  },
+  {
+   "clock": "HOUR 1",
+   "vo": "No signal, no internet, no maps. Satellites won't exist for over six hundred years.",
+   "visual": {
+    "type": "hero",
+    "emoji": "📵",
+    "tag": "NO SIGNAL"
+   }
+  },
+  {
+   "clock": "HOUR 2",
+   "vo": "But your camera and torch would look like magic. And that's dangerous.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🔦",
+    "fx": "shake",
+    "side": [
+     "👀",
+     "🙀",
+     "⛪"
+    ]
+   }
+  },
+  {
+   "clock": "HOUR 12",
+   "vo": "Your battery is dying, and the first electric power station is five centuries away.",
+   "visual": {
+    "type": "meter",
+    "emoji": "🔋",
+    "label": "Battery",
+    "from": 100,
+    "to": 3,
+    "unit": "%",
+    "max": 100
+   }
+  },
+  {
+   "clock": "THE TRICK",
+   "vo": "Your best move? Use it while it lasts. Your calculator, offline notes and photos could make you the smartest person in the country.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🧠",
+    "tag": "GENIUS"
+   },
+   "bg": "gold"
+  },
+  {
+   "clock": "DAY 2",
+   "vo": "Then it's just a very shiny rock. So, what if you took a phone to medieval England?",
+   "visual": {
+    "type": "hero",
+    "emoji": "🪨",
+    "tag": "0%"
+   }
+  }
+ ]
+}

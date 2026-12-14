@@ -1,0 +1,86 @@
+{
+ "title": "What if you got struck by lightning? ⚡ #shorts",
+ "question": "What if you got *struck* by *lightning?*",
+ "theme": "night",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "gap": 0.1,
+ "scenes": [
+  {
+   "clock": "0.000 SEC",
+   "vo": "A lightning bolt is heading straight for you. It's five times hotter than the surface of the Sun. But you'd probably survive.",
+   "visual": {
+    "type": "hero",
+    "emoji": "⚡",
+    "tag": "STRIKE",
+    "fx": "flash"
+   }
+  },
+  {
+   "clock": "0.001 SEC",
+   "vo": "Up to three hundred million volts hit you in a fraction of a second.",
+   "visual": {
+    "type": "stat",
+    "value": 300,
+    "unit": " million V",
+    "label": "in one bolt",
+    "emoji": "⚡",
+    "hot": true,
+    "from": 0,
+    "prefix": ""
+   }
+  },
+  {
+   "clock": "0.01 SEC",
+   "vo": "Most of the current flows over your skin, not through you. Sweat and rain can even help.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🧍",
+    "fx": "shake",
+    "side": [
+     "💧",
+     "⚡",
+     "💧"
+    ]
+   }
+  },
+  {
+   "clock": "1 SEC",
+   "vo": "It can blow off your shoes and leave a strange tree shaped pattern on your skin.",
+   "visual": {
+    "type": "hero",
+    "emoji": "👟",
+    "tag": "BLOWN OFF",
+    "fx": "fall"
+   }
+  },
+  {
+   "clock": "1 MONTH",
+   "vo": "Around nine in ten people who get struck survive, though many have lasting injuries.",
+   "visual": {
+    "type": "meter",
+    "emoji": "🧑‍⚕️",
+    "label": "Survive",
+    "from": 0,
+    "to": 90,
+    "unit": "%",
+    "max": 100
+   },
+   "bg": "sky"
+  },
+  {
+   "clock": "THE TWIST",
+   "vo": "One park ranger was struck seven times, and lived. So, what if you got struck by lightning?",
+   "visual": {
+    "type": "stat",
+    "value": 7,
+    "unit": "x",
+    "label": "times struck",
+    "emoji": "🎯",
+    "hot": false,
+    "from": 1,
+    "prefix": ""
+   }
+  }
+ ]
+}

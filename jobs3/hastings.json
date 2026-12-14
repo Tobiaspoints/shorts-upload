@@ -1,0 +1,84 @@
+{
+ "title": "What if you took a modern tank to 1066? ⚔️ #shorts",
+ "question": "What if you took a *tank* to *1066?*",
+ "theme": "fire",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "gap": 0.1,
+ "scenes": [
+  {
+   "clock": "1066 AD",
+   "vo": "You drive a modern tank into the Battle of Hastings. Thousands of knights charge. But they're not your biggest problem.",
+   "visual": {
+    "type": "versus",
+    "left": "🪖",
+    "leftLabel": "Modern tank",
+    "right": "⚔️",
+    "rightLabel": "7,000 knights",
+    "mid": "VS"
+   }
+  },
+  {
+   "clock": "MINUTE 1",
+   "vo": "Arrows and swords bounce right off. Nothing in 1066 can scratch it.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🛡️",
+    "tag": "NO DAMAGE",
+    "side": [
+     "🏹",
+     "🗡️",
+     "🪓"
+    ]
+   }
+  },
+  {
+   "clock": "MINUTE 5",
+   "vo": "The noise alone would be terrifying. Most of these soldiers had never heard anything louder than thunder.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🔊",
+    "tag": "BOOM",
+    "fx": "shake"
+   }
+  },
+  {
+   "clock": "HOUR 3",
+   "vo": "But here's the problem. A tank like this burns a litre of fuel every few hundred metres.",
+   "visual": {
+    "type": "meter",
+    "emoji": "⛽",
+    "label": "Fuel",
+    "from": 100,
+    "to": 40,
+    "unit": "%",
+    "max": 100
+   }
+  },
+  {
+   "clock": "DAY 2",
+   "vo": "And the nearest petrol station opens in about eight hundred and fifty years.",
+   "visual": {
+    "type": "stat",
+    "value": 850,
+    "unit": " yrs",
+    "label": "until the first petrol station",
+    "emoji": "🛢️",
+    "hot": true,
+    "from": 0,
+    "prefix": ""
+   },
+   "bg": "night"
+  },
+  {
+   "clock": "THE END",
+   "vo": "The tank becomes the world's heaviest statue. So, would you still take a tank to 1066?",
+   "visual": {
+    "type": "hero",
+    "emoji": "🗿",
+    "tag": "STUCK"
+   },
+   "bg": "night"
+  }
+ ]
+}

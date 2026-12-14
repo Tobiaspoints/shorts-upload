@@ -1,0 +1,87 @@
+{
+ "title": "What if a giant solar storm hit Earth today? 🌞 #shorts",
+ "question": "What if a *solar storm* hit Earth *today?*",
+ "theme": "space",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "gap": 0.1,
+ "scenes": [
+  {
+   "clock": "1859",
+   "vo": "In 1859, a solar storm made telegraph wires spark and shock their operators. Today, it would hit something much bigger.",
+   "visual": {
+    "type": "hero",
+    "emoji": "☀️",
+    "tag": "1859",
+    "fx": "flash"
+   },
+   "bg": "fire"
+  },
+  {
+   "clock": "HOUR 0",
+   "vo": "A blast of charged particles from the Sun reaches Earth in about a day.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🌞",
+    "fx": "grow",
+    "side": [
+     "💨",
+     "💨"
+    ]
+   },
+   "bg": "fire"
+  },
+  {
+   "clock": "HOUR 1",
+   "vo": "Northern lights appear so far south people can read by them at night.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🌌",
+    "tag": "AURORAS",
+    "side": [
+     "✨",
+     "✨"
+    ]
+   },
+   "bg": "night"
+  },
+  {
+   "clock": "HOUR 2",
+   "vo": "Power grids overload. Transformers burn out. Whole regions go dark.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🔌",
+    "tag": "BLACKOUT",
+    "fx": "shake"
+   },
+   "bg": "night"
+  },
+  {
+   "clock": "WEEK 1",
+   "vo": "Satellites, GPS and phones can fail. Repairs could take months.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🛰️",
+    "tag": "OFFLINE",
+    "side": [
+     "📵",
+     "🗺️"
+    ]
+   }
+  },
+  {
+   "clock": "THE TWIST",
+   "vo": "In 2012, a storm that size missed Earth by about nine days. So, what if a solar storm hit Earth today?",
+   "visual": {
+    "type": "stat",
+    "value": 9,
+    "unit": " days",
+    "label": "how close we came",
+    "emoji": "😬",
+    "hot": true,
+    "from": 0,
+    "prefix": ""
+   }
+  }
+ ]
+}

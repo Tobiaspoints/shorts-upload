@@ -6,7 +6,7 @@ os.makedirs(out, exist_ok=True)
 durs=[]; envs=[]
 for i, sc in enumerate(spec["scenes"]):
     s, sr = k.create(sc["vo"], voice=voice, speed=spec.get("speed",1.1), lang="en-gb" if voice.startswith("b") else "en-us")
-    s = np.concatenate([s, np.zeros(int(sr*0.25))])
+    s = np.concatenate([s, np.zeros(int(sr*spec.get("gap",0.25)))])
     sf.write(f"{out}/s{i}.wav", s, sr); durs.append(len(s)/sr)
     hop = sr//30; n = len(s)//hop
     rms = np.array([np.sqrt(np.mean(s[j*hop:(j+1)*hop]**2)) for j in range(n)])

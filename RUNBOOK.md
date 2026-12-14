@@ -10,3 +10,10 @@ Goal: 3 new, unique 30-40s "What if...?" shorts per day, scheduled 12:00, 16:00,
 5. Copy to videos/<slug>.mp4, add to titles.txt, commit + push (repo is public so YouTube Studio can fetch raw URL).
 6. Upload: built-in Claude browser on the user's Mac, studio upload page (navigate fresh each time), run engine/upload.js (fill placeholders; or python3 engine/upjs.py <name> <HH:MM> "<D Mon YYYY>"). It sets the date too. Channel is phone-verified (10 Dec), so no daily upload cap issue. Verify in Studio Shorts list.
 7. Delete videos older than 2 days from videos/ to keep the repo small.
+
+## Dec 14 rework: EpicShort style (current)
+- Comp `EpicShort` (engine/src/EpicShort.tsx): dark themes, pinned question, countdown clock, stroked captions, synth bed (engine/bed.py), no follow CTA, last line loops into the question.
+- Render: `bash engine/make_epic.sh jobs3/<slug>.json <slug>` (paths assume /root/vm, /root/scripts, /root/tts).
+- Voice: Kokoro am_michael @1.05 (am_echo is graded D by Kokoro; dropped).
+- Hooks: run `python3 ~/.claude/skills/yt-script/hookscore.py` (yt-* skills on branch claude/project-thread-awkgz2).
+- Topics: big/extreme scenarios (planet-scale, history anachronism, dinosaurs, disasters); everyday body topics capped ~1k views.

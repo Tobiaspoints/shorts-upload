@@ -1,0 +1,81 @@
+{
+ "title": "What if Vesuvius erupted today? 🌋 #shorts",
+ "question": "What if *Vesuvius* erupted *today?*",
+ "theme": "fire",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "gap": 0.1,
+ "scenes": [
+  {
+   "clock": "HOUR 0",
+   "vo": "The volcano that buried Pompeii is still active. And today around three million people live in its shadow.",
+   "visual": {
+    "type": "stat",
+    "value": 3,
+    "unit": " million",
+    "label": "people nearby",
+    "emoji": "🏘️",
+    "hot": true,
+    "from": 0,
+    "prefix": ""
+   }
+  },
+  {
+   "clock": "HOUR 1",
+   "vo": "It blasts a column of ash and rock tens of kilometres into the sky.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🌋",
+    "tag": "ERUPTION",
+    "fx": "flash"
+   }
+  },
+  {
+   "clock": "HOUR 6",
+   "vo": "The deadliest part is the pyroclastic flow. Gas and ash hotter than an oven, moving faster than a car.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🔥",
+    "fx": "shake",
+    "side": [
+     "💨",
+     "🏘️"
+    ]
+   }
+  },
+  {
+   "clock": "PLAN",
+   "vo": "Italy has an evacuation plan. Move around seven hundred thousand people out in about three days.",
+   "visual": {
+    "type": "stat",
+    "value": 700000,
+    "unit": "",
+    "label": "people to evacuate",
+    "emoji": "🚌",
+    "hot": false,
+    "from": 0,
+    "prefix": ""
+   },
+   "bg": "night"
+  },
+  {
+   "clock": "THE RISK",
+   "vo": "Scientists watch it every second for warning signs, which Pompeii never had.",
+   "visual": {
+    "type": "hero",
+    "emoji": "📡",
+    "tag": "WATCHED"
+   },
+   "bg": "night"
+  },
+  {
+   "clock": "THE TWIST",
+   "vo": "In 79 AD, people didn't even know it was a volcano. So, what if Vesuvius erupted today?",
+   "visual": {
+    "type": "hero",
+    "emoji": "🏛️",
+    "tag": "79 AD"
+   }
+  }
+ ]
+}

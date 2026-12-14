@@ -1,0 +1,89 @@
+{
+ "title": "What if Earth spun 10 times faster? 🌀 #shorts",
+ "question": "What if Earth spun *10x faster?*",
+ "theme": "space",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "gap": 0.1,
+ "scenes": [
+  {
+   "clock": "0 SEC",
+   "vo": "If Earth spun ten times faster, a whole day would last less than two and a half hours. And you'd feel lighter.",
+   "visual": {
+    "type": "stat",
+    "value": 2.4,
+    "unit": " hrs",
+    "label": "one day",
+    "emoji": "🕑",
+    "hot": false,
+    "from": 0,
+    "prefix": ""
+   }
+  },
+  {
+   "clock": "1 MIN",
+   "vo": "The equator would be racing at over sixteen thousand kilometres an hour.",
+   "visual": {
+    "type": "stat",
+    "value": 16700,
+    "unit": " km/h",
+    "label": "speed at the equator",
+    "emoji": "🌍",
+    "hot": true,
+    "from": 0,
+    "prefix": ""
+   }
+  },
+  {
+   "clock": "1 HOUR",
+   "vo": "Spinning that fast flings things outward. At the equator you'd weigh about a third less.",
+   "visual": {
+    "type": "meter",
+    "emoji": "⚖️",
+    "label": "Your weight",
+    "from": 100,
+    "to": 66,
+    "unit": "%",
+    "max": 100
+   },
+   "bg": "sky"
+  },
+  {
+   "clock": "1 DAY",
+   "vo": "The oceans rush to the middle of the planet, drowning the tropics and draining the poles.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🌊",
+    "tag": "FLOOD",
+    "fx": "shake"
+   },
+   "bg": "ocean"
+  },
+  {
+   "clock": "1 WEEK",
+   "vo": "And the winds? Constant storms stronger than any hurricane we've ever seen.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🌪️",
+    "fx": "spin",
+    "side": [
+     "💨",
+     "⛈️",
+     "💨"
+    ]
+   },
+   "bg": "sky"
+  },
+  {
+   "clock": "THE TWIST",
+   "vo": "Spin it seventeen times faster and things at the equator would float away. So, what if Earth spun ten times faster?",
+   "visual": {
+    "type": "hero",
+    "emoji": "🧍",
+    "tag": "FLOATING",
+    "fx": "fall"
+   },
+   "bg": "space"
+  }
+ ]
+}

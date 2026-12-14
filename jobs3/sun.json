@@ -1,0 +1,83 @@
+{
+ "title": "What if you tried to fall into the Sun? ☀️ #shorts",
+ "question": "What if you tried to *fall* into the *Sun?*",
+ "theme": "fire",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "gap": 0.1,
+ "scenes": [
+  {
+   "clock": "LAUNCH",
+   "vo": "You'd think falling into the Sun is easy. It's actually harder than leaving the solar system.",
+   "visual": {
+    "type": "hero",
+    "emoji": "☀️",
+    "fx": "grow"
+   }
+  },
+  {
+   "clock": "PROBLEM",
+   "vo": "Earth is flying sideways around the Sun at thirty kilometres a second, and so are you.",
+   "visual": {
+    "type": "stat",
+    "value": 30,
+    "unit": " km/s",
+    "label": "sideways speed",
+    "emoji": "🌍",
+    "hot": false,
+    "from": 0,
+    "prefix": ""
+   },
+   "bg": "space"
+  },
+  {
+   "clock": "THE CATCH",
+   "vo": "To fall in, you have to cancel almost all of that speed. Otherwise you just keep missing.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🚀",
+    "tag": "MISSED",
+    "fx": "shake"
+   },
+   "bg": "space"
+  },
+  {
+   "clock": "2018",
+   "vo": "NASA's Parker Solar Probe needed seven flybys of Venus just to get close.",
+   "visual": {
+    "type": "stat",
+    "value": 7,
+    "unit": "",
+    "label": "Venus flybys",
+    "emoji": "🛰️",
+    "hot": false,
+    "from": 0,
+    "prefix": ""
+   },
+   "bg": "space"
+  },
+  {
+   "clock": "CLOSE UP",
+   "vo": "If you made it, the surface is about five thousand five hundred degrees. You'd vanish long before.",
+   "visual": {
+    "type": "stat",
+    "value": 5500,
+    "unit": "°C",
+    "label": "surface of the Sun",
+    "emoji": "🔥",
+    "hot": true,
+    "from": 0,
+    "prefix": ""
+   }
+  },
+  {
+   "clock": "THE TWIST",
+   "vo": "The Sun is the easiest thing to see and the hardest to hit. So, what if you tried to fall into the Sun?",
+   "visual": {
+    "type": "hero",
+    "emoji": "🎯",
+    "tag": "HARD MODE"
+   }
+  }
+ ]
+}

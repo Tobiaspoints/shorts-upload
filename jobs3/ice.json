@@ -1,0 +1,90 @@
+{
+ "title": "What if all the ice on Earth melted? 🧊 #shorts",
+ "question": "What if all the *ice* on Earth *melted?*",
+ "theme": "ice",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "gap": 0.1,
+ "scenes": [
+  {
+   "clock": "DAY 0",
+   "vo": "If every bit of ice on Earth melted, sea levels would rise around seventy metres. Say goodbye to London.",
+   "visual": {
+    "type": "stat",
+    "value": 70,
+    "unit": " m",
+    "label": "sea level rise",
+    "emoji": "🌊",
+    "hot": true,
+    "from": 0,
+    "prefix": ""
+   }
+  },
+  {
+   "clock": "YEAR 1",
+   "vo": "Most of that water is locked in Antarctica. Its ice is up to four kilometres thick.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🧊",
+    "tag": "4 KM THICK",
+    "side": [
+     "🐧",
+     "🐧"
+    ]
+   }
+  },
+  {
+   "clock": "CENTURY 1",
+   "vo": "London, New York, Amsterdam, Shanghai. All underwater.",
+   "visual": {
+    "type": "swarm",
+    "items": [
+     "🏙️",
+     "🌊",
+     "🗽",
+     "🌊",
+     "🏰",
+     "🌊"
+    ]
+   },
+   "bg": "ocean"
+  },
+  {
+   "clock": "MILLENNIA",
+   "vo": "Whole countries shrink. The coastline of every continent is redrawn.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🗺️",
+    "tag": "REDRAWN",
+    "fx": "shrink"
+   },
+   "bg": "ocean"
+  },
+  {
+   "clock": "HOW LONG",
+   "vo": "The good news? Melting all of it would take thousands of years.",
+   "visual": {
+    "type": "stat",
+    "value": 5000,
+    "unit": " yrs",
+    "label": "to melt it all",
+    "emoji": "⏳",
+    "hot": false,
+    "from": 0,
+    "prefix": ""
+   },
+   "bg": "sky"
+  },
+  {
+   "clock": "THE TWIST",
+   "vo": "But even a few metres would flood cities where hundreds of millions live. So, what if all the ice melted?",
+   "visual": {
+    "type": "hero",
+    "emoji": "🏘️",
+    "tag": "FLOODED",
+    "fx": "shake"
+   },
+   "bg": "ocean"
+  }
+ ]
+}

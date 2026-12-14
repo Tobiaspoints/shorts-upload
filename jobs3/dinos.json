@@ -1,0 +1,78 @@
+{
+ "title": "What if dinosaurs were alive today? 🦖 #shorts",
+ "question": "What if *dinosaurs* were alive *today?*",
+ "theme": "night",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "gap": 0.1,
+ "scenes": [
+  {
+   "clock": "DAY 1",
+   "vo": "Dinosaurs are back, today. Your first problem isn't the T. rex. It's the bugs and germs they've never met.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🦖",
+    "tag": "THEY'RE BACK",
+    "fx": "shake"
+   }
+  },
+  {
+   "clock": "DAY 1",
+   "vo": "A T. rex could bite with over three tonnes of force. Enough to crush a car.",
+   "visual": {
+    "type": "stat",
+    "value": 3,
+    "unit": " tonnes",
+    "label": "bite force",
+    "emoji": "🦷",
+    "hot": true,
+    "from": 0,
+    "prefix": ""
+   }
+  },
+  {
+   "clock": "WEEK 1",
+   "vo": "The giant plant eaters would strip forests and farms bare. A big sauropod ate hundreds of kilos a day.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🦕",
+    "side": [
+     "🌳",
+     "🌽",
+     "🥬"
+    ]
+   }
+  },
+  {
+   "clock": "MONTH 1",
+   "vo": "But modern germs, plants and weather are all new to them. Many would get sick fast.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🦠",
+    "tag": "NO IMMUNITY"
+   },
+   "bg": "toxic"
+  },
+  {
+   "clock": "YEAR 1",
+   "vo": "Here's the twist. Dinosaurs never fully left. Birds are living dinosaurs.",
+   "visual": {
+    "type": "versus",
+    "left": "🦖",
+    "leftLabel": "T. rex",
+    "right": "🐔",
+    "rightLabel": "Chicken",
+    "mid": "="
+   }
+  },
+  {
+   "clock": "NOW",
+   "vo": "So the closest thing to a T. rex might be in your fridge. So, what if dinosaurs were alive today?",
+   "visual": {
+    "type": "hero",
+    "emoji": "🍗",
+    "tag": "RELATIVE"
+   }
+  }
+ ]
+}

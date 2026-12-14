@@ -1,0 +1,81 @@
+{
+ "title": "What if Earth turned into a black hole? 🕳️ #shorts",
+ "question": "What if *Earth* became a *black hole?*",
+ "theme": "space",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "gap": 0.1,
+ "scenes": [
+  {
+   "clock": "0.0 SEC",
+   "vo": "If Earth turned into a black hole, it would be smaller than a marble. But the Moon wouldn't even notice.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🌍",
+    "fx": "shrink"
+   }
+  },
+  {
+   "clock": "0.1 SEC",
+   "vo": "To make a black hole, you squeeze all of Earth's mass down to about two centimetres across.",
+   "visual": {
+    "type": "stat",
+    "value": 2,
+    "unit": " cm",
+    "label": "Earth's new size",
+    "emoji": "🔮",
+    "hot": false,
+    "from": 0,
+    "prefix": ""
+   }
+  },
+  {
+   "clock": "1 SEC",
+   "vo": "Everything on the surface, you, the oceans, the cities, gets pulled in and crushed.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🕳️",
+    "tag": "CRUSHED",
+    "fx": "shake",
+    "side": [
+     "🏙️",
+     "🌊",
+     "🧍"
+    ]
+   }
+  },
+  {
+   "clock": "1 DAY",
+   "vo": "But the Moon keeps orbiting exactly as before. Same mass, same gravity, from far away.",
+   "visual": {
+    "type": "versus",
+    "left": "🌕",
+    "leftLabel": "Moon",
+    "right": "🕳️",
+    "rightLabel": "Tiny Earth",
+    "mid": "↻"
+   }
+  },
+  {
+   "clock": "1 YEAR",
+   "vo": "And the black hole still goes around the Sun, every 365 days, like nothing happened.",
+   "visual": {
+    "type": "hero",
+    "emoji": "☀️",
+    "side": [
+     "🕳️"
+    ]
+   },
+   "bg": "gold"
+  },
+  {
+   "clock": "THE TWIST",
+   "vo": "From space, the only clue would be a missing blue planet. So, what if Earth became a black hole?",
+   "visual": {
+    "type": "hero",
+    "emoji": "👀",
+    "tag": "WHERE?"
+   }
+  }
+ ]
+}

@@ -1,0 +1,80 @@
+{
+ "title": "What if Earth lost its magnetic field? 🧲 #shorts",
+ "question": "What if Earth lost its *magnetic field?*",
+ "theme": "space",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "gap": 0.1,
+ "scenes": [
+  {
+   "clock": "0 SEC",
+   "vo": "Earth's magnetic field just switched off. You can't see it. But Mars shows us what happens next.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🧲",
+    "tag": "OFF",
+    "fx": "flash"
+   }
+  },
+  {
+   "clock": "1 MIN",
+   "vo": "Every compass on Earth stops pointing north. Birds and sea turtles that navigate with it get lost.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🧭",
+    "fx": "spin",
+    "side": [
+     "🐦",
+     "🐢"
+    ]
+   }
+  },
+  {
+   "clock": "1 DAY",
+   "vo": "The Sun's particles slam into our atmosphere. Northern lights appear all over the world.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🌌",
+    "tag": "AURORAS",
+    "side": [
+     "✨",
+     "✨",
+     "✨"
+    ]
+   },
+   "bg": "night"
+  },
+  {
+   "clock": "1 YEAR",
+   "vo": "Satellites and power grids get hit harder by solar storms. Pilots and astronauts get more radiation.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🛰️",
+    "tag": "DAMAGED",
+    "fx": "shake"
+   }
+  },
+  {
+   "clock": "MILLIONS OF YEARS",
+   "vo": "Slowly, the solar wind strips away our air. That's likely what happened to Mars.",
+   "visual": {
+    "type": "versus",
+    "left": "🌍",
+    "leftLabel": "Earth",
+    "right": "🔴",
+    "rightLabel": "Mars",
+    "mid": "→"
+   },
+   "bg": "fire"
+  },
+  {
+   "clock": "THE TWIST",
+   "vo": "The thing keeping our sky is invisible. So, what if Earth lost its magnetic field?",
+   "visual": {
+    "type": "hero",
+    "emoji": "🛡️",
+    "tag": "INVISIBLE"
+   }
+  }
+ ]
+}

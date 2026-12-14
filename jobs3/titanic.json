@@ -1,0 +1,77 @@
+{
+ "title": "What if the Titanic never sank? 🚢 #shorts",
+ "question": "What if the *Titanic* never *sank?*",
+ "theme": "ocean",
+ "voice": "am_michael",
+ "speed": 1.05,
+ "gap": 0.1,
+ "scenes": [
+  {
+   "clock": "APRIL 1912",
+   "vo": "The Titanic misses the iceberg by a few metres and sails on to New York. You'd think it would be famous forever. It wouldn't.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🚢",
+    "tag": "MISSED IT",
+    "fx": "flash"
+   }
+  },
+  {
+   "clock": "1912",
+   "vo": "It arrives in New York, one of the biggest ships in the world. But nobody remembers ships that arrive on time.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🗽",
+    "side": [
+     "🚢",
+     "🎉"
+    ]
+   },
+   "bg": "sky"
+  },
+  {
+   "clock": "1914",
+   "vo": "It would likely have been turned into a troop ship for World War One, like its sister ships.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🪖",
+    "tag": "WAR SHIP"
+   },
+   "bg": "night"
+  },
+  {
+   "clock": "1935",
+   "vo": "Its sister ship Olympic sailed for over twenty years, then was scrapped for metal.",
+   "visual": {
+    "type": "stat",
+    "value": 24,
+    "unit": " yrs",
+    "label": "Olympic's career",
+    "emoji": "⚓",
+    "hot": false,
+    "from": 0,
+    "prefix": ""
+   }
+  },
+  {
+   "clock": "1930s",
+   "vo": "So the Titanic would probably have been scrapped too. No film, no song, no legend.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🔩",
+    "tag": "SCRAPPED",
+    "fx": "shake"
+   },
+   "bg": "fire"
+  },
+  {
+   "clock": "THE TWIST",
+   "vo": "The sinking is the only reason we remember it. So, what if the Titanic never sank?",
+   "visual": {
+    "type": "hero",
+    "emoji": "🎬",
+    "tag": "NO MOVIE"
+   }
+  }
+ ]
+}
