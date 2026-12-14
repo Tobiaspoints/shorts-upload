@@ -128,7 +128,7 @@ const Visual: React.FC<{v: any}> = ({v}) => {
     return <div style={{...wrap, gap: 30}}>
       {[[v.left, v.leftLabel, l, -1], [v.right, v.rightLabel, r, 1]].map(([e, lab, q, s]: any, i) => <React.Fragment key={i}>
         {i === 1 && <div style={{fontFamily: FONT, fontWeight: 900, fontSize: 110, color: RED, WebkitTextStroke: '4px #000', transform: `scale(${0.6 + 0.4 * sp(f, fps, 4, 6)})`}}>{v.mid || 'VS'}</div>}
-        <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', transform: `translateX(${(1 - q) * s * 500}px)`}}>
+        <div style={{display: 'flex', flexDirection: 'column', alignItems: 'center', transform: `translateX(${(1 - q) * s * 120}px)`}}>
           <div style={{fontSize: 230}}>{e}</div>
           <div style={{fontFamily: FONT, fontWeight: 900, fontSize: 48, color: WHITE, textTransform: 'uppercase', textShadow: '0 4px 0 #000', maxWidth: 380, textAlign: 'center'}}>{lab}</div>
         </div></React.Fragment>)}
