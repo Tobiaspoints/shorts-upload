@@ -57,7 +57,7 @@
     "label": "Teeth left",
     "from": 32,
     "to": 20,
-    "unit": "",
+    "unit": "/32",
     "max": 32
    }
   },
