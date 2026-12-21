@@ -1,0 +1,83 @@
+{
+ "title": "What if Santa delivered every present in one night? 🎅 #shorts",
+ "question": "What if *Santa* delivered every present in *one night?*",
+ "theme": "night",
+ "voice": "am_echo",
+ "speed": 1.15,
+ "gap": 0.1,
+ "scenes": [
+  {
+   "clock": "CHRISTMAS EVE",
+   "vo": "Santa has one night to visit every child on Earth. The maths is terrifying.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🎅",
+    "tag": "1 NIGHT",
+    "fx": "flash"
+   }
+  },
+  {
+   "clock": "32 HOURS",
+   "vo": "There are around two billion children on Earth. Thanks to time zones, he gets about thirty two hours.",
+   "visual": {
+    "type": "stat",
+    "value": 2,
+    "unit": " BILLION",
+    "label": "Children on Earth",
+    "emoji": "🧒",
+    "hot": false,
+    "from": 0,
+    "prefix": ""
+   }
+  },
+  {
+   "clock": "EVERY SECOND",
+   "vo": "That's about seven thousand homes every single second.",
+   "visual": {
+    "type": "stat",
+    "value": 7000,
+    "unit": "",
+    "label": "Homes per second",
+    "emoji": "🏠",
+    "hot": false,
+    "from": 0,
+    "prefix": ""
+   }
+  },
+  {
+   "clock": "FULL SPEED",
+   "vo": "To pull that off, the sleigh would fly at around a thousand kilometres every second.",
+   "visual": {
+    "type": "stat",
+    "value": 1000,
+    "unit": " km/s",
+    "label": "Sleigh speed",
+    "emoji": "🦌",
+    "hot": true,
+    "from": 0,
+    "prefix": ""
+   },
+   "bg": "fire"
+  },
+  {
+   "clock": "0.1 SEC",
+   "vo": "At that speed, air friction would set the reindeer on fire in a split second.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🔥",
+    "tag": "TOO FAST",
+    "fx": "shake"
+   },
+   "bg": "fire"
+  },
+  {
+   "clock": "THE TWIST",
+   "vo": "The twist? Each stop would last less than a thousandth of a second. No time for a mince pie. So, what if Santa delivered every present in one night?",
+   "visual": {
+    "type": "hero",
+    "emoji": "🥧",
+    "tag": "NO TIME"
+   }
+  }
+ ]
+}

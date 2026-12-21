@@ -1,0 +1,66 @@
+{
+ "title": "What if Earth stopped spinning? 🌍 #shorts",
+ "question": "What if Earth *stopped* *spinning?*",
+ "theme": "space",
+ "voice": "am_echo",
+ "speed": 1.15,
+ "gap": 0.1,
+ "scenes": [
+  {
+   "clock": "0 SEC",
+   "vo": "If Earth stopped spinning, you wouldn't stop. In Britain, you'd fly east at a thousand kilometres an hour.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🌍",
+    "tag": "STOPPED",
+    "fx": "flash"
+   }
+  },
+  {
+   "clock": "1 SEC",
+   "vo": "At the equator it's even worse. Sixteen hundred kilometres an hour. Buildings, trees and cars all flung sideways.",
+   "visual": {
+    "type": "stat",
+    "value": 1670,
+    "unit": " km/h",
+    "label": "Spin speed at the equator",
+    "emoji": "🌀",
+    "hot": false,
+    "from": 0,
+    "prefix": ""
+   },
+   "bg": "fire"
+  },
+  {
+   "clock": "1 HOUR",
+   "vo": "The oceans keep moving too. Giant waves sweep right across the continents.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🌊",
+    "fx": "shake"
+   },
+   "bg": "ocean"
+  },
+  {
+   "clock": "1 YEAR",
+   "vo": "Survive that, and one day now lasts a whole year. Six months of daylight, then six months of night.",
+   "visual": {
+    "type": "versus",
+    "left": "☀️",
+    "leftLabel": "6 months day",
+    "right": "🌑",
+    "rightLabel": "6 months night",
+    "mid": "+"
+   }
+  },
+  {
+   "clock": "THE TWIST",
+   "vo": "The twist? The oceans slowly drain towards the poles, leaving one giant continent around the middle. So, what if Earth stopped spinning?",
+   "visual": {
+    "type": "hero",
+    "emoji": "🗺️",
+    "tag": "NEW WORLD"
+   }
+  }
+ ]
+}

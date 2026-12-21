@@ -1,0 +1,74 @@
+{
+ "title": "What if you stopped brushing your teeth? 🦷 #shorts",
+ "question": "What if you *stopped* brushing your *teeth?*",
+ "theme": "toxic",
+ "voice": "am_echo",
+ "speed": 1.15,
+ "gap": 0.1,
+ "scenes": [
+  {
+   "clock": "DAY 1",
+   "vo": "Stop brushing your teeth, and within a day there's a sticky film of bacteria on every tooth.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🦷",
+    "tag": "DAY 1",
+    "fx": "flash"
+   }
+  },
+  {
+   "clock": "RIGHT NOW",
+   "vo": "Your mouth is home to around seven hundred kinds of bacteria, and they love sugar.",
+   "visual": {
+    "type": "stat",
+    "value": 700,
+    "unit": "",
+    "label": "Kinds of mouth bacteria",
+    "emoji": "🦠",
+    "hot": false,
+    "from": 0,
+    "prefix": ""
+   }
+  },
+  {
+   "clock": "DAY 3",
+   "vo": "Within a few days that plaque starts hardening into tartar. A toothbrush can't get it off.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🪨",
+    "tag": "TARTAR"
+   }
+  },
+  {
+   "clock": "WEEK 2",
+   "vo": "Your gums go red and swollen, and start bleeding. That's gum disease starting.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🩸",
+    "fx": "shake"
+   }
+  },
+  {
+   "clock": "YEARS",
+   "vo": "Leave it for years, and your gums pull away. Teeth can loosen and fall out.",
+   "visual": {
+    "type": "meter",
+    "emoji": "🦷",
+    "label": "Teeth left",
+    "from": 32,
+    "to": 20,
+    "unit": "",
+    "max": 32
+   }
+  },
+  {
+   "clock": "THE TWIST",
+   "vo": "The twist? Gum disease has been linked to heart disease. Brushing might protect more than your smile. So, what if you stopped brushing your teeth?",
+   "visual": {
+    "type": "hero",
+    "emoji": "❤️",
+    "tag": "LINKED"
+   }
+  }
+ ]
+}

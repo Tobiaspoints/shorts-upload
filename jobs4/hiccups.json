@@ -1,0 +1,75 @@
+{
+ "title": "What if you never stopped hiccuping? 😖 #shorts",
+ "question": "What if you *never* stopped *hiccuping?*",
+ "theme": "toxic",
+ "voice": "am_echo",
+ "speed": 1.15,
+ "gap": 0.1,
+ "scenes": [
+  {
+   "clock": "YEAR 0",
+   "vo": "One man hiccuped for sixty eight years straight. Here's what that's like.",
+   "visual": {
+    "type": "hero",
+    "emoji": "😖",
+    "tag": "HIC!",
+    "fx": "flash"
+   }
+  },
+  {
+   "clock": "1922",
+   "vo": "Charles Osborne started hiccuping in 1922 while lifting a pig. He didn't stop until 1990.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🐖",
+    "tag": "1922"
+   }
+  },
+  {
+   "clock": "68 YEARS",
+   "vo": "That's an estimated four hundred and thirty million hiccups.",
+   "visual": {
+    "type": "stat",
+    "value": 430,
+    "unit": " MILLION",
+    "label": "Hiccups",
+    "emoji": "😵",
+    "hot": false,
+    "from": 0,
+    "prefix": ""
+   }
+  },
+  {
+   "clock": "WHY?",
+   "vo": "A hiccup is your diaphragm twitching, then your vocal cords snapping shut. That snap is the hic.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🫁",
+    "fx": "shake"
+   }
+  },
+  {
+   "clock": "LIFE",
+   "vo": "He still got married twice and had eight children. Hiccuping the whole time.",
+   "visual": {
+    "type": "hero",
+    "emoji": "👨‍👩‍👧",
+    "side": [
+     "💍",
+     "👶",
+     "👶"
+    ]
+   }
+  },
+  {
+   "clock": "THE TWIST",
+   "vo": "The twist? About a year after his hiccups finally stopped, he died. So, what if you never stopped hiccuping?",
+   "visual": {
+    "type": "hero",
+    "emoji": "🕊️",
+    "tag": "1991"
+   },
+   "bg": "night"
+  }
+ ]
+}

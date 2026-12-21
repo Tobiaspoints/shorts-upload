@@ -1,0 +1,81 @@
+{
+ "title": "What if you lived in space for a year? 👨‍🚀 #shorts",
+ "question": "What if you lived in *space* for a *year?*",
+ "theme": "space",
+ "voice": "am_echo",
+ "speed": 1.15,
+ "gap": 0.1,
+ "scenes": [
+  {
+   "clock": "DAY 0",
+   "vo": "Astronaut Scott Kelly spent a year in space. His twin brother stayed on Earth. Then NASA compared them.",
+   "visual": {
+    "type": "versus",
+    "left": "👨‍🚀",
+    "leftLabel": "Scott",
+    "right": "🧑",
+    "rightLabel": "Mark",
+    "mid": "VS"
+   }
+  },
+  {
+   "clock": "DAY 340",
+   "vo": "Scott came back about five centimetres taller. With no gravity, his spine stretched out.",
+   "visual": {
+    "type": "stat",
+    "value": 5,
+    "unit": " cm",
+    "label": "Taller",
+    "emoji": "📏",
+    "hot": false,
+    "from": 0,
+    "prefix": ""
+   }
+  },
+  {
+   "clock": "EVERY MONTH",
+   "vo": "Without gravity, astronauts lose around one percent of their bone every month.",
+   "visual": {
+    "type": "meter",
+    "emoji": "🦴",
+    "label": "Bone",
+    "from": 100,
+    "to": 88,
+    "unit": "%",
+    "max": 100
+   }
+  },
+  {
+   "clock": "EVERY DAY",
+   "vo": "Fluid floats up to your head. Your face puffs up and your eyeballs can change shape.",
+   "visual": {
+    "type": "hero",
+    "emoji": "👁️",
+    "fx": "grow"
+   }
+  },
+  {
+   "clock": "EVERY DAY",
+   "vo": "And he saw sixteen sunrises every single day.",
+   "visual": {
+    "type": "stat",
+    "value": 16,
+    "unit": "",
+    "label": "Sunrises a day",
+    "emoji": "🌅",
+    "hot": false,
+    "from": 0,
+    "prefix": ""
+   }
+  },
+  {
+   "clock": "THE TWIST",
+   "vo": "The twist? Because he moved so fast, he aged a tiny fraction of a second less than his twin. So, what if you lived in space for a year?",
+   "visual": {
+    "type": "hero",
+    "emoji": "⏳",
+    "tag": "YOUNGER"
+   }
+  }
+ ]
+}

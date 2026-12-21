@@ -1,0 +1,78 @@
+{
+ "title": "What if you fell out of a plane with no parachute? 🪂 #shorts",
+ "question": "What if you fell out of a *plane* with *no parachute?*",
+ "theme": "sky",
+ "voice": "am_echo",
+ "speed": 1.15,
+ "gap": 0.1,
+ "scenes": [
+  {
+   "clock": "0 SEC",
+   "vo": "You fall out of a plane, ten kilometres up. You've got about three minutes before you hit the ground.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🧍",
+    "tag": "NO CHUTE",
+    "fx": "fall"
+   }
+  },
+  {
+   "clock": "15 SEC",
+   "vo": "You speed up to around two hundred kilometres an hour, then stop getting faster. The air pushes back.",
+   "visual": {
+    "type": "stat",
+    "value": 200,
+    "unit": " km/h",
+    "label": "Top falling speed",
+    "emoji": "💨",
+    "hot": false,
+    "from": 0,
+    "prefix": ""
+   }
+  },
+  {
+   "clock": "30 SEC",
+   "vo": "Up there it's minus fifty and the air is thin. You might pass out, then wake up lower down.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🥶",
+    "tag": "-50°C"
+   }
+  },
+  {
+   "clock": "2 MIN",
+   "vo": "Your best chance? Something soft and sloped. Deep snow, trees, a hillside.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🌲",
+    "side": [
+     "❄️",
+     "⛰️"
+    ]
+   }
+  },
+  {
+   "clock": "1972",
+   "vo": "In 1972, flight attendant Vesna Vulović fell over ten kilometres, still inside part of the plane, and survived.",
+   "visual": {
+    "type": "stat",
+    "value": 10160,
+    "unit": " m",
+    "label": "Her fall",
+    "emoji": "✈️",
+    "hot": false,
+    "from": 0,
+    "prefix": ""
+   }
+  },
+  {
+   "clock": "THE TWIST",
+   "vo": "The twist? She still holds the world record, and she couldn't remember any of it. So, what if you fell out of a plane with no parachute?",
+   "visual": {
+    "type": "hero",
+    "emoji": "🏆",
+    "tag": "RECORD"
+   }
+  }
+ ]
+}

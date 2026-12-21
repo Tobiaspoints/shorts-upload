@@ -1,0 +1,71 @@
+{
+ "title": "What if a whale swallowed you? 🐋 #shorts",
+ "question": "What if a *whale* *swallowed* you?",
+ "theme": "ocean",
+ "voice": "am_echo",
+ "speed": 1.15,
+ "gap": 0.1,
+ "scenes": [
+  {
+   "clock": "0 SEC",
+   "vo": "In 2021, a lobster diver in Massachusetts got swallowed by a humpback whale. And he lived.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🐋",
+    "tag": "GULP",
+    "fx": "flash"
+   }
+  },
+  {
+   "clock": "5 SEC",
+   "vo": "Michael Packard said everything went black. He could feel the whale's muscles squeezing him.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🌑",
+    "fx": "shake"
+   },
+   "bg": "night"
+  },
+  {
+   "clock": "15 SEC",
+   "vo": "He was still breathing through his scuba gear, and he was sure he was going to die.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🤿",
+    "tag": "STILL ALIVE"
+   }
+  },
+  {
+   "clock": "30 SEC",
+   "vo": "Then the whale shot to the surface, shook its head, and spat him out.",
+   "visual": {
+    "type": "hero",
+    "emoji": "💦",
+    "tag": "SPAT OUT",
+    "fx": "flash"
+   }
+  },
+  {
+   "clock": "WHY?",
+   "vo": "A humpback's throat is far too narrow for a person. It eats tiny fish and krill. He was a mistake.",
+   "visual": {
+    "type": "versus",
+    "left": "🐋",
+    "leftLabel": "Humpback",
+    "right": "🦐",
+    "rightLabel": "Krill",
+    "mid": ">"
+   }
+  },
+  {
+   "clock": "THE TWIST",
+   "vo": "The twist? A sperm whale could swallow you whole, and inside its stomach there's no air at all. So, what if a whale swallowed you?",
+   "visual": {
+    "type": "hero",
+    "emoji": "🐳",
+    "tag": "NO AIR"
+   },
+   "bg": "night"
+  }
+ ]
+}

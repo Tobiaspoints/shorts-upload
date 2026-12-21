@@ -1,0 +1,79 @@
+{
+ "title": "What if you ate 6,000 calories on Christmas Day? 🦃 #shorts",
+ "question": "What if you ate *6,000 calories* on *Christmas Day?*",
+ "theme": "gold",
+ "voice": "am_echo",
+ "speed": 1.15,
+ "gap": 0.1,
+ "scenes": [
+  {
+   "clock": "CHRISTMAS DAY",
+   "vo": "Some estimates say Brits eat around six thousand calories on Christmas Day. That's nearly three days of food.",
+   "visual": {
+    "type": "stat",
+    "value": 6000,
+    "unit": "",
+    "label": "Calories on Christmas Day",
+    "emoji": "🦃",
+    "hot": false,
+    "from": 0,
+    "prefix": ""
+   }
+  },
+  {
+   "clock": "4 PM",
+   "vo": "And that sleepy feeling isn't the turkey. Scientists say it's mostly the sheer size of the meal.",
+   "visual": {
+    "type": "hero",
+    "emoji": "😴",
+    "tag": "NOT THE TURKEY"
+   }
+  },
+  {
+   "clock": "BURN IT OFF",
+   "vo": "To burn six thousand calories, you'd have to walk about sixty miles.",
+   "visual": {
+    "type": "stat",
+    "value": 60,
+    "unit": " miles",
+    "label": "Walk to burn it off",
+    "emoji": "🚶",
+    "hot": false,
+    "from": 0,
+    "prefix": ""
+   }
+  },
+  {
+   "clock": "BOXING DAY",
+   "vo": "But one big day won't make you fat. A pound of fat takes about three and a half thousand extra calories.",
+   "visual": {
+    "type": "hero",
+    "emoji": "⚖️",
+    "tag": "+1 LB"
+   }
+  },
+  {
+   "clock": "NEXT MORNING",
+   "vo": "So Christmas Day adds roughly one pound. The jump on the scales next morning is mostly water and food.",
+   "visual": {
+    "type": "meter",
+    "emoji": "💧",
+    "label": "Scale jump that's water",
+    "from": 0,
+    "to": 80,
+    "unit": "%",
+    "max": 100
+   }
+  },
+  {
+   "clock": "THE TWIST",
+   "vo": "The real danger? The leftovers. Boxing Day, then the day after that. So, what if you ate six thousand calories on Christmas Day?",
+   "visual": {
+    "type": "hero",
+    "emoji": "🥪",
+    "tag": "LEFTOVERS",
+    "fx": "shake"
+   }
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "title": "What if you cracked your knuckles every day? ✊ #shorts",
+ "question": "What if you *cracked your knuckles* every *day?*",
+ "theme": "gold",
+ "voice": "am_echo",
+ "speed": 1.15,
+ "gap": 0.1,
+ "scenes": [
+  {
+   "clock": "DAY 0",
+   "vo": "Everyone says cracking your knuckles gives you arthritis. One doctor spent sixty years testing it.",
+   "visual": {
+    "type": "hero",
+    "emoji": "✊",
+    "tag": "CRACK!",
+    "fx": "flash"
+   }
+  },
+  {
+   "clock": "THE POP",
+   "vo": "That pop is a gas bubble forming in the fluid inside your joint. It's not your bones grinding.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🫧",
+    "fx": "grow"
+   }
+  },
+  {
+   "clock": "20 MIN",
+   "vo": "That's why you can't crack the same knuckle again straight away. It needs around twenty minutes to reset.",
+   "visual": {
+    "type": "stat",
+    "value": 20,
+    "unit": " MIN",
+    "label": "Until it cracks again",
+    "emoji": "⏱️",
+    "hot": false,
+    "from": 0,
+    "prefix": ""
+   }
+  },
+  {
+   "clock": "60 YEARS",
+   "vo": "Doctor Donald Unger cracked the knuckles on his left hand every day for sixty years. Never his right.",
+   "visual": {
+    "type": "hero",
+    "emoji": "👨‍⚕️",
+    "tag": "60 YEARS"
+   }
+  },
+  {
+   "clock": "RESULT",
+   "vo": "Then he compared his hands. No arthritis in either one.",
+   "visual": {
+    "type": "versus",
+    "left": "✋",
+    "leftLabel": "Cracked",
+    "right": "🤚",
+    "rightLabel": "Never cracked",
+    "mid": "="
+   }
+  },
+  {
+   "clock": "THE TWIST",
+   "vo": "The twist? He won an Ig Nobel prize for it. So, what if you cracked your knuckles every day?",
+   "visual": {
+    "type": "hero",
+    "emoji": "🏆",
+    "tag": "IG NOBEL"
+   }
+  }
+ ]
+}

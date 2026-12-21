@@ -1,0 +1,77 @@
+{
+ "title": "What if you held in a sneeze? 🤧 #shorts",
+ "question": "What if you *held in* a *sneeze?*",
+ "theme": "toxic",
+ "voice": "am_echo",
+ "speed": 1.15,
+ "gap": 0.1,
+ "scenes": [
+  {
+   "clock": "0 SEC",
+   "vo": "In 2018, a man in Leicester held in a sneeze and tore a hole in his throat. Here's how.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🤧",
+    "tag": "HELD IN",
+    "fx": "flash"
+   }
+  },
+  {
+   "clock": "0.1 SEC",
+   "vo": "A sneeze blasts out of you so hard, the droplets can fly up to eight metres.",
+   "visual": {
+    "type": "stat",
+    "value": 8,
+    "unit": " m",
+    "label": "Sneeze spray distance",
+    "emoji": "💨",
+    "hot": false,
+    "from": 0,
+    "prefix": ""
+   }
+  },
+  {
+   "clock": "BLOCKED",
+   "vo": "Pinch your nose and shut your mouth, and all that pressure has nowhere to go.",
+   "visual": {
+    "type": "hero",
+    "emoji": "😤",
+    "tag": "PRESSURE",
+    "fx": "shake"
+   }
+  },
+  {
+   "clock": "1 SEC",
+   "vo": "It can force air into your ears, your eyes, even the soft tissue in your neck.",
+   "visual": {
+    "type": "hero",
+    "emoji": "👂",
+    "side": [
+     "👁️",
+     "🫁"
+    ]
+   }
+  },
+  {
+   "clock": "1 WEEK",
+   "vo": "He spent a week in hospital, fed through a tube, barely able to speak or swallow.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🏥",
+    "tag": "7 DAYS"
+   }
+  },
+  {
+   "clock": "THE TWIST",
+   "vo": "The twist? Doctors say it's rare. Your body is built to let it out, so let it out. So, what if you held in a sneeze?",
+   "visual": {
+    "type": "versus",
+    "left": "🤧",
+    "leftLabel": "Let it out",
+    "right": "😤",
+    "rightLabel": "Hold it in",
+    "mid": ">"
+   }
+  }
+ ]
+}

@@ -1,0 +1,73 @@
+{
+ "title": "What if you ate the world's hottest chilli? 🌶️ #shorts",
+ "question": "What if you ate the world's *hottest* *chilli?*",
+ "theme": "fire",
+ "voice": "am_echo",
+ "speed": 1.15,
+ "gap": 0.1,
+ "scenes": [
+  {
+   "clock": "0 SEC",
+   "vo": "The world's hottest chilli is hundreds of times hotter than a jalapeño. Here's what happens when you eat one.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🌶️",
+    "tag": "HOTTEST",
+    "fx": "flash"
+   }
+  },
+  {
+   "clock": "5 SEC",
+   "vo": "Your mouth isn't really burning. A chemical called capsaicin tricks your heat nerves, so your brain thinks you're on fire.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🔥",
+    "fx": "grow"
+   }
+  },
+  {
+   "clock": "30 SEC",
+   "vo": "Your eyes stream, your nose runs, you sweat, and your heart speeds up. Your body's trying to cool down.",
+   "visual": {
+    "type": "hero",
+    "emoji": "😭",
+    "side": [
+     "💧",
+     "💦",
+     "💧"
+    ]
+   }
+  },
+  {
+   "clock": "1 MIN",
+   "vo": "Water just spreads it around. Milk works better, because it helps wash the capsaicin away.",
+   "visual": {
+    "type": "versus",
+    "left": "💧",
+    "leftLabel": "Water",
+    "right": "🥛",
+    "rightLabel": "Milk",
+    "mid": ">"
+   }
+  },
+  {
+   "clock": "2018",
+   "vo": "In 2018, a man in a chilli contest got thunderclap headaches after eating a Carolina Reaper.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🤕",
+    "tag": "HOSPITAL",
+    "fx": "shake"
+   }
+  },
+  {
+   "clock": "THE TWIST",
+   "vo": "The twist? Your brain releases endorphins to fight the pain. That's why some people get hooked on spicy food. So, what if you ate the world's hottest chilli?",
+   "visual": {
+    "type": "hero",
+    "emoji": "🧠",
+    "tag": "HOOKED"
+   }
+  }
+ ]
+}

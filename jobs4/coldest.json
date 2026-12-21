@@ -1,0 +1,75 @@
+{
+ "title": "What if you lived in the coldest town on Earth? 🥶 #shorts",
+ "question": "What if you lived in the *coldest town* on *Earth?*",
+ "theme": "ice",
+ "voice": "am_echo",
+ "speed": 1.15,
+ "gap": 0.1,
+ "scenes": [
+  {
+   "clock": "JANUARY",
+   "vo": "In winter it's around minus fifty in this Russian village, and about five hundred people live there.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🏘️",
+    "tag": "-50°C",
+    "fx": "flash"
+   }
+  },
+  {
+   "clock": "RECORD",
+   "vo": "Oymyakon once hit minus sixty seven point seven. The coldest ever recorded where people live.",
+   "visual": {
+    "type": "stat",
+    "value": -67.7,
+    "unit": "°C",
+    "label": "Record low",
+    "emoji": "🌡️",
+    "hot": false,
+    "from": 0,
+    "prefix": ""
+   }
+  },
+  {
+   "clock": "OUTSIDE",
+   "vo": "Step outside and your eyelashes freeze. Your breath crackles as it turns to ice.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🥶",
+    "side": [
+     "❄️",
+     "❄️",
+     "❄️"
+    ]
+   }
+  },
+  {
+   "clock": "ALL DAY",
+   "vo": "Cars are left running all day, because if the engine stops, it might not start again until spring.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🚗",
+    "tag": "ENGINE ON"
+   }
+  },
+  {
+   "clock": "THE GROUND",
+   "vo": "The ground is frozen solid, so to dig a grave they light fires to thaw it first.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🔥",
+    "fx": "shake"
+   },
+   "bg": "fire"
+  },
+  {
+   "clock": "THE TWIST",
+   "vo": "The twist? School only closes when it's colder than about minus fifty two. So, what if you lived in the coldest town on Earth?",
+   "visual": {
+    "type": "hero",
+    "emoji": "🏫",
+    "tag": "STILL OPEN"
+   }
+  }
+ ]
+}

@@ -1,0 +1,75 @@
+{
+ "title": "What if you stopped blinking? 👁️ #shorts",
+ "question": "What if you *stopped* *blinking?*",
+ "theme": "night",
+ "voice": "am_echo",
+ "speed": 1.15,
+ "gap": 0.1,
+ "scenes": [
+  {
+   "clock": "0 SEC",
+   "vo": "Try not to blink while you watch this. Your eyes are already drying out.",
+   "visual": {
+    "type": "hero",
+    "emoji": "👁️",
+    "tag": "DON'T BLINK",
+    "fx": "flash"
+   }
+  },
+  {
+   "clock": "1 MIN",
+   "vo": "You normally blink around fifteen times a minute, and each blink lasts about a tenth of a second.",
+   "visual": {
+    "type": "stat",
+    "value": 15,
+    "unit": "/min",
+    "label": "Normal blinks",
+    "emoji": "😑",
+    "hot": false,
+    "from": 0,
+    "prefix": ""
+   }
+  },
+  {
+   "clock": "10 SEC",
+   "vo": "Stop, and in about ten seconds your eyes start to sting as the tear film breaks up.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🏜️",
+    "fx": "shake"
+   }
+  },
+  {
+   "clock": "HOURS",
+   "vo": "Then they water like crazy trying to fix it. After hours, the front of your eye could get scratched and infected.",
+   "visual": {
+    "type": "hero",
+    "emoji": "😭",
+    "tag": "DAMAGE"
+   }
+  },
+  {
+   "clock": "A LIFETIME",
+   "vo": "Add it up, and about ten percent of your waking life is spent with your eyes shut.",
+   "visual": {
+    "type": "stat",
+    "value": 10,
+    "unit": "%",
+    "label": "Of your day, eyes shut",
+    "emoji": "😴",
+    "hot": false,
+    "from": 0,
+    "prefix": ""
+   }
+  },
+  {
+   "clock": "THE TWIST",
+   "vo": "The twist? You never notice, because your brain deletes every blink from your vision. Did you blink yet? So, what if you stopped blinking?",
+   "visual": {
+    "type": "hero",
+    "emoji": "🧠",
+    "tag": "DELETED"
+   }
+  }
+ ]
+}
