@@ -1,0 +1,89 @@
+{
+ "title": "What if you fell into freezing water? 🥶 #shorts",
+ "question": "What if you fell into *freezing* *water?*",
+ "theme": "ice",
+ "voice": "am_echo",
+ "speed": 1.15,
+ "gap": 0.1,
+ "scenes": [
+  {
+   "clock": "0 SEC",
+   "vo": "You have about one minute in freezing water before you can breathe again. Here's why.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🥶",
+    "tag": "COLD SHOCK",
+    "fx": "flash"
+   }
+  },
+  {
+   "clock": "1 SEC",
+   "vo": "Your body gasps without you choosing to.",
+   "visual": {
+    "type": "hero",
+    "emoji": "😮",
+    "tag": "GASP",
+    "fx": "shake"
+   }
+  },
+  {
+   "clock": "UNDERWATER",
+   "vo": "If your head's under, you breathe water in.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🌊",
+    "tag": "DANGER",
+    "fx": "shake"
+   }
+  },
+  {
+   "clock": "1 MIN",
+   "vo": "Your heart races. This is cold shock, and it peaks in the first minute.",
+   "visual": {
+    "type": "meter",
+    "emoji": "❤️",
+    "label": "Heart rate",
+    "from": 70.0,
+    "to": 160.0,
+    "unit": " bpm",
+    "max": 200.0
+   }
+  },
+  {
+   "clock": "10 MIN",
+   "vo": "After ten minutes, your arms and legs stop working properly.",
+   "visual": {
+    "type": "hero",
+    "emoji": "💪",
+    "tag": "FADING",
+    "fx": "shrink"
+   }
+  },
+  {
+   "clock": "1 HOUR",
+   "vo": "Real hypothermia can take up to an hour.",
+   "visual": {
+    "type": "stat",
+    "value": 1,
+    "unit": " hr",
+    "label": "Until hypothermia",
+    "emoji": "🌡️",
+    "hot": false,
+    "from": 1.0,
+    "prefix": ""
+   }
+  },
+  {
+   "clock": "THE TWIST",
+   "vo": "The twist? Don't swim. Lean back and float for one minute, until the gasping stops. So, what if you fell into freezing water?",
+   "visual": {
+    "type": "versus",
+    "left": "🏊",
+    "leftLabel": "Swim",
+    "right": "🛟",
+    "rightLabel": "Float",
+    "mid": ">"
+   }
+  }
+ ]
+}

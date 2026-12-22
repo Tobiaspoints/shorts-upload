@@ -1,0 +1,86 @@
+{
+ "title": "What if you stopped blinking? 👁️ #shorts",
+ "question": "What if you *stopped* *blinking?*",
+ "theme": "night",
+ "voice": "am_echo",
+ "speed": 1.15,
+ "gap": 0.1,
+ "scenes": [
+  {
+   "clock": "0 SEC",
+   "vo": "What happens if you stop blinking? Don't blink until the end.",
+   "visual": {
+    "type": "hero",
+    "emoji": "👁️",
+    "tag": "DON'T BLINK",
+    "fx": "flash"
+   }
+  },
+  {
+   "clock": "1 MIN",
+   "vo": "You normally blink about fifteen times a minute.",
+   "visual": {
+    "type": "stat",
+    "value": 15,
+    "unit": "",
+    "label": "Blinks a minute",
+    "emoji": "😑",
+    "hot": false,
+    "from": 15.0,
+    "prefix": ""
+   }
+  },
+  {
+   "clock": "10 SEC",
+   "vo": "Stop, and within ten seconds your eyes sting.",
+   "visual": {
+    "type": "hero",
+    "emoji": "😣",
+    "tag": "STING",
+    "fx": "shake"
+   }
+  },
+  {
+   "clock": "HOURS",
+   "vo": "Then they flood with tears. After hours, your eye could get scratched and infected.",
+   "visual": {
+    "type": "hero",
+    "emoji": "😭",
+    "tag": "FLOOD"
+   }
+  },
+  {
+   "clock": "A LIFETIME",
+   "vo": "About ten percent of your waking life, your eyes are shut.",
+   "visual": {
+    "type": "meter",
+    "emoji": "😴",
+    "label": "Eyes shut",
+    "from": 0.0,
+    "to": 10.0,
+    "unit": "%",
+    "max": 100.0
+   }
+  },
+  {
+   "clock": "THE TWIST",
+   "vo": "You never notice, because your brain deletes every blink.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🧠",
+    "tag": "DELETED",
+    "fx": "spin"
+   }
+  },
+  {
+   "clock": "LOOP",
+   "vo": "Did you blink yet? So, what if you stopped blinking?",
+   "visual": {
+    "type": "hero",
+    "emoji": "👁️",
+    "tag": "GOT YOU",
+    "fx": "flash"
+   }
+  }
+ ]
+}

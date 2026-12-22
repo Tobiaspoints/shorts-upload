@@ -1,0 +1,85 @@
+{
+ "title": "What if you ate the world's hottest chilli? 🌶️ #shorts",
+ "question": "What if you ate the world's *hottest* *chilli?*",
+ "theme": "fire",
+ "voice": "am_echo",
+ "speed": 1.15,
+ "gap": 0.1,
+ "scenes": [
+  {
+   "clock": "0 SEC",
+   "vo": "Never drink water after the world's hottest chilli. Here's why it makes things worse.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🌶️",
+    "tag": "NO WATER",
+    "fx": "flash"
+   }
+  },
+  {
+   "clock": "5 SEC",
+   "vo": "Your mouth isn't burning. Capsaicin tricks your heat nerves.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🧠",
+    "tag": "TRICKED",
+    "fx": "shake"
+   }
+  },
+  {
+   "clock": "30 SEC",
+   "vo": "Eyes stream, nose runs, you sweat, your heart speeds up.",
+   "visual": {
+    "type": "swarm",
+    "items": [
+     "😭",
+     "💦",
+     "🥵",
+     "❤️"
+    ]
+   }
+  },
+  {
+   "clock": "1 MIN",
+   "vo": "Water spreads it around. Milk helps wash it away.",
+   "visual": {
+    "type": "versus",
+    "left": "💧",
+    "leftLabel": "Water",
+    "right": "🥛",
+    "rightLabel": "Milk",
+    "mid": "<"
+   }
+  },
+  {
+   "clock": "2018",
+   "vo": "In 2018, a man in a chilli contest got thunderclap headaches from a Carolina Reaper.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🤯",
+    "tag": "HEADACHE",
+    "fx": "flash"
+   }
+  },
+  {
+   "clock": "THE TWIST",
+   "vo": "The twist? Your brain releases endorphins to fight the pain. That's why people get hooked.",
+   "visual": {
+    "type": "hero",
+    "emoji": "😌",
+    "tag": "HOOKED",
+    "fx": "grow"
+   }
+  },
+  {
+   "clock": "LOOP",
+   "vo": "So, what if you ate the world's hottest chilli?",
+   "visual": {
+    "type": "hero",
+    "emoji": "🌶️",
+    "tag": "REAPER",
+    "fx": "shake"
+   }
+  }
+ ]
+}

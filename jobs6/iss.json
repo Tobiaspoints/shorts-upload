@@ -1,0 +1,92 @@
+{
+ "title": "What if you lived in space for a year? 🚀 #shorts",
+ "question": "What if you lived in *space* for a *year?*",
+ "theme": "space",
+ "voice": "am_echo",
+ "speed": 1.15,
+ "gap": 0.1,
+ "scenes": [
+  {
+   "clock": "DAY 0",
+   "vo": "After a year in space, Scott Kelly came back five centimetres taller. What else happens to you?",
+   "visual": {
+    "type": "stat",
+    "value": 5,
+    "unit": " cm",
+    "label": "Taller",
+    "emoji": "🧑‍🚀",
+    "hot": false,
+    "from": 5.0,
+    "prefix": ""
+   }
+  },
+  {
+   "clock": "THE TWINS",
+   "vo": "His twin brother stayed on Earth, so NASA could compare them.",
+   "visual": {
+    "type": "versus",
+    "left": "🧑‍🚀",
+    "leftLabel": "Space",
+    "right": "🧍",
+    "rightLabel": "Earth",
+    "mid": "VS"
+   }
+  },
+  {
+   "clock": "EVERY MONTH",
+   "vo": "Without gravity you lose around one percent of your bone every month.",
+   "visual": {
+    "type": "meter",
+    "emoji": "🦴",
+    "label": "Bone",
+    "from": 100.0,
+    "to": 88.0,
+    "unit": "%",
+    "max": 100.0
+   }
+  },
+  {
+   "clock": "EVERY DAY",
+   "vo": "Fluid floats to your head. Your face puffs up.",
+   "visual": {
+    "type": "hero",
+    "emoji": "😶",
+    "tag": "PUFFY",
+    "fx": "grow"
+   }
+  },
+  {
+   "clock": "EYES",
+   "vo": "Your eyeballs can even change shape.",
+   "visual": {
+    "type": "hero",
+    "emoji": "👁️",
+    "fx": "shake"
+   }
+  },
+  {
+   "clock": "EVERY DAY",
+   "vo": "And you see sixteen sunrises a day.",
+   "visual": {
+    "type": "stat",
+    "value": 16,
+    "unit": "",
+    "label": "Sunrises a day",
+    "emoji": "🌅",
+    "hot": false,
+    "from": 16.0,
+    "prefix": ""
+   }
+  },
+  {
+   "clock": "THE TWIST",
+   "vo": "The twist? Moving that fast, he aged a tiny bit less than his twin. So, what if you lived in space for a year?",
+   "visual": {
+    "type": "hero",
+    "emoji": "⏳",
+    "tag": "YOUNGER",
+    "fx": "spin"
+   }
+  }
+ ]
+}

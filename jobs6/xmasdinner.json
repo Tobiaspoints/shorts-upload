@@ -1,0 +1,100 @@
+{
+ "title": "What if you ate 6,000 calories on Christmas Day? 🦃 #shorts",
+ "question": "What if you ate *6,000 calories* on *Christmas Day?*",
+ "theme": "gold",
+ "voice": "am_echo",
+ "speed": 1.15,
+ "gap": 0.1,
+ "scenes": [
+  {
+   "clock": "CHRISTMAS DAY",
+   "vo": "You'll eat about six thousand calories on Christmas Day. How much weight do you really put on?",
+   "visual": {
+    "type": "stat",
+    "value": 6000,
+    "unit": "",
+    "label": "Calories",
+    "emoji": "🦃",
+    "hot": true,
+    "from": 5000.0,
+    "prefix": ""
+   }
+  },
+  {
+   "clock": "3 DAYS",
+   "vo": "That's nearly three days of food.",
+   "visual": {
+    "type": "swarm",
+    "items": [
+     "🍗",
+     "🥔",
+     "🥧",
+     "🍫",
+     "🍰",
+     "🍷"
+    ]
+   }
+  },
+  {
+   "clock": "4 PM",
+   "vo": "That sleepy feeling? Mostly the size of the meal, not the turkey.",
+   "visual": {
+    "type": "hero",
+    "emoji": "😴",
+    "tag": "FOOD COMA"
+   }
+  },
+  {
+   "clock": "BURN IT OFF",
+   "vo": "To burn it off, you'd walk about sixty miles.",
+   "visual": {
+    "type": "stat",
+    "value": 60,
+    "unit": " miles",
+    "label": "Walk to burn it",
+    "emoji": "🚶",
+    "hot": false,
+    "from": 60.0,
+    "prefix": ""
+   }
+  },
+  {
+   "clock": "THE MATHS",
+   "vo": "A pound of fat takes about thirty five hundred extra calories.",
+   "visual": {
+    "type": "stat",
+    "value": 3500,
+    "unit": "",
+    "label": "Calories per lb of fat",
+    "emoji": "⚖️",
+    "hot": false,
+    "from": 3000.0,
+    "prefix": ""
+   }
+  },
+  {
+   "clock": "BOXING DAY",
+   "vo": "So Christmas Day adds about one pound. The rest on the scales is water.",
+   "visual": {
+    "type": "stat",
+    "value": 1,
+    "unit": " lb",
+    "label": "Real fat gained",
+    "emoji": "⚖️",
+    "hot": false,
+    "from": 1.0,
+    "prefix": ""
+   }
+  },
+  {
+   "clock": "THE TWIST",
+   "vo": "The real danger? The leftovers. So, what if you ate six thousand calories on Christmas Day?",
+   "visual": {
+    "type": "hero",
+    "emoji": "🥪",
+    "tag": "LEFTOVERS",
+    "fx": "grow"
+   }
+  }
+ ]
+}

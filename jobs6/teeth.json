@@ -1,0 +1,82 @@
+{
+ "title": "What if you stopped brushing your teeth? 🦷 #shorts",
+ "question": "What if you *stopped* brushing your *teeth?*",
+ "theme": "toxic",
+ "voice": "am_echo",
+ "speed": 1.15,
+ "gap": 0.1,
+ "scenes": [
+  {
+   "clock": "DAY 1",
+   "vo": "What happens if you stop brushing your teeth? In one day, every tooth is covered.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🦷",
+    "tag": "PLAQUE",
+    "fx": "flash"
+   }
+  },
+  {
+   "clock": "RIGHT NOW",
+   "vo": "Your mouth holds about seven hundred kinds of bacteria. They love sugar.",
+   "visual": {
+    "type": "stat",
+    "value": 700,
+    "unit": "",
+    "label": "Kinds of bacteria",
+    "emoji": "🦠",
+    "hot": true,
+    "from": 500.0,
+    "prefix": ""
+   }
+  },
+  {
+   "clock": "DAY 3",
+   "vo": "In days, plaque hardens into tartar. A brush can't shift it.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🪥",
+    "tag": "TOO LATE",
+    "fx": "shake"
+   }
+  },
+  {
+   "clock": "WEEK 2",
+   "vo": "Your gums go red, swell, and bleed.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🩸",
+    "tag": "GUM DISEASE"
+   }
+  },
+  {
+   "clock": "YEARS",
+   "vo": "Your gums pull away. Teeth can loosen and fall out.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🦷",
+    "fx": "fall"
+   }
+  },
+  {
+   "clock": "THE TWIST",
+   "vo": "The twist? Gum disease is linked to heart disease.",
+   "visual": {
+    "type": "hero",
+    "emoji": "❤️",
+    "tag": "LINKED",
+    "fx": "shake"
+   }
+  },
+  {
+   "clock": "LOOP",
+   "vo": "So, what if you stopped brushing your teeth?",
+   "visual": {
+    "type": "hero",
+    "emoji": "🪥",
+    "tag": "BRUSH",
+    "fx": "spin"
+   }
+  }
+ ]
+}

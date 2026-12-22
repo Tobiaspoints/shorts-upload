@@ -1,0 +1,102 @@
+{
+ "title": "What if Santa delivered every present in one night? 🎅 #shorts",
+ "question": "What if *Santa* delivered every present in *one night?*",
+ "theme": "night",
+ "voice": "am_echo",
+ "speed": 1.15,
+ "gap": 0.1,
+ "scenes": [
+  {
+   "clock": "CHRISTMAS EVE",
+   "vo": "You think your Christmas Eve is busy? Santa has seven thousand homes to visit every second.",
+   "visual": {
+    "type": "stat",
+    "value": 7000,
+    "unit": "",
+    "label": "Homes every second",
+    "emoji": "🎅",
+    "hot": true,
+    "from": 7000.0,
+    "prefix": ""
+   }
+  },
+  {
+   "clock": "2 BILLION",
+   "vo": "There are about two billion children on Earth.",
+   "visual": {
+    "type": "stat",
+    "value": 2,
+    "unit": "bn",
+    "label": "Children",
+    "emoji": "🧒",
+    "hot": false,
+    "from": 2.0,
+    "prefix": ""
+   }
+  },
+  {
+   "clock": "32 HOURS",
+   "vo": "Time zones give him about thirty two hours.",
+   "visual": {
+    "type": "stat",
+    "value": 32,
+    "unit": " hrs",
+    "label": "To do it all",
+    "emoji": "⏰",
+    "hot": false,
+    "from": 32.0,
+    "prefix": ""
+   }
+  },
+  {
+   "clock": "FULL SPEED",
+   "vo": "So the sleigh flies about a thousand kilometres every second.",
+   "visual": {
+    "type": "stat",
+    "value": 1000,
+    "unit": " km/s",
+    "label": "Sleigh speed",
+    "emoji": "🛷",
+    "hot": true,
+    "from": 1000.0,
+    "prefix": ""
+   }
+  },
+  {
+   "clock": "0.1 SEC",
+   "vo": "At that speed, air friction sets the reindeer on fire.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🦌",
+    "tag": "ON FIRE",
+    "fx": "flash",
+    "side": [
+     "🔥",
+     "🔥"
+    ]
+   }
+  },
+  {
+   "clock": "EACH STOP",
+   "vo": "Each stop lasts less than a thousandth of a second.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🏠",
+    "tag": "0.001 SEC",
+    "fx": "shrink"
+   }
+  },
+  {
+   "clock": "THE TWIST",
+   "vo": "The twist? No time for a mince pie. So, what if Santa delivered every present in one night?",
+   "visual": {
+    "type": "versus",
+    "left": "🥧",
+    "leftLabel": "Mince pie",
+    "right": "🎅",
+    "rightLabel": "Santa",
+    "mid": "✖"
+   }
+  }
+ ]
+}

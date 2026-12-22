@@ -1,0 +1,96 @@
+{
+ "title": "What if you never stopped hiccuping? 😵 #shorts",
+ "question": "What if you *never* stopped *hiccuping?*",
+ "theme": "toxic",
+ "voice": "am_echo",
+ "speed": 1.15,
+ "gap": 0.1,
+ "scenes": [
+  {
+   "clock": "0 SEC",
+   "vo": "What if you could never stop hiccuping? It happened to Charles Osborne for sixty eight years.",
+   "visual": {
+    "type": "stat",
+    "value": 68,
+    "unit": " yrs",
+    "label": "Hiccuping",
+    "emoji": "😵",
+    "hot": true,
+    "from": 68.0,
+    "prefix": ""
+   }
+  },
+  {
+   "clock": "1922",
+   "vo": "He started in 1922, while lifting a pig.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🐖",
+    "tag": "HIC!",
+    "fx": "shake"
+   }
+  },
+  {
+   "clock": "1990",
+   "vo": "He didn't stop until 1990.",
+   "visual": {
+    "type": "stat",
+    "value": 1990,
+    "unit": "",
+    "label": "The last hiccup",
+    "emoji": "📅",
+    "hot": false,
+    "from": 1922.0,
+    "prefix": ""
+   }
+  },
+  {
+   "clock": "430 MILLION",
+   "vo": "That's an estimated four hundred and thirty million hiccups.",
+   "visual": {
+    "type": "stat",
+    "value": 430,
+    "unit": "m",
+    "label": "Hiccups",
+    "emoji": "😵",
+    "hot": true,
+    "from": 300.0,
+    "prefix": ""
+   }
+  },
+  {
+   "clock": "WHY?",
+   "vo": "A hiccup is your diaphragm twitching, then your vocal cords snapping shut.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🫁",
+    "tag": "SNAP",
+    "fx": "shake"
+   }
+  },
+  {
+   "clock": "LIFE",
+   "vo": "He still married twice and had eight children.",
+   "visual": {
+    "type": "stat",
+    "value": 8,
+    "unit": "",
+    "label": "Children",
+    "emoji": "👶",
+    "hot": false,
+    "from": 8.0,
+    "prefix": ""
+   }
+  },
+  {
+   "clock": "THE TWIST",
+   "vo": "The twist? About a year after they finally stopped, he died. So, what if you never stopped hiccuping?",
+   "visual": {
+    "type": "hero",
+    "emoji": "🕊️",
+    "tag": "1991",
+    "fx": "grow"
+   }
+  }
+ ]
+}

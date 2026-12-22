@@ -1,0 +1,80 @@
+{
+ "title": "What if a whale swallowed you? 🐋 #shorts",
+ "question": "What if a *whale* *swallowed* you?",
+ "theme": "ocean",
+ "voice": "am_echo",
+ "speed": 1.15,
+ "gap": 0.1,
+ "scenes": [
+  {
+   "clock": "0 SEC",
+   "vo": "You could survive being swallowed by one whale, but never by this one.",
+   "visual": {
+    "type": "versus",
+    "left": "🐋",
+    "leftLabel": "Humpback",
+    "right": "🐳",
+    "rightLabel": "Sperm whale",
+    "mid": "VS"
+   }
+  },
+  {
+   "clock": "2021",
+   "vo": "In 2021, a humpback swallowed lobster diver Michael Packard.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🐋",
+    "tag": "SWALLOWED",
+    "fx": "flash"
+   }
+  },
+  {
+   "clock": "5 SEC",
+   "vo": "Everything went black. He felt the whale's muscles squeezing him.",
+   "visual": {
+    "type": "hero",
+    "emoji": "⬛",
+    "tag": "SQUEEZE",
+    "fx": "shake"
+   }
+  },
+  {
+   "clock": "15 SEC",
+   "vo": "He was still breathing through his scuba gear.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🤿",
+    "tag": "AIR"
+   }
+  },
+  {
+   "clock": "30 SEC",
+   "vo": "Then the whale surfaced, shook its head, and spat him out.",
+   "visual": {
+    "type": "hero",
+    "emoji": "💦",
+    "tag": "SPAT OUT",
+    "fx": "grow"
+   }
+  },
+  {
+   "clock": "WHY?",
+   "vo": "A humpback's throat is far too narrow for a person. He was a mistake.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🦐",
+    "tag": "KRILL ONLY"
+   }
+  },
+  {
+   "clock": "THE TWIST",
+   "vo": "The twist? A sperm whale could swallow you whole, and its stomach has no air at all. So, what if a whale swallowed you?",
+   "visual": {
+    "type": "hero",
+    "emoji": "🐳",
+    "tag": "NO AIR",
+    "fx": "shake"
+   }
+  }
+ ]
+}

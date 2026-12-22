@@ -1,0 +1,95 @@
+{
+ "title": "What if Earth stopped spinning for 1 second? 🌍 #shorts",
+ "question": "What if Earth *stopped* *spinning?*",
+ "theme": "space",
+ "voice": "am_echo",
+ "speed": 1.15,
+ "gap": 0.1,
+ "scenes": [
+  {
+   "clock": "0 SEC",
+   "vo": "If Earth stopped for one second, you'd fly east at a thousand kilometres an hour.",
+   "visual": {
+    "type": "stat",
+    "value": 1000,
+    "unit": " km/h",
+    "label": "You, flying east",
+    "emoji": "🌍",
+    "hot": true,
+    "from": 1000.0,
+    "prefix": ""
+   }
+  },
+  {
+   "clock": "EQUATOR",
+   "vo": "At the equator, it's sixteen hundred.",
+   "visual": {
+    "type": "stat",
+    "value": 1600,
+    "unit": " km/h",
+    "label": "At the equator",
+    "emoji": "💨",
+    "hot": true,
+    "from": 1600.0,
+    "prefix": ""
+   }
+  },
+  {
+   "clock": "1 SEC",
+   "vo": "Buildings, trees and cars, all flung sideways.",
+   "visual": {
+    "type": "swarm",
+    "items": [
+     "🏠",
+     "🌳",
+     "🚗",
+     "🏢",
+     "🚌",
+     "🌲"
+    ]
+   }
+  },
+  {
+   "clock": "1 HOUR",
+   "vo": "The oceans keep going too. Giant waves sweep across whole continents.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🌊",
+    "tag": "TSUNAMI",
+    "fx": "shake"
+   }
+  },
+  {
+   "clock": "1 YEAR",
+   "vo": "Survive that, and one day lasts a whole year.",
+   "visual": {
+    "type": "versus",
+    "left": "☀️",
+    "leftLabel": "6 months day",
+    "right": "🌙",
+    "rightLabel": "6 months night",
+    "mid": "+"
+   }
+  },
+  {
+   "clock": "THE TWIST",
+   "vo": "The twist? The oceans slide to the poles, leaving one giant continent around the middle.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🗺️",
+    "tag": "ONE CONTINENT",
+    "fx": "grow"
+   }
+  },
+  {
+   "clock": "LOOP",
+   "vo": "So, what if Earth stopped spinning?",
+   "visual": {
+    "type": "hero",
+    "emoji": "🌍",
+    "tag": "STOP",
+    "fx": "spin"
+   }
+  }
+ ]
+}

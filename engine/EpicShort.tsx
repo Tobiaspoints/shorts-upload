@@ -184,7 +184,7 @@ const Scene: React.FC<{sc: any; i: number; d: number; spec: any; shake: boolean;
   return <AbsoluteFill style={{transform: `translate(${sx}px, ${sy}px) scale(${punch})`}}>
     <Background theme={sc.bg || spec.theme || 'space'} flash={flash} />
     {sc.clock && <Clock text={sc.clock} />}
-    <Visual v={sc.visual} />
+    <div style={{position: 'absolute', inset: 0, transform: `scale(${f >= 54 ? interpolate(f % 54, [0, 7], [1.08, 1], {extrapolateRight: 'clamp'}) : 1})`}}><Visual v={sc.visual} /></div>
     <Captions text={sc.cap || sc.vo} dur={d} />
     <div style={{position: 'absolute', inset: 0, transform: 'scale(0.82)', transformOrigin: '85% 100%'}}>
       <Character pose={pose} prevPose={prev} env={spec.envs[i]} />

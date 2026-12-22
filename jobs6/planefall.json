@@ -1,0 +1,91 @@
+{
+ "title": "What if you fell out of a plane with no parachute? 🪂 #shorts",
+ "question": "What if you fell out of a *plane* with *no parachute?*",
+ "theme": "sky",
+ "voice": "am_echo",
+ "speed": 1.15,
+ "gap": 0.1,
+ "scenes": [
+  {
+   "clock": "0 SEC",
+   "vo": "You've got three minutes before you hit the ground. Here's how to survive.",
+   "visual": {
+    "type": "hero",
+    "emoji": "✈️",
+    "tag": "10 KM UP",
+    "fx": "fall"
+   }
+  },
+  {
+   "clock": "15 SEC",
+   "vo": "You speed up to two hundred kilometres an hour, then stop getting faster.",
+   "visual": {
+    "type": "stat",
+    "value": 200,
+    "unit": " km/h",
+    "label": "Top speed",
+    "emoji": "💨",
+    "hot": true,
+    "from": 200.0,
+    "prefix": ""
+   }
+  },
+  {
+   "clock": "30 SEC",
+   "vo": "Up there it's minus fifty and the air is thin. You might pass out.",
+   "visual": {
+    "type": "stat",
+    "value": -50,
+    "unit": "°C",
+    "label": "At 10 km",
+    "emoji": "🥶",
+    "hot": true,
+    "from": -50.0,
+    "prefix": ""
+   }
+  },
+  {
+   "clock": "2 MIN",
+   "vo": "Your best chance? Something soft and sloped. Deep snow, trees, a hillside.",
+   "visual": {
+    "type": "swarm",
+    "items": [
+     "❄️",
+     "🌲",
+     "⛰️",
+     "🌲",
+     "❄️"
+    ]
+   }
+  },
+  {
+   "clock": "1972",
+   "vo": "In 1972, Vesna Vulović fell over ten kilometres inside part of the plane, and lived.",
+   "visual": {
+    "type": "hero",
+    "emoji": "👩‍✈️",
+    "tag": "SURVIVED",
+    "fx": "flash"
+   }
+  },
+  {
+   "clock": "RECORD",
+   "vo": "She still holds the world record.",
+   "visual": {
+    "type": "hero",
+    "emoji": "🏆",
+    "tag": "WORLD RECORD",
+    "fx": "grow"
+   }
+  },
+  {
+   "clock": "THE TWIST",
+   "vo": "The twist? She couldn't remember any of it. So, what if you fell out of a plane with no parachute?",
+   "visual": {
+    "type": "hero",
+    "emoji": "🧠",
+    "tag": "NO MEMORY"
+   }
+  }
+ ]
+}
