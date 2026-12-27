@@ -12,7 +12,18 @@ Thumbnail: video-1-thumbnail.png
 Description:
 In the middle of winter, a medieval night lasted about sixteen hours, and nobody slept for all of it. So what did people do? Meet Wat, a peasant with one tunic, half a cow and no candles, as he survives curfew bells, flea toast, arrested strangers, gong farmers, night demons and one very unlucky trip to the window.
 
-CHAPTERS_HERE
+0:00 A sixteen hour night
+0:47 No candles for you
+1:35 What curfew really means
+2:23 Arrested for being a stranger
+3:17 Gong farmers and deadly toilets
+3:59 One bed, everybody in it
+4:20 Fleas versus toast
+4:56 Did they really sleep twice?
+5:39 Monks at 2 am
+6:06 Demons and nightmares
+6:49 The man at the window
+7:23 Was it really worse?
 
 Sources and further reading:
 Statute of Winchester, 1285 (gates and night watch)
