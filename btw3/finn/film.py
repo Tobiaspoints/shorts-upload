@@ -302,7 +302,9 @@ def s20(t, l, d, u):
 END = E(20)
 CUT = [(A(i) if i else 0, globals()[f's{i}']) for i in range(21)]
 SUB = [W(0, 'And'), W(2, 'At'), W(3, 'and'), W(4, 'He', 1), W(5, 'In'), W(6, 'But'), W(7, 'Just'), W(8, 'nine') - .35, W(9, 'The'), W(10, 'presses'), W(12, 'and'), W(13, 'phone') - .25, W(14, 'And'), W(15, 'About'), W(16, 'and'), W(17, 'and'), W(18, 'Finn'), W(20, 'nine') - .3, W(20, 'before')]
+RESET = freeze()
 def frame(f):
+    RESET()
     t = f / FPS; i = max(k for k, c in enumerate(CUT) if c[0] <= t + 1e-6); a = CUT[i][0]; b = CUT[i + 1][0] if i + 1 < len(CUT) else END
     CUT[i][1](t, t - a, b - a, (t - a) / (b - a)); s.render.filepath = f'{out}/{f:05d}.png'; bpy.ops.render.render(write_still=True)
 if __name__ == '__main__':

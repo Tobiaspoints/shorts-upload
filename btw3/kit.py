@@ -206,7 +206,7 @@ class Char:
             for x in (-1, 1):
                 f = empty(par=s.root); ball((.115, .19, .085), (0, -.06, .07), mat(shoe, .5), f)
                 s.legs.append((tube([(0, 0, 0)] * 10, .105, mat(legs, .8), s.root), f))
-        s.seed = random.random() * 9; s.pose()
+        s.seed = random.Random(len(bpy.data.objects)).random() * 9; s.pose()
 
     def rad(s, z):
         A = B = 0
@@ -297,3 +297,12 @@ def cap_hair(H, col, z=.06, front=.18):
         bmesh.ops.create_uvsphere(b, u_segments=32, v_segments=24, radius=1)
         bmesh.ops.delete(b, geom=[v for v in b.verts if v.co.z < (.42 if v.co.y < -.25 else -.25)], context='VERTS')
     o = add(bm_mesh(f, mat(col, .7)), (0, .02, z * .5), sc=(.5, .475, .54), par=H); o.modifiers.new('s', 'SOLIDIFY').thickness = .08; return o
+def freeze():
+    """Snapshot every object; the returned function puts them all back, so a frame never depends on which frame was drawn before it (frames are split across machines)."""
+    S = [(o, o.parent, o.location.copy(), o.rotation_euler.copy(), o.scale.copy(), o.hide_render, o.hide_viewport, o.data.energy if o.type == 'LIGHT' else None) for o in bpy.data.objects]
+    def back_():
+        for o, p, l, r, s, h, v, e in S:
+            if o.parent != p: o.parent = p
+            o.location = l; o.rotation_euler = r; o.scale = s; o.hide_render = h; o.hide_viewport = v
+            if e is not None: o.data.energy = e
+    return back_

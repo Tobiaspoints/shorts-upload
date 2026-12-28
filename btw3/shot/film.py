@@ -112,7 +112,7 @@ CO = [box((.1, .012, .07), (0, 0, 0), mat(['#ffd92e', '#fff3c0', '#ffa92e'][i % 
 BX, BZ = 1.02, .98
 def wb(x, y, z): return (z - BZ, y - .45, BX - x)
 def bed(t, ringing=False, z=True, **k):
-    show('BED'); world('#5a78d0', '#8a7ad0', .6); EB.root.rotation_euler = (0, -pi / 2, 0); br = math.sin(t * 1.5); P(EB, **{**dict(t=t, L=wb(-.35, -.35, .72), R=wb(-.05, -.25, .86)), **k}); EB.root.location = (BX, .45, BZ); EB.root.rotation_euler = (0, -pi / 2, 0); DUV.location = (1.0, .45, .72 + .02 * br)
+    show('BED'); LMP.data.energy = 70; world('#5a78d0', '#8a7ad0', .6); EB.root.rotation_euler = (0, -pi / 2, 0); br = math.sin(t * 1.5); P(EB, **{**dict(t=t, L=wb(-.35, -.35, .72), R=wb(-.05, -.25, .86)), **k}); EB.root.location = (BX, .45, BZ); EB.root.rotation_euler = (0, -pi / 2, 0); DUV.location = (1.0, .45, .72 + .02 * br)
     for i, q in enumerate(Z_):
         f = (t * .38 + i / 4) % 1; q.location = (-.35 + .5 * f + .08 * math.sin(t * 2 + i), -.1, 1.5 + 1.25 * f) if z else (0, 0, -30); q.scale = [.25 + 1.1 * f] * 3; q.rotation_euler = (pi / 2, .25 * math.sin(t * 2 + i), 0)
     on = ringing and (t * 1.25) % 1 < .62; HS.location = (0, .02, .27 + (.05 * abs(math.sin(t * 34)) if on else 0)); HS.rotation_euler = (0, .09 * math.sin(t * 40) if on else 0, 0); TEL.rotation_euler = (0, 0, .05 * math.sin(t * 47) if on else 0); [vis(r, on) for r in RG]
@@ -123,7 +123,7 @@ def aud(t, front=True, still=False, amaze=False):
         x, y, z = c.home; j = 0 if still else abs(math.sin(t * 5 + i * 1.3)); w = .5 + .5 * math.sin(t * 17 + i)
         P(c, loc=(x, y + (.3 if front else 0), (.05 if front else z) + .08 * j), rz=0 if front else pi, t=t + i, head=(.12 * math.sin(t * 1.4 + i), -.08, .1 * math.sin(t * 2 + i)), lid=-.08, brow=(1.2, .1), mouth=dict(open=.65 if amaze else .35 + .4 * j, smile=0 if amaze else 1, wide=.1 if amaze else .15), L=(-.1 - .1 * w, -.5, 1.05) if not amaze else (-.42, -.42, 1.5), R=(.1 + .1 * w, -.5, 1.05) if not amaze else (.42, -.42, 1.5))
 def osc(t, old=False):
-    show('OSC'); world('#7a4a3a', '#a8603a', .55); OCL.data.energy = 0; gone(BS, LU, EO, *VLN, *AUD); [setattr(o, 'location', V(0, 0, -30)) for o in (ENV, TR, *VI, *CO)]; OM.location = (0, 0, -30); LEC.location = (0, 1.0, .7) if not old else (0, 0, -30)
+    show('OSC'); world('#7a4a3a', '#a8603a', .55); OCL.data.energy = 0; gone(BS, LU, EO, *VLN, *AUD); [setattr(o, 'location', V(0, 0, -30)) for o in (ENV, TR, *VI, *CO)]; OM.location = (0, 0, -30); vis(LEC, True); LEC.location = (0, 1.0, .7) if not old else (0, 0, -30)
 def rain(CF, t, x=0, y=0, z=5.2, w=2.6):
     for i, c in enumerate(CF): R = random.Random(i); f = (t * (.28 + .1 * R.random()) + R.random()) % 1; c.location = (x + R.uniform(-w, w) + .2 * math.sin(t * 2 + i), y + R.uniform(-2.2, 1.4), z * (1 - f)); c.rotation_euler = (t * 5 + i, t * 3 + i, i)
 def s0(t, l, d, u):
@@ -141,7 +141,7 @@ def s2(t, l, d, u):
     if t < a: P(ES, loc=(0, .3, 0), t=t, head=(.15 * math.sin(t * 1.5), 0, .04), look=(.2, 0), lid=.3, brow=(.1, .6), mouth=dict(open=.3 * abs(math.sin(t * 9)), wide=.12, smile=-.2), R=(.5, -.5, 1.15 + .08 * math.sin(t * 5)), L=(-.4, -.2, .8)); look(cam, (.5 - .4 * u, -5.6 + .5 * l, 1.9), (0, .4, 1.65), 35, t=t, dof=(0, 0, 1.6))
     else: k = ss(t, g, E(2)); run = t > g; P(ES, loc=(lerp(0, -1.75, k), lerp(.3, 2.35, k), .06 * abs(math.sin(f * 1.6)) * run), rz=pi + .75 if run else 0, t=t, head=(0, .1, 0), look=(-.5, 0), lid=.15, brow=(.6, 0), mouth=dict(smile=.5, wide=.11), feet=[(-.13, .32 * math.sin(f * 1.6) * run, .1 * max(0, math.cos(f * 1.6)) * run), (.13, -.32 * math.sin(f * 1.6) * run, .1 * max(0, -math.cos(f * 1.6)) * run)], L=(-.42, -.35 * math.sin(f * 1.6) * run, .95), R=(.42, .35 * math.sin(f * 1.6) * run, .95)); look(cam, (.6, -5.0 + .3 * k, 2.2), (lerp(-.1, -1.1, k), 1.2, 1.4), 34, t=t, dof=(-.6, 1.2, 1.5))
 def trail(t, studio=True):
-    show('TRAIL'); world('#ffd9a0', '#ffc88a', .6); gone(MK, JB_); vis(MIXB, studio); vis(SY, studio); vis(MCT, studio); GTR.parent = None; GTR.location = (0, 0, -30); [setattr(n, 'location', V(0, 0, -30)) for n in NTR]; HPH.parent = None; HPH.location = (0, 0, -30); [setattr(w.location, 'z', .115) for w in SW]; NBK.location = (0, -.92, .92); [vis(b, True) for b in BALLS]
+    show('TRAIL'); MIXB.location = (0, 1.15, 0); world('#ffd9a0', '#ffc88a', .6); gone(MK, JB_); vis(MIXB, studio); vis(SY, studio); vis(MCT, studio); GTR.parent = None; GTR.location = (0, 0, -30); [setattr(n, 'location', V(0, 0, -30)) for n in NTR]; HPH.parent = None; HPH.location = (0, 0, -30); [setattr(w.location, 'z', .115) for w in SW]; NBK.location = (0, -.92, .92); [vis(b, True) for b in BALLS]
 def write(t, x=.12, **k):
     q = t * 13; h = (x + .1 * math.sin(t * 2.1) + .02 * math.sin(q), -.92, 1.0 + .015 * math.cos(q)); P(ETR, **{**dict(loc=(0, .05, .1), t=t, head=(-.05, .3, .04), look=(.05, -.5), lid=.4, brow=(.0, .7), mouth=dict(smile=-.15, wide=.09), R=(h[0], h[1] - .02, h[2] - .02), L=(-.3, -.8, .9)), **k}); PEN.location = (h[0] - .02, -.93, 1.06); PEN.rotation_euler = (.3, .45, 0)
 def s3(t, l, d, u): trail(t, False); write(t); look(cam, (.35 - .3 * u, -3.7 + .6 * u, 2.25), (0, -.35, 1.3), 38, t=t, dof=(0, -.6, 1.3))
@@ -199,7 +199,9 @@ def s16(t, l, d, u):
 L_ = len(TL); END = E(L_ - 1)
 CUT = [(A(i) if i else 0, globals()[f's{i}']) for i in range(L_)]
 SUB = [W(0, 'man') - .2, W(2, 'And'), W(5, 'But'), W(6, 'And'), W(7, 'knows'), W(9, 'And'), W(10, 'So'), W(11, 'And'), W(12, 'Just'), W(13, 'annoyed') - .4, W(15, 'And'), W(16, 'And')]
+RESET = freeze()
 def frame(f):
+    RESET()
     t = f / FPS; i = max(k for k, c in enumerate(CUT) if c[0] <= t + 1e-6); a = CUT[i][0]; b = CUT[i + 1][0] if i + 1 < len(CUT) else END
     CUT[i][1](t, t - a, b - a, (t - a) / (b - a)); s.render.filepath = f'{out}/{f:05d}.png'; bpy.ops.render.render(write_still=True)
 if __name__ == '__main__':

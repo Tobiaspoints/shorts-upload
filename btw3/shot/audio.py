@@ -56,4 +56,4 @@ phone(A(13), A(14) - .05); snore(A(13) + .3, W(13, 'annoyed') - .5, .22); add(fx
 add(fx, A(14) + .32, thud(), 1.1); add(bed, A(14) + .32, sum(piano(x, 2.2) for x in (45, 57, 60, 64, 69)), .4); add(fx, W(14, 'Oscar') + .2, ding(1760), .16); add(fx, W(14, 'Oscar') + .32, ding(2217), .14)
 a = W(15, 'And') - .05; add(fx, A(15) - .1, whoosh(), .4); groove(A(15), a, 1.1, 1.1, 1.1, 1.4); add(fx, A(15), cheer(a - A(15), .24)); lull(a, A(16) - .1, .36); add(fx, a, cheer(E_(15) - a, .1))
 a = W(16, 'And') - .06; groove(A(16), a, 1.1, 1.1, 1.1, 1.2); add(fx, a - .05, slide(700, 150, .35), .3); snore(a + .3, at - .3, .3); lull(a + .2, at - .4, .22); add(fx, at - .3, slide(180, 700, .3), .2)
-finish(.17)
+finish(.135)

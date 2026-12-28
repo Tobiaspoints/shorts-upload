@@ -368,7 +368,9 @@ CUT = [(A(i) if i else 0, f) for i, f in enumerate((s0, s1, s2, s3, s4, s5, s6, 
 END = E(16)
 # every place the picture changes inside a line, for stills
 SUB = [W(0, 'Except'), W(4, 'hit'), W(5, 'And'), W(5, 'refuses'), W(7, 'tights') - .2, W(8, 'And'), W(9, 'And'), W(10, 'not'), W(11, 'does'), W(12, 'The'), W(12, 'He', 1), W(12, 'He', 2), W(13, 'family') - .5, W(14, 'He'), W(14, 'The', 1) - .3, W(16, 'But')]
+RESET = freeze()
 def frame(f):
+    RESET()
     t = f / FPS; i = max(k for k, c in enumerate(CUT) if c[0] <= t + 1e-6); a = CUT[i][0]; b = CUT[i + 1][0] if i + 1 < len(CUT) else END
     CUT[i][1](t, t - a, b - a, (t - a) / (b - a)); s.render.filepath = f'{out}/{f:05d}.png'; bpy.ops.render.render(write_still=True)
 if __name__ == '__main__':
