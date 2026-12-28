@@ -6,3 +6,5 @@ Blender runs from PyPI (`pip install bpy`, Python 3.13). No Blender install need
 4. Put the slug in `render-queue.txt`, push: btw3-render splits frames over 19 free GitHub machines and commits `<slug>/clean.mp4`.
 5. `finish.py <slug> clean.mp4 mix.wav final.mp4`: captions (caps.json), sound, 1080x1920.
 `kit.py` holds the characters (Char.pose), props and camera; film.py has sets and one function per shot.
+
+`music.py` and `snd.py`: shared pieces for the music stories (props, people, sound kit; gaps between lines live in `<slug>/gap.json`).

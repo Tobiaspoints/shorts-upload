@@ -6,6 +6,11 @@ F = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fonts', 'title.ttf
 META = json.load(open(f'{d}/caps.json')); HOT = set(META['hot']); CY = META.get('y', 1330)
 chunks = []
 for L in TL:
+    q = []
+    for x in L['words']:  # 'U K' -> 'UK'
+        if q and re.fullmatch(r'[A-Z]+', q[-1][0]) and q[-1][3:] == [1] and re.fullmatch(r'[A-Z][.,]?', x[0]): q[-1][0] += x[0]; q[-1][2] = x[2]
+        else: q.append(list(x) + ([1] if re.fullmatch(r'[A-Z]', x[0]) and x[0] not in 'AI' or x[0] == 'L' else []))
+    L['words'] = [x[:3] for x in q]
     ws = [[{'A.M.': 'AM', 'G.P.': 'GP', 'forty-seven': '47'}.get(x[0], x[0])] + x[1:] for x in L['words']]; i = 0
     while i < len(ws):
         g = [ws[i]]; i += 1
@@ -41,7 +46,7 @@ while True:
     for st in META.get('stamps', []):
         if st['t'] <= t < st['t'] + st['d']:
             u = t - st['t']; z = 1 + 1.4 * max(0, 1 - u / .14) ** 2; a = min(1, (st['d'] - u) / .15); q = Image.new('RGBA', (W, 460), (0, 0, 0, 0)); dr = ImageDraw.Draw(q)
-            dr.text((W / 2, 230), st['s'], font=font(st.get('size', 330)), fill='#ffd92e', stroke_width=26, stroke_fill='#1a0f0a', anchor='mm'); q = q.resize((int(W * z), int(460 * z))).rotate(-4 * 1, Image.BICUBIC)
+            dr.text((W / 2, 230), st['s'], font=font(st.get('size', 330)), fill='#ffd92e', stroke_width=26, stroke_fill='#1a0f0a', anchor='mm', align='center', spacing=2); q = q.resize((int(W * z), int(460 * z))).rotate(-4 * 1, Image.BICUBIC)
             if a < 1: q.putalpha(q.getchannel('A').point(lambda v: int(v * a)))
             im.paste(q, ((W - q.width) // 2, st.get('y', 330) - q.height // 2), q)
     w.stdin.write(im.tobytes()); f += 1
