@@ -108,7 +108,7 @@ beat(bu, at + .1, lead=True); add(fx, bu, cheer(at - bu, .12))
 cr = rg.normal(size=N) * .012; p = rg.integers(0, N, int(at * 9)); cr[p] += rg.uniform(-.5, .5, len(p)); bed += sosfilt(butter(2, [900, 7000], 'band', fs=SR, output='sos'), cr) * .55
 bed = sosfilt(butter(2, 6500, 'low', fs=SR, output='sos'), bed)
 e = np.sqrt(np.convolve(voice[::480] ** 2, np.ones(24) / 24, 'same')); duck = np.interp(np.arange(N) / 480, np.arange(len(e)), 1 - .5 * np.clip(e / .05, 0, 1))
-mix = sosfilt(butter(2, 70, 'high', fs=SR, output='sos'), voice) * 1.15 + bed * .3 * duck + fx * .8; mix = np.tanh(mix[:int(at * SR)] * 1.15); mix[-int(.12 * SR):] *= np.linspace(1, 0, int(.12 * SR))
+mix = sosfilt(butter(2, 70, 'high', fs=SR, output='sos'), voice) * 1.15 + bed * .13 * duck + fx * .8; mix = np.tanh(mix[:int(at * SR)] * 1.15); mix[-int(.12 * SR):] *= np.linspace(1, 0, int(.12 * SR))
 sf.write(out, mix, SR)
 H = SR // FPS; ev = [float(np.sqrt(np.mean(voice[i * H:(i + 1) * H] ** 2))) for i in range(int(at * FPS) + 2)]; m = max(ev)
 ev = [min(1, (x / m) ** .8 * 1.5) for x in ev]; ev = [round(.65 * ev[i] + .35 * ev[max(0, i - 1)], 3) if ev[i] > .05 else 0 for i in range(len(ev))]
