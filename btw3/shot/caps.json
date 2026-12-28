@@ -1,0 +1,142 @@
+{
+"y": 1430,
+"hot": [
+"oscar",
+"asleep",
+"eminem",
+"lose",
+"yourself",
+"detroit",
+"eight",
+"mile",
+"trailer",
+"guitar",
+"nobody",
+"himself",
+"mekhi",
+"big",
+"number",
+"twelve",
+"bed",
+"barbra",
+"streisand",
+"luis",
+"phone",
+"sorry",
+"slept"
+],
+"stamps": [
+{
+"t": 0.91,
+"d": 1.0,
+"s": "OSCAR NIGHT",
+"y": 300,
+"size": 160
+},
+{
+"t": 2.7,
+"d": 1.2,
+"s": "ASLEEP",
+"y": 300,
+"size": 250
+},
+{
+"t": 6.22,
+"d": 1.4,
+"s": "LOSE YOURSELF",
+"y": 300,
+"size": 140
+},
+{
+"t": 7.93,
+"d": 1.3,
+"s": "DETROIT",
+"y": 300,
+"size": 220
+},
+{
+"t": 24.77,
+"d": 1.6,
+"s": "NO WORDS",
+"y": 300,
+"size": 210
+},
+{
+"t": 32.68,
+"d": 1.4,
+"s": "3:00 AM",
+"y": 300,
+"size": 240
+},
+{
+"t": 40.31,
+"d": 1.3,
+"s": "NUMBER 1",
+"y": 300,
+"size": 220
+},
+{
+"t": 42.38,
+"d": 1.2,
+"s": "12 WEEKS",
+"y": 300,
+"size": 215
+},
+{
+"t": 45.67,
+"d": 1.8,
+"s": "NEVER WON",
+"y": 300,
+"size": 195
+},
+{
+"t": 53.2,
+"d": 0.9,
+"s": "BED",
+"y": 300,
+"size": 330
+},
+{
+"t": 57.91,
+"d": 1.5,
+"s": "WINNER!",
+"y": 300,
+"size": 225
+},
+{
+"t": 61.83,
+"d": 1.3,
+"s": "LUIS?!",
+"y": 300,
+"size": 260
+},
+{
+"t": 70.8,
+"d": 1.6,
+"s": "OSCAR WINNER",
+"y": 300,
+"size": 150
+},
+{
+"t": 72.65,
+"d": 1.6,
+"s": "17 YEARS LATER",
+"y": 300,
+"size": 135
+},
+{
+"t": 81.05,
+"d": 1.3,
+"s": "ONE BIG\nMOMENT",
+"y": 300,
+"size": 190
+},
+{
+"t": 82.49,
+"d": 1.2,
+"s": "ZZZ...",
+"y": 300,
+"size": 290
+}
+]
+}
