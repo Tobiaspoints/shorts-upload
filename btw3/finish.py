@@ -41,7 +41,7 @@ while True:
     for st in META.get('stamps', []):
         if st['t'] <= t < st['t'] + st['d']:
             u = t - st['t']; z = 1 + 1.4 * max(0, 1 - u / .14) ** 2; a = min(1, (st['d'] - u) / .15); q = Image.new('RGBA', (W, 460), (0, 0, 0, 0)); dr = ImageDraw.Draw(q)
-            dr.text((W / 2, 230), st['s'], font=font(330), fill='#ffd92e', stroke_width=26, stroke_fill='#1a0f0a', anchor='mm'); q = q.resize((int(W * z), int(460 * z))).rotate(-4 * 1, Image.BICUBIC)
+            dr.text((W / 2, 230), st['s'], font=font(st.get('size', 330)), fill='#ffd92e', stroke_width=26, stroke_fill='#1a0f0a', anchor='mm'); q = q.resize((int(W * z), int(460 * z))).rotate(-4 * 1, Image.BICUBIC)
             if a < 1: q.putalpha(q.getchannel('A').point(lambda v: int(v * a)))
             im.paste(q, ((W - q.width) // 2, st.get('y', 330) - q.height // 2), q)
     w.stdin.write(im.tobytes()); f += 1
