@@ -1,4 +1,5 @@
 """One game or opening played move by move, one idea per caption. usage: line.py story.json workdir modeldir fontdir out.mp4 [still times...]"""
+from say import say
 import sys, json, base64, subprocess, glob, os, asyncio, shutil, numpy as np, soundfile as sf, chess, chess.svg
 from kokoro_onnx import Kokoro
 from playwright.async_api import async_playwright
@@ -6,7 +7,7 @@ q = json.load(open(sys.argv[1])); work, models, fonts, dest = sys.argv[2:6]; sti
 SR, FPS = 24000, 30
 grid = lambda b: {chess.square_name(s): p.symbol() for s, p in b.piece_map().items()}
 k = Kokoro(f"{models}/kokoro-v1.0.onnx", f"{models}/voices-v1.0.bin")
-def tts(s): a, _ = k.create(s, voice=q["voice"], speed=q["speed"], lang="en-gb"); return a / np.abs(a).max() * .85
+def tts(s): a, _ = k.create(say(s), voice=q["voice"], speed=q["speed"], lang="en-gb"); return a / np.abs(a).max() * .85
 b = chess.Board(); M = []; caps = []; clips = []; t = .1
 A = []; hist = [chess.Board()]
 for z in q["beats"]:   # moves are parsed as legal moves, so an illegal line stops the build

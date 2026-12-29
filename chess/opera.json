@@ -2,8 +2,8 @@
  "beats":[
   {"id":"hook","say":"White to play. Checkmate in one move. You've got five seconds.","gap":0.1},
   {"id":"count","wait":5.0},
-  {"id":"mate","say":"Rook to dee eight. Checkmate!","gap":0.35},
-  {"id":"why","say":"The bishop on gee five protects the rook, so the king can't take it. And that same bishop covers the only way out.","gap":0.35},
+  {"id":"mate","say":"Rook to d8. Checkmate!","gap":0.35},
+  {"id":"why","say":"The bishop on g5 protects the rook, so the king can't take it. And that same bishop covers the only way out.","gap":0.35},
   {"id":"real","say":"This is a real game. Paris, eighteen fifty-eight. Paul Morphy, at the opera, against a duke and a count.","gap":0.3},
   {"id":"queen","say":"And one move earlier, he gave away his queen, just to drag this knight out of the way.","gap":0.3},
   {"id":"name","say":"It's called the Opera Game, and it began with the Philidor Defence.","gap":0.5}],

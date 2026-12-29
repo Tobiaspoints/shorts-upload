@@ -29,7 +29,7 @@
    "back_to": 0
   },
   {
-   "say": "Now the knight jumps to gee five. Two pieces hit one weak pawn.",
+   "say": "Now the knight jumps to g5. Two pieces hit one weak pawn.",
    "cap": "Two attackers on f7",
    "tone": "y",
    "moves": "Ng5",
@@ -55,7 +55,7 @@
    "tone": "y"
   },
   {
-   "say": "The knight gives itself up on eff seven, hitting the queen and the rook.",
+   "say": "The knight gives itself up on f7, hitting the queen and the rook.",
    "cap": "It forks queen and rook",
    "tone": "y",
    "moves": "Nxf7",
@@ -71,7 +71,7 @@
    ]
   },
   {
-   "say": "If the king takes, queen to eff three, check.",
+   "say": "If the king takes, queen to f3, check.",
    "cap": "King takes, Qf3 check",
    "moves": "Kxf7 Qf3+",
    "gap": 1.3,
@@ -110,11 +110,11 @@
    "pause": 0.7
   },
   {
-   "say": "The name comes from Italian. Fegatello, as in, dead as a piece of liver.",
-   "cap": "Fegatello: \"dead as a piece of liver\""
+   "say": "The name comes from an Italian dish: liver, wrapped in a net, and cooked. Just like Black's king.",
+   "cap": "Named after liver cooked in a net"
   },
   {
-   "say": "So how do you stop it? Don't take back. Move this knight to ay five, and chase the bishop away.",
+   "say": "So how do you stop it? Don't take back. Move this knight to a5, and chase the bishop away.",
    "cap": "Stop it with Na5",
    "tone": "y",
    "back_to": 9,

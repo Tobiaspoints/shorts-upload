@@ -1,4 +1,5 @@
 """Voice + sound for a chess Short. usage: voice.py story.json outdir modeldir"""
+from say import say
 import sys, json, numpy as np, soundfile as sf
 from kokoro_onnx import Kokoro
 story, out, models = json.load(open(sys.argv[1])), sys.argv[2], sys.argv[3]
@@ -7,7 +8,7 @@ SR = 24000; t = 0.15; track = []; beats = []
 for b in story["beats"]:
     beat = {"id": b["id"], "start": t}
     if "say" in b:
-        s, _ = k.create(b["say"], voice=story["voice"], speed=story["speed"], lang="en-gb")
+        s, _ = k.create(say(b["say"]), voice=story["voice"], speed=story["speed"], lang="en-gb")
         track.append((t, s)); beat["voice"] = len(s) / SR; t += len(s) / SR + b.get("gap", .3)
     else: t += b["wait"]
     beat["end"] = t; beats.append(beat)

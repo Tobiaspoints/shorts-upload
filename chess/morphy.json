@@ -7,5 +7,5 @@
 {"say":"Then he gives up a knight.","cap":"He gives up a knight","tone":"y","moves":"Nxb5 cxb5 Bxb5+ Nbd7","gap":0.75},
 {"say":"Then a rook.","cap":"Then a rook","tone":"y","moves":"O-O-O Rd8 Rxd7 Rxd7 Rd1 Qe6 Bxd7+ Nxd7","gap":0.6},
 {"say":"And then, his queen.","cap":"Then his queen","tone":"y","moves":"Qb8+ Nxb8","first":0.8,"gap":1.2,"pause":0.5},
-{"say":"Rook dee eight. Checkmate.","cap":"Rd8# Checkmate","tone":"y","moves":"Rd8#","first":0.3,"pause":0.8},
+{"say":"Rook d8. Checkmate.","cap":"Rd8# Checkmate","tone":"y","moves":"Rd8#","first":0.3,"pause":0.8},
 {"say":"Two pieces left, and it's mate.","cap":"Two pieces left. Still mate."}]}
