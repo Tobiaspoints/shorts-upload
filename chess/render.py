@@ -23,7 +23,7 @@ caps = []
 for b in T["beats"]:
     say = next(x for x in story["beats"] if x["id"] == b["id"]).get("say")
     if not say: continue
-    say = say.replace("dee eight", "d8").replace("gee five", "g5"); words = say.split(); ch = []; cur = []
+    say = say.replace("dee eight", "d8").replace("gee five", "g5").replace("eighteen fifty-eight", "1858"); words = say.split(); ch = []; cur = []
     for w in words:
         cur.append(w)
         if w[-1] in ".!?," or len(" ".join(cur)) > 19: ch.append(" ".join(cur)); cur = []
