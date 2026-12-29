@@ -1,0 +1,135 @@
+{
+ "voice": "bm_george",
+ "speed": 1.1,
+ "no_mate": true,
+ "title": "Fried Liver Attack",
+ "sub": "The opening that traps beginners",
+ "beats": [
+  {
+   "say": "This opening is called the Fried Liver Attack, and it catches beginners all the time.",
+   "cap": "It catches beginners all the time",
+   "moves": "e4 e5 Nf3 Nc6 Bc4 Nf6 Ng5 d5 exd5 Nxd5 Nxf7",
+   "gap": 0.24,
+   "first": 0.1,
+   "arrows": [
+    [
+     "f7",
+     "d8"
+    ],
+    [
+     "f7",
+     "h8"
+    ]
+   ]
+  },
+  {
+   "say": "White brings out a knight and a bishop. Black brings out both knights. That's the Two Knights Defence.",
+   "cap": "The Two Knights Defence",
+   "moves": "e4 e5 Nf3 Nc6 Bc4 Nf6",
+   "back_to": 0
+  },
+  {
+   "say": "Now the knight jumps to gee five. Two pieces hit one weak pawn.",
+   "cap": "Two attackers on f7",
+   "tone": "y",
+   "moves": "Ng5",
+   "arrows": [
+    [
+     "g5",
+     "f7"
+    ],
+    [
+     "c4",
+     "f7"
+    ]
+   ]
+  },
+  {
+   "say": "Black blocks with a pawn. White takes. And Black takes back.",
+   "cap": "Black takes back...",
+   "moves": "d5 exd5 Nxd5"
+  },
+  {
+   "say": "That's the mistake.",
+   "cap": "That's the mistake",
+   "tone": "y"
+  },
+  {
+   "say": "The knight gives itself up on eff seven, hitting the queen and the rook.",
+   "cap": "It forks queen and rook",
+   "tone": "y",
+   "moves": "Nxf7",
+   "arrows": [
+    [
+     "f7",
+     "d8"
+    ],
+    [
+     "f7",
+     "h8"
+    ]
+   ]
+  },
+  {
+   "say": "If the king takes, queen to eff three, check.",
+   "cap": "King takes, Qf3 check",
+   "moves": "Kxf7 Qf3+",
+   "gap": 1.3,
+   "arrows": [
+    [
+     "f3",
+     "f7"
+    ]
+   ]
+  },
+  {
+   "say": "To save the knight, the king has to walk into the middle of the board.",
+   "cap": "The king has to walk out",
+   "moves": "Ke6",
+   "first": 1.6
+  },
+  {
+   "say": "And White piles on.",
+   "cap": "Three attackers on d5",
+   "tone": "y",
+   "moves": "Nc3",
+   "arrows": [
+    [
+     "c3",
+     "d5"
+    ],
+    [
+     "c4",
+     "d5"
+    ],
+    [
+     "f3",
+     "d5"
+    ]
+   ],
+   "pause": 0.7
+  },
+  {
+   "say": "The name comes from Italian. Fegatello, as in, dead as a piece of liver.",
+   "cap": "Fegatello: \"dead as a piece of liver\""
+  },
+  {
+   "say": "So how do you stop it? Don't take back. Move this knight to ay five, and chase the bishop away.",
+   "cap": "Stop it with Na5",
+   "tone": "y",
+   "back_to": 9,
+   "moves": "Na5",
+   "first": 3.2,
+   "arrows": [
+    [
+     "a5",
+     "c4"
+    ]
+   ]
+  },
+  {
+   "say": "Would you have fallen for it?",
+   "cap": "Would you have fallen for it?"
+  }
+ ]
+}
