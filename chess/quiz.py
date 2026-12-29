@@ -1,5 +1,5 @@
 """Five mate-in-1 puzzles with an Elo bar. usage: quiz.py quiz.json workdir modeldir fontdir out.mp4 [still times...]"""
-from say import say
+from say import speak
 import sys, json, base64, subprocess, glob, os, asyncio, shutil, numpy as np, soundfile as sf, chess, chess.svg
 from kokoro_onnx import Kokoro
 from playwright.async_api import async_playwright
@@ -18,7 +18,7 @@ for z in q["puzzles"]:   # refuse any puzzle that does not have exactly one mati
     print(z["id"], z["rating"], "white" if white else "black", san)
 k = Kokoro(f"{models}/kokoro-v1.0.onnx", f"{models}/voices-v1.0.bin")
 LET = dict(a="ay", b="bee", c="see", d="dee", e="ee", f="eff", g="gee", h="aitch"); NUM = dict(zip("12345678", "one two three four five six seven eight".split()))
-def tts(s): a, _ = k.create(say(s), voice=q["voice"], speed=q["speed"], lang="en-gb"); return a / np.abs(a).max() * .85
+def tts(s): a, _ = speak(k, s, q["voice"], q["speed"]); return a / np.abs(a).max() * .85
 sq = lambda s: f"{LET[s[0]]} {NUM[s[1]]}"
 clips = []; cues = []; t = .1; a = tts(q["hook"]); clips.append((t, a)); t0 = 0
 hookend = t + len(a) / SR + .15

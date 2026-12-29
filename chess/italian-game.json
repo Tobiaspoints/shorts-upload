@@ -1,0 +1,101 @@
+{
+ "voice": "bm_george",
+ "speed": 1.1,
+ "no_mate": true,
+ "title": "The Italian Game",
+ "sub": "Openings, explained",
+ "beats": [
+  {
+   "say": "The Italian Game. It's one of the oldest openings in chess, and a great one to learn first.",
+   "cap": "One of the oldest openings in chess",
+   "moves": "e4 e5 Nf3 Nc6 Bc4",
+   "gap": 0.5,
+   "first": 0.1,
+   "arrows": [
+    [
+     "c4",
+     "f7"
+    ]
+   ]
+  },
+  {
+   "say": "White starts with a pawn to e4, taking space in the middle. Black does the same.",
+   "cap": "Both sides take the centre",
+   "back_to": 0,
+   "moves": "e4 e5",
+   "first": 0.6,
+   "gap": 3.2
+  },
+  {
+   "say": "Knight to f3 attacks that pawn. Black's knight comes out to defend it.",
+   "cap": "Attack the pawn, defend the pawn",
+   "moves": "Nf3 Nc6",
+   "gap": 2.2
+  },
+  {
+   "say": "Now the bishop goes to c4. That's the Italian Game.",
+   "cap": "Bc4: the Italian Game",
+   "tone": "y",
+   "moves": "Bc4",
+   "first": 0.7
+  },
+  {
+   "say": "It points straight at f7, the weakest spot, because only the king guards it.",
+   "cap": "Only the king guards f7",
+   "arrows": [
+    [
+     "c4",
+     "f7"
+    ]
+   ]
+  },
+  {
+   "say": "If Black copies with a bishop, it's called the Giuoco Piano. That's Italian for quiet game.",
+   "cap": "Giuoco Piano: the \"quiet game\"",
+   "tone": "y",
+   "moves": "Bc5",
+   "first": 1.0
+  },
+  {
+   "say": "White supports the middle, both sides castle, and both kings are safe.",
+   "cap": "Castle early, keep the king safe",
+   "moves": "d3 Nf6 O-O O-O",
+   "gap": 1.0
+  },
+  {
+   "say": "But if Black brings out this knight instead, it's the Two Knights Defence. And that can get messy, fast.",
+   "cap": "Two Knights Defence: messy!",
+   "tone": "y",
+   "back_to": 5,
+   "moves": "Nf6 Ng5",
+   "first": 1.0,
+   "gap": 3.6,
+   "arrows": [
+    [
+     "g5",
+     "f7"
+    ],
+    [
+     "c4",
+     "f7"
+    ]
+   ]
+  },
+  {
+   "say": "So remember three moves. Pawn, knight, bishop.",
+   "cap": "Pawn. Knight. Bishop.",
+   "tone": "y",
+   "back_to": 0,
+   "moves": "e4 e5 Nf3 Nc6 Bc4",
+   "first": 0.9,
+   "gap": 0.42,
+   "pause": 0.8,
+   "arrows": [
+    [
+     "c4",
+     "f7"
+    ]
+   ]
+  }
+ ]
+}
