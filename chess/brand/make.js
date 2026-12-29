@@ -16,11 +16,9 @@ let ring='';for(let i=0;i<5;i++)ring+=arc(-125+i*50+3,-75+i*50-3,425,i<3?'#ffc93
 let chk='';for(let i=0;i<4;i++)for(let j=0;j<4;j++)chk+=`<rect x="${i*250}" y="${j*250}" width="250" height="250" fill="${(i+j)%2?'#2d5b4e':'#3f7d6b'}"/>`;
 const avatar=`<svg width="1000" height="1000"><rect width="1000" height="1000" fill="#10201c"/><clipPath id="c"><circle cx="500" cy="500" r="372"/></clipPath><g clip-path="url(#c)">${chk}</g><g transform="translate(240 170) scale(2.6)">${pawn(0,0)}</g>${ring}</svg>`;
 let tiles='';for(let i=0;i<16;i++)for(let j=0;j<9;j++)if((i+j)%2)tiles+=`<rect x="${i*160}" y="${j*160}" width="160" height="160" fill="#142923"/>`;
-let bars='';const H=[80,140,200,260,320],E=[550,750,1050,1550,1700];
-for(let i=0;i<5;i++){const x=1370+i*132,y=898-H[i];bars+=`<rect x="${x}" y="${y}" width="120" height="${H[i]}" fill="${i<3?'#ffc93c':'#28433b'}"/><text x="${x+60}" y="${888}" text-anchor="middle" font-family="Arch" font-size="34" fill="${i<3?'#10201c':'#9db5ac'}">${E[i]}</text>`}
 const banner=`<svg width="2560" height="1440"><rect width="2560" height="1440" fill="#10201c"/>${tiles}
-<text x="520" y="745" font-family="Black" font-size="150" fill="#f5ecd7" letter-spacing="-3">Elo Check</text>
-<text x="528" y="835" font-family="Arch" font-size="50" fill="#ffc93c">How many can you solve?</text>${bars}
-<g transform="translate(1628 532) scale(.64)">${pawn(3,-6)}</g></svg>`;
+<text x="520" y="745" font-family="Black" font-size="132" fill="#f5ecd7" letter-spacing="-3">Know Your Chess</text>
+<text x="528" y="835" font-family="Arch" font-size="50" fill="#ffc93c">Puzzles, openings, famous games and players</text>
+<g transform="translate(1755 545) scale(1.4)">${pawn(3,-6)}</g></svg>`;
 (async()=>{const b=await chromium.launch();for(const [n,s,w,h] of [['avatar',avatar,1000,1000],['banner',banner,2560,1440]]){const p=await b.newPage({viewport:{width:w,height:h}});await p.setContent(`<style>${css}svg{display:block}</style>${s}`);await p.evaluate(()=>Promise.all([document.fonts.load('50px Black'),document.fonts.load('50px Arch')]));await p.screenshot({path:n+'.png'})}
 await b.close()})();
