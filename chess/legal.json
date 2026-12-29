@@ -1,0 +1,11 @@
+{"voice":"bm_george","speed":1.1,"title":"Légal's Mate","sub":"Opening: Philidor Defence",
+"beats":[
+{"say":"This trap gives away your queen, and wins the game.","cap":"Give away your queen"},
+{"say":"It starts like a normal game. The Philidor Defence.","cap":"The Philidor Defence","moves":"e4 e5 Nf3 d6"},
+{"say":"Bring out your bishop. Black pins your knight.","cap":"Black pins your knight","moves":"Bc4 Bg4","gap":1.4},
+{"say":"Knight out. And Black plays a quiet move.","cap":"Black plays a quiet move","moves":"Nc3 g6","gap":1.3},
+{"say":"Now, take the pawn, and leave your queen hanging.","cap":"Take the pawn!","tone":"y","moves":"Nxe5","first":0.7},
+{"say":"Black grabs the queen.","cap":"Black grabs the queen","moves":"Bxd1","first":0.4,"pause":0.5},
+{"say":"Bishop takes, check. The king has one square.","cap":"Check. One square left","moves":"Bxf7+ Ke7","gap":1.7},
+{"say":"Knight dee five. Checkmate.","cap":"Nd5# Checkmate","tone":"y","moves":"Nd5#","first":0.3,"pause":0.7},
+{"say":"That's Laygahl's Mate. Would you have taken the queen?","cap":"Would you have taken the queen?"}]}

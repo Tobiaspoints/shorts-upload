@@ -1,0 +1,11 @@
+{"voice":"bm_george","speed":1.1,"title":"The Opera Game","sub":"Paul Morphy, Paris, 1858",
+"beats":[
+{"say":"He won this game at the opera, by giving away his queen.","cap":"Won at the opera"},
+{"say":"Paris, eighteen fifty-eight. Paul Morphy plays White.","cap":"Paul Morphy plays White","moves":"e4 e5 Nf3 d6 d4 Bg4"},
+{"say":"A duke and a count team up against him.","cap":"A duke and a count vs one man","moves":"dxe5 Bxf3 Qxf3 dxe5 Bc4 Nf6"},
+{"say":"He gets every piece into the game. They don't.","cap":"Every piece joins in","moves":"Qb3 Qe7 Nc3 c6 Bg5 b5"},
+{"say":"Then he gives up a knight.","cap":"He gives up a knight","tone":"y","moves":"Nxb5 cxb5 Bxb5+ Nbd7","gap":0.75},
+{"say":"Then a rook.","cap":"Then a rook","tone":"y","moves":"O-O-O Rd8 Rxd7 Rxd7 Rd1 Qe6 Bxd7+ Nxd7","gap":0.6},
+{"say":"And then, his queen.","cap":"Then his queen","tone":"y","moves":"Qb8+ Nxb8","first":0.8,"gap":1.2,"pause":0.5},
+{"say":"Rook dee eight. Checkmate.","cap":"Rd8# Checkmate","tone":"y","moves":"Rd8#","first":0.3,"pause":0.8},
+{"say":"Two pieces left, and it's mate.","cap":"Two pieces left. Still mate."}]}
