@@ -112,7 +112,7 @@ use('LA')
 box((60, 60, .1), (0, 10, -.05), mat('#e8a878', .9, noise=.05), bev=0); box((60, 1.5, .06), (0, -1.9, .0), mat('#5a5266', .9), bev=0); [box((.8, .1, .07), (-4 + i * 1.6, -1.9, .0), '#ffe9a0', bev=0) for i in range(6)]
 PL = [palm(-1.9, 2.6, 4.4, 1), palm(2.0, 3.6, 5.2, 2), palm(-3.4, 6, 6, 3), palm(3.9, 6.5, 6.2, 4)]; [box((1.7, 1.4, h), (-4.4 + i * 1.9, 8, h / 2), mat(['#ff9ab0', '#fff0d0', '#6fc4c0', '#ffb45a', '#ff9ab0', '#fff0d0'][i], .9, noise=.05), bev=.05) for i, h in enumerate((2.6, 3.6, 2.2, 3.2, 2.7, 3.5))]
 [box((.35, .05, .5), (-4.8 + i * .95, 7.27, 1.6), mat('#ffd98a', .3, 1.2), bev=.02) for i in range(11)]
-SGN = empty((1.02, .9, 0)); [cyl(.035, 2.2, (x, 0, 1.1), '#8a5a3c', SGN, bev=0) for x in (-.55, .55)]; box((1.75, .08, .72), (0, -.05, 2.05), mat('#2f8f5a', .5), SGN, bev=.05); text('LOS\nANGELES', (0, -.11, 2.05), '#ffffff', .3, SGN, font=FONT, ext=.01)
+SGN = empty((.55, .9, .62)); [cyl(.035, 2.9, (x, 0, .8), '#8a5a3c', SGN, bev=0) for x in (-.55, .55)]; box((1.75, .08, .72), (0, -.05, 2.05), mat('#2f8f5a', .5), SGN, bev=.05); text('LOS\nANGELES', (0, -.11, 2.05), '#ffffff', .3, SGN, font=FONT, ext=.01)
 CAL = empty((-1.0, .55, 0)); cyl(.03, 1.0, (0, .06, .5), '#8a5a3c', CAL, bev=0); PG = empty((0, 0, 1.72), CAL); box((.95, .05, .9), (0, .03, -.42), '#fffaf0', PG, bev=.02); box((.95, .07, .2), (0, .025, -.06), mat('#e8283a', .5), PG, bev=.02); CW = text('6 WEEKS', (0, -.01, -.52), '#22305a', .2, PG, font=FONT); CY_ = text('6 YEARS', (0, -.01, -.52), '#e8283a', .2, PG, font=FONT); PF = empty((0, -.02, -.14), PG); box((.93, .015, .72), (0, 0, -.36), '#ffffff', PF, bev=.005); text('6 WEEKS', (0, -.015, -.38), '#22305a', .2, PF, font=FONT)
 FL = frank(DK); SC = suitcase(); LS = sun((.75, .2, .5), 2.6, '#ffd9a8'); LA1 = area((0, -5, 3.4), (0, 0, 1.2), 200, 3, '#ffe9d0'); LA2 = area((-2.4, -2.6, 3.2), (0, 0, 1.2), 0, 1.4, '#8fa8ff'); LAL = area((1.0, -.6, 3.0), (1.0, .8, 2.0), 0, .6, '#ffe0a0')
 LST = [ball(.05, (random.Random(i).uniform(-7, 7), 15, random.Random(i + 90).uniform(4, 12)), mat('#ffffff', .5, 6)) for i in range(50)]; M3 = mascot((-2.3, 3.6, .3), .28)
@@ -193,7 +193,7 @@ def s4(t, l, d, u):
     else:
         k = 13 if t < w else 17; CUPP.parent = FW_.hands[1]; CUPP.location = (0, -.06, -.12); gait(t, k, lid=0 if t < w else -.1, lean=.1, brow=(.9, -.3), mouth=dict(open=.1 if t < w else .35, smile=.1, wide=.1), R=(.34, -.55, 1.2 + .03 * math.sin(t * k * 2))); look(cam, (.9, -4.6 + .3 * (t - b), 1.35) if t < w else (-.5, -5.6, 2.0), (0, .8, 1.35), 34, t=t, dof=(0, .7, 1.4))
 def phf(t):  # the turn from day to night
-    a = .8 - .27 * (A(5) - A(4)); b = -.86 - .1 * (FLIP - A(5)); p0 = lerp(a, -.75, ss(t, A(5), FLIP - .15)); return lerp(p0, -pi, back(t, FLIP - .12, FLIP + .85) if t > FLIP - .12 else 0)
+    a = .8 - .27 * (A(5) - A(4)); b = -.86 - .1 * (FLIP - A(5)); p0 = lerp(a, -.75, ss(t, A(5), FLIP - .15)); return lerp(p0, -pi, ss(t, FLIP - .16, FLIP + .5)) - (.07 * math.sin((t - FLIP - .5) * 11) * math.exp(-(t - FLIP - .5) * 4) if t > FLIP + .5 else 0)
 def s5(t, l, d, u):
     wheel(t, phf(t)); k = ss(l, 0, .4); gait(t, 8, k=1 - k, rz=.35, head=(.1 * k, -.14 * k, .1), look=(.25 * k, .5 * k), lid=lerp(.2, -.12, k), brow=(1.3 * k, -.2), mouth=dict(open=.22 * k, smile=0, wide=.09), L=(-.42, -.15, .9), R=(.42, -.15, .9)); look(cam, V(.25, -4.8, 1.5).lerp(V(0, -3.7, 1.45), ss(l, 0, d)), (0, .75, 1.7), 34, t=t, dof=(0, .5, 1.6))
 def s6(t, l, d, u):
