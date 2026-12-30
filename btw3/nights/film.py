@@ -203,9 +203,9 @@ def wave(o, t, z, a):
     v = [0.] * (3 * len(o.data.vertices)); o.data.vertices.foreach_get('co', v)
     for i in range(0, len(v), 3): v[i + 2] = z + a * (math.sin(v[i] * 1.9 + t * 2.6) + .7 * math.sin(v[i + 1] * 2.4 - t * 2.1 + v[i]))
     o.data.vertices.foreach_set('co', v); o.data.update()
-def flash(t, ts): return max([0.] + [math.exp(-(t - x) * 7) * (.6 + .4 * math.cos((t - x) * 60)) for x in ts if t >= x])
+def flash(t, ts): return max([0.] + [math.exp(-(t - x) * 4) for x in ts if t >= x])
 def storm(t, z, ts=(), blow=0.):
-    show('STORM'); world('#2f3a78', '#3a4488', .5); FLS.data.energy = 1500 * flash(t, ts); wave(WTR, t, z, .035); rain(RN, t, 3.0, -2.4, 3.2, 5.4, .45); w = .5 + .16 * math.sin(t * 5) + .07 * math.sin(t * 11); p = bez((0, 0, -.2), (0, 0, 1.4), (1.35 * w, 0, 2.5 - .35 * w), 8); set_tube(TRK, p, (1.3, .6)); q = V(*p[-1])
+    show('STORM'); world('#2f3a78', '#3a4488', .5); FLS.data.energy = 800 * flash(t, ts); wave(WTR, t, z, .035); rain(RN, t, 3.0, -2.4, 3.2, 5.4, .45); w = .5 + .16 * math.sin(t * 5) + .07 * math.sin(t * 11); p = bez((0, 0, -.2), (0, 0, 1.4), (1.35 * w, 0, 2.5 - .35 * w), 8); set_tube(TRK, p, (1.3, .6)); q = V(*p[-1])
     for i, o in enumerate(LVS): o.location = q + V(((0, .35, .55, .15)[i]) + .04 * math.sin(t * 13 + i), (0, -.1, .1, -.2)[i], (0, .1, -.16, .3)[i])
     for x, o in zip((-1, 1), SHUT): o.rotation_euler = (0, 0, x * (.5 + .5 * math.sin(t * 9 + x)))
     for i, o in enumerate(DB): f = (t * .55 + i * .27) % 1; o.location = (-3 + 6 * f, .3 + .5 * i, 1.4 + .7 * math.sin(i * 2) + .5 * math.sin(f * 6 + i)); o.rotation_euler = (t * 5 + i, t * 7, i); vis(o, blow > 0)
@@ -216,11 +216,11 @@ def s7(t, l, d, u):
 def s8(t, l, d, u):
     st = W(8, 'studio') - .75; hk = W(8, 'Hurricane') - .1; it = W(8, 'It') - .05
     if t < st:
-        storm(t, lerp(.1, .55, ss(t, A(8), st)), (hk, W(8, 'New') - .1, it, it + .5), blow=t > hk)
+        storm(t, lerp(.1, .55, ss(t, A(8), st)), (hk, it), blow=t > hk)
         if t < hk: P(FS, loc=(-.25, .35, .0), rz=-.1, t=t, head=(.1, .04, .08), look=(.15, .25), lid=0, brow=(1.2, -.9), mouth=dict(smile=-.6, wide=.09), L=(-.12, -.42, 1.12), R=(.12, -.42, 1.08), lean=.03 * math.sin(t * 9)); look(cam, V(.1, -2.6, 1.5).lerp(V(.05, -2.3, 1.55), l / 2), (-.12, .4, 1.4), 34, t=t, hand=.02, dof=(-.25, .1, 1.45))
         else: k = ss(t, it, it + 1.0); FS.root.location = (0, 60, -20); ROOF.location = (1.6 * k * k, 0, 1.5 * k); ROOF.rotation_euler = (0, .7 * k * k + .02 * math.sin(t * 23), 0); look(cam, V(.6, -5.6, 2.1).lerp(V(.1, -4.7, 1.8), ss(t, hk, st)), (.05, 2, 1.65), 34, t=t, hand=.05, dof=(0, 2, 1.4))
     else:
-        q = t - st; show('STUDIO'); world('#4a4a90', '#5a4a90', .55); FL2.data.energy = 900 * flash(t, (W(8, 'studio'),)); wave(WT2, t, .42, .025); rain(RN2, t, 2.2, -1.2, 1.6, 4.4, .15); b = lambda i, k=.05: k * math.sin(t * 2.1 + i * 1.7)
+        q = t - st; show('STUDIO'); world('#4a4a90', '#5a4a90', .55); FL2.data.energy = 550 * flash(t, (W(8, 'studio'),)); wave(WT2, t, .42, .025); rain(RN2, t, 2.2, -1.2, 1.6, 4.4, .15); b = lambda i, k=.05: k * math.sin(t * 2.1 + i * 1.7)
         SY.scale = [1.25] * 3; SPK.scale = [1.35] * 3; SY.location = (-.1 + .1 * math.sin(t * .8), -.75, .55 + b(0)); SY.rotation_euler = (.25 + b(1, .08), .12 + b(2, .1), .25 + .1 * math.sin(t * .7)); SPK.location = (-.72, .55, .85 + b(3)); SPK.rotation_euler = (.1, -.35 + b(4, .08), .2); MCS.scale = [1.35] * 3; MCS.location = (.35, .5, .05); MCS.rotation_euler = (0, .2 + b(5, .05), 0); GT2.location = (.35, -.15, .46 + b(6)); GT2.rotation_euler = (1.35 + b(7, .08), 0, .5); GT2.scale = [.95] * 3
         for i, o in enumerate(TPS): o.location = ((-.75, .8, .1, -.4)[i] + .1 * q, (-1.35, -1.2, -1.6, -.05)[i], .45 + b(i + 8, .03)); o.rotation_euler = (1.4 + b(i, .15), 0, i * 1.3 + .2 * q)
         look(cam, V(.2, -4.2, 2.1).lerp(V(0, -3.6, 1.9), ss(q, 0, 2)), (0, 0, 1.05), 36, t=t, dof=(-.1, -.6, .7))
