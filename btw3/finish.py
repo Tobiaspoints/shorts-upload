@@ -34,6 +34,16 @@ def word(c, t):
         dr.text((x, 150), w, font=font(s), fill=col, anchor='lm'); x += font(s).getlength(w + ' ')
     k = min(1, (t - c[0]) / .1); z = 1 + .16 * (1 - k)
     return im if z < 1.01 else im.resize((int(W * z), int(300 * z)), Image.BILINEAR)
+def playbar(im, t):
+    """Music-player bar across the top; its middle is marked, so viewers wait for half way. caps.json: "bar": {"flip": s, "end": s, "y": px}"""
+    b = META['bar']; fl, en, y = b['flip'], b['end'], b['y']; k = .5 * t / fl if t < fl else .5 + .5 * (t - fl) / (en - fl); x0, x1 = 130, 950; S = 2; h = 130; q = Image.new('RGBA', (W * S, h * S), (0, 0, 0, 0)); dr = ImageDraw.Draw(q); c = h // 2
+    R = lambda a, z, r, col: dr.rounded_rectangle([a * S, (c - r) * S, z * S, (c + r) * S], r * S, fill=col); X = x0 + (x1 - x0) * min(1, k); m = (x0 + x1) / 2; night = t >= fl
+    R(x0 - 8, x1 + 8, 17, '#17151c'); R(x0, x1, 9, '#6d6a80'); R(x0, max(X, x0 + 18), 9, '#ffd92e'); 
+    if night: R(m, max(X, m + 18), 9, '#8fa4ff')
+    u = t - fl; z = 1 + (.8 * math.exp(-u * 4) if night else .08 * math.sin(t * 5)); r = 33 * z; dr.ellipse([(m - r) * S, (c - r) * S, (m + r) * S, (c + r) * S], fill='#2f3a9a' if night else '#ff5a4a', outline='#17151c', width=7 * S)
+    if night: a = 19 * z; dr.ellipse([(m - a) * S, (c - a) * S, (m + a) * S, (c + a) * S], fill='#fff3c8'); dr.ellipse([(m - a * .35) * S, (c - a * 1.15) * S, (m + a * 1.45) * S, (c + a * .65) * S], fill='#2f3a9a')
+    else: dr.text((m * S, c * S), '?', font=font(int(48 * z) * S), fill='#ffffff', anchor='mm')
+    dr.ellipse([(X - 17) * S, (c - 17) * S, (X + 17) * S, (c + 17) * S], fill='#ffffff', outline='#17151c', width=6 * S); q = q.resize((W, h), Image.LANCZOS); im.paste(q, (0, y - c), q)
 r = subprocess.Popen(['ffmpeg', '-v', 'error', '-i', clean, '-vf', f'scale={W}:{H}:flags=lanczos,unsharp=5:5:0.5', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
 w = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-', '-i', mix, '-af', 'loudnorm=I=-14:TP=-1.2', '-ar', '48000', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', out], stdin=subprocess.PIPE)
 f = 0
@@ -49,5 +59,6 @@ while True:
             dr.text((W / 2, 230), st['s'], font=font(st.get('size', 330)), fill='#ffd92e', stroke_width=26, stroke_fill='#1a0f0a', anchor='mm', align='center', spacing=2); q = q.resize((int(W * z), int(460 * z))).rotate(-4 * 1, Image.BICUBIC)
             if a < 1: q.putalpha(q.getchannel('A').point(lambda v: int(v * a)))
             im.paste(q, ((W - q.width) // 2, st.get('y', 330) - q.height // 2), q)
+    if 'bar' in META: playbar(im, t)
     w.stdin.write(im.tobytes()); f += 1
 w.stdin.close(); w.wait(); print('frames', f)
