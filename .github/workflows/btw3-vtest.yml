@@ -1,0 +1,39 @@
+name: btw3-vtest
+on:
+  push:
+    branches: [claude/project-thread-xsp2qm]
+    paths: ["btw3/vtest/run.py"]
+permissions:
+  contents: write
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix: { k: [vox1, vox2, vox3, zonos] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg && pip install -q torch torchaudio torchcodec --index-url https://download.pytorch.org/whl/cpu && pip install -q soundfile faster-whisper
+      - if: matrix.k == 'zonos'
+        run: pip install -q accelerate librosa zyphra-textnorm git+https://github.com/huggingface/transformers
+      - if: matrix.k != 'zonos'
+        run: pip install -q voxcpm --extra-index-url https://download.pytorch.org/whl/cpu
+      - run: python btw3/vtest/run.py ${{ matrix.k }}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: "${{ matrix.k }}", path: out }
+  collect:
+    needs: t
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: tmp, merge-multiple: true }
+      - run: |
+          mkdir -p btw3/vtest/out; cp tmp/* btw3/vtest/out/
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add btw3/vtest/out && git commit -m "Voice test [skip ci]" && git pull --rebase && git push
