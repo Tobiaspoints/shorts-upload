@@ -11,20 +11,17 @@ jobs:
     timeout-minutes: 60
     strategy:
       fail-fast: false
-      matrix: { k: [vox1, vox2, vox3, zonos] }
+      matrix: { k: [y1, y2, y3, o, w, m, k], sd: [1, 2] }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
-      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg && pip install -q torch torchaudio torchcodec --index-url https://download.pytorch.org/whl/cpu && pip install -q soundfile faster-whisper
-      - if: matrix.k == 'zonos'
-        run: pip install -q accelerate librosa zyphra-textnorm git+https://github.com/huggingface/transformers
-      - if: matrix.k != 'zonos'
-        run: pip install -q voxcpm --extra-index-url https://download.pytorch.org/whl/cpu
-      - run: python btw3/vtest/run.py ${{ matrix.k }}
+      - run: sudo apt-get update -q && sudo apt-get install -y -q ffmpeg && pip install -q "torch==2.8.0" "torchaudio==2.8.0" --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -q voxcpm soundfile "torch==2.8.0" "torchaudio==2.8.0" --extra-index-url https://download.pytorch.org/whl/cpu
+      - run: python btw3/vtest/run.py ${{ matrix.k }} ${{ matrix.sd }}
       - if: always()
         uses: actions/upload-artifact@v4
-        with: { name: "${{ matrix.k }}", path: out }
+        with: { name: "${{ matrix.k }}-${{ matrix.sd }}", path: out }
   collect:
     needs: t
     if: always()
