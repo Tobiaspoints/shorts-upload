@@ -199,7 +199,7 @@ def s3(t, l, d, u):
     else:
         scene('WED', 'KID', 'GTR'); k = ss(t, b - .15, b + .1); [setattr(o, 'rotation_euler', (.2 * math.sin(t * 3 + i), 0, 0)) for i, o in enumerate(FLG)]; WDM.location = (0, -.55, .3); kidpose(t, loc=(0, -.1, .3), rz=0, bob=.05 * abs(math.sin(t * 8)), head=(.12 * math.sin(t * 5), -.18, .15 * math.sin(t * 5)), lid=.85, brow=(1.2, -.6), mouth=sing(t, 11, 1.4), **strum(KD, t, 17))
         BRD.pose(loc=(-1.12, .7, .0), rz=.35, t=t, head=(.3, 0, .1 * k), lid=lerp(.1, .55, k), brow=(.9, .8 * k), mouth=dict(open=.35 * k, smile=lerp(.9, -.4, k), wide=.13), L=(lerp(-.4, -.62, k), -.2, lerp(.8, 1.75, k)), R=(lerp(.35, .6, k), -.25, lerp(.8, 1.75, k))); GRM.pose(loc=(1.15, .7, 0), rz=-.35, t=t, head=(-.3, -.05, -.12 * k), lid=lerp(.1, .95, k), brow=(.9, -.9 * k), mouth=dict(open=0, smile=lerp(.9, -.9, k), wide=.15), L=(lerp(-.36, -.6, k), -.2, lerp(.6, 1.75, k)), R=(lerp(.36, .6, k), -.25, lerp(.6, 1.75, k)))
-        for i, n in enumerate(BAD): f = (t * .7 + i / 6) % 1; s_ = -1 if i % 2 else 1; n.location = (s_ * (.3 + 1.1 * f), -.7, 1.35 + 1.5 * f - .9 * f * f + .1 * math.sin(t * 20 + i)); n.rotation_euler = (0, 2.4 * f * s_ + .3 * math.sin(t * 25 + i), 0); q = .42 * math.sin(pi * f) ** .5 + .001; n.scale = (q, q, q)
+        for i, n in enumerate(BAD): f = (t * .7 + i / 6) % 1; s_ = -1 if i % 2 else 1; n.location = (s_ * (.3 + 1.1 * f), -.5, 2.05 + 1.7 * f - .7 * f * f + .1 * math.sin(t * 20 + i)); n.rotation_euler = (0, 2.4 * f * s_ + .3 * math.sin(t * 25 + i), 0); q = .42 * math.sin(pi * f) ** .5 + .001; n.scale = (q, q, q)
         v = (t - w) / (E(3) + .3 - w); look(cam, V(0, -6.6, 1.9).lerp(V(0, -5.3, 1.75), ss(v)), (0, 0, 1.55), 34, t=t, dof=(0, -.2, 1.3))
 def s4(t, l, d, u):
     p = W(4, 'Just') - .1

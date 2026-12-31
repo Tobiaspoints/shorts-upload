@@ -2,7 +2,7 @@
 import os, sys, json, re, difflib, subprocess, numpy as np, soundfile as sf
 from scipy.signal import resample_poly, lfilter, butter, sosfilt
 from math import gcd
-vd, lt, tj, out = sys.argv[1:5]; SR = 48000; FPS = 24; TEMPO = 1.13; rg = np.random.default_rng(3)
+vd, lt, tj, out = sys.argv[1:5]; SR = 48000; FPS = 24; TEMPO = float(os.environ.get('TEMPO', 1.13)); rg = np.random.default_rng(3)
 lines = [l.strip().split('|', 1) for l in open(lt) if l.strip()]
 gap = {int(k): v for k, v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(lt)), 'gap.json'))).items()}
 norm = lambda s: re.sub(r'[^a-z0-9]', '', s.lower())
