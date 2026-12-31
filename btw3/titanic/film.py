@@ -203,12 +203,13 @@ PF = [ball(1, (0, 0, -90), BM) for _ in range(5)]
 def breath(*a, **k): pass
 
 # ---------------------------------------------------------------- lifeboat
-use('BOAT'); BO = empty(); bw = lambda y: 1.5 * math.sqrt(max(0, 1 - (y / 4.6) ** 2)); ys = [-4.5 + 9 * i / 24 for i in range(25)]
+use('BOAT'); BO = empty(); bw = lambda y: 1.5 * math.sqrt(max(0, 1 - (y / 4.6) ** 2)); ys = [4.599 * math.sin(pi / 2 * (i - 12) / 12) for i in range(25)]
 for k0, k1, z0, z1, m in ((.55, .85, -.1, .35, WHITE), (.85, 1, .35, .72, WHITE)):
     v = []; [v.extend([(-bw(y) * k0, y, z0), (-bw(y) * k1, y, z1), (bw(y) * k1, y, z1), (bw(y) * k0, y, z0)]) for y in ys]; f = []; [f.extend([(a, a + 1, a + 5, a + 4), (a + 2, a + 3, a + 7, a + 6)]) for a in range(0, 96, 4)]; add(mesh(v, f, mat('#d9c9a4', .7, noise=.08)), par=BO).modifiers.new('s', 'SOLIDIFY').thickness = .06
-v = []; [v.extend([(-bw(y) * .6, y, -.08), (bw(y) * .6, y, -.08)]) for y in ys]; add(mesh(v, [(2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2) for i in range(24)], mat('#a87845', .8)), par=BO)
+v = []; [v.extend([(-bw(y) * .84, y, .36), (bw(y) * .84, y, .36)]) for y in ys]; add(mesh(v, [(2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2) for i in range(24)], mat('#a87845', .8)), par=BO)
 for sg in (-1, 1): tube([(sg * bw(y), y, .74) for y in ys], .06, mat('#8a5a2e', .5), BO)
 for y in (-1.4, .3, 2.0): box((2.7 if abs(y) < 1.5 else 2.5, .42, .07), (0, y, .42), mat('#b98645', .7), BO)
+box((.12, .14, 1.0), (0, 4.6, .36), mat('#8a5a2e', .5), BO)
 OAR = empty(par=BO); cyl(.035, 4.6, (0, 0, 0), mat('#d9b27a', .6), OAR, (0, pi / 2, 0), bev=0); box((.8, .02, .2), (2.5, 0, 0), mat('#d9b27a', .6), OAR, bev=.01)
 LNT = empty(par=BO); LNT.location = (-.5, .95, .62); cyl(.1, .22, (0, 0, .1), mat('#ffd98a', .3, 6), LNT); [cyl(.12, .03, (0, 0, z), mat(BRASS, .4, metal=.7), LNT) for z in (-.02, .22)]; torus(.09, .01, (0, 0, .33), BRASS, LNT).rotation_euler = (pi / 2, 0, 0)
 BKEY = area((-.1, -.5, 1.9 - 28.15), (0, 1.6, .9 - 28.15), 75, .7, '#ffcf92'); BRIM = area((-3.5, 4.5, 4.5 - 28.15), (0, 1, 1 - 28.15), 260, 2.5, '#8fc4ff')
@@ -309,7 +310,7 @@ def s17(t, l, d, u): scene(*OUT, 'CHUNK'); night(); ice(HIT + 60); chunks(99, 0)
 def s18(t, l, d, u): scene(*OUT, 'LEE', 'CHUNK'); night(); ice(HIT + 60); chunks(99, 0); back_(t, .35 + .1 * u); lee(t, 18, head=(.04 * math.sin(t * 3), .02, 0), lid=.25, brow=(.1, .5), smile=-.35)
 def s19(t, l, d, u): scene(*OUT, 'LEE', 'CHUNK'); night(.5); ice(HIT + 60); chunks(99, 0); back_(t, .3 + .2 * ss(u), roll=.1 * ss(u, .1, 1)); k = ss(t, S_(19), S_(19) + .4); lee(t, 19, head=(-.45 * (1 - k), .05 + .12 * k, -.12), look_=(-.3 * (1 - k), -.25 * k), lid=lerp(.12, -.05, k), brow=(1.1, -.7), smile=-.6, wide=.1)
 def s20(t, l, d, u):
-    o = S_(20) + 1.7; fl = 1. if t < o else (0 if t > o + .75 else (.9 if math.sin(t * 47) > .2 else .12)); e = S_(20) + .25; scene('SEA', 'NIGHT_L', 'SHIP', 'BOAT', 'BOAT_P'); night(.5); STR.rotation_euler = (0, 0, 2.2); lights(fl); BO.location = (0, 0, -28.15 + .05 * math.sin(t * 1.5)); BO.rotation_euler = (.015 * math.sin(t * 1.3), .02 * math.sin(t * 1.1), 0); z = -28.15
+    o = S_(20) + 1.7; fl = 1. if t < o else (0 if t > o + .75 else (.9 if math.sin(t * 47) > .2 else .12)); e = S_(20) + .25; scene('SEA', 'NIGHT_L', 'SHIP', 'BOAT', 'BOAT_P'); night(.5); STR.rotation_euler = (0, 0, 2.2); lights(fl); BO.location = (0, 0, -28.07 + .04 * math.sin(t * 1.5)); BO.rotation_euler = (.015 * math.sin(t * 1.3), .02 * math.sin(t * 1.1), 0); z = -28.15
     SH.location = (-78, 235, -6 - 2.5 * u); SH.rotation_euler = (-.13 - .03 * u, 0, pi / 2 + .22)   # bow to the left, going down by the head
     rw = l * 2 * pi / 2.2; f = math.sin(rw); g = math.cos(rw); k = 1. if t >= e else 0.; q = min(1, max(0, (t - e) / 4))
     if k: HI.pose(loc=(0, -9, z - 9), t=t); HR.pose((.25, -.5, -.72), (-.3, -.1, -.12), .6, (.45, -.95, .1)); HL.pose((-.25, -.5, -.72), (-.3, .1, .12), .6, (-.45, -.95, .1)); view(V(.0, 1.6, z + 1.75), V(12 + 3 * q, 235, -4), 21 + 2.5 * q, .025 * math.sin(t * 1.1), t, f=11, dof=(0, 60, z)); OAR.location = (0, -20, 0); LA.pose(loc=(0, -9, z - 9), t=t); return
