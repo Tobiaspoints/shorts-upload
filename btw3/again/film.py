@@ -237,7 +237,7 @@ def s14(t, l, d, u):
     """three quick looks back at the yellow car, then the opening picture again"""
     a = W(14, 'She') - .1; e = E(14); k = (a - A(14))
     p = [A(14), A(14) + k * .5, a, a + .45 * (e - a)]
-    if t < p[1]: q = W(6, 'Nobody') + .55 + (t - p[0]); s6(q, q - A(6), TL[6]['d'], .5, True)
+    if t < p[1]: q = W(6, 'Nobody') - .3 + (t - p[0]); s6(q, q - A(6), TL[6]['d'], .5, True)
     elif t < p[2]: q = A(7) + .8 + (t - p[1]); s7(q, q - A(7), TL[7]['d'], .5, True)
     elif t < p[3]: q = W(7, 'And', 1) + .1 + (t - p[2]); s7(q, q - A(7), TL[7]['d'], .5, True)
     else: v = t - p[3]; road(v, her=True, note_=True); drv(YU, t=v, **sing(v)); drv(HR, t=v, **sing(v, 9, 1, .4)); PANE.location.z = .4; notes(v, (0, -.4, 1.7), .9, 1.2, 1.7); two(v, -8.3, -.6 * v / (e - p[3]))
