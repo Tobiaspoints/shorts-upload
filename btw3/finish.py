@@ -4,6 +4,7 @@ from PIL import Image, ImageDraw, ImageFont
 d, clean, mix, out = sys.argv[1:5]; W, H, FPS = 1080, 1920, 24
 F = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fonts', 'title.ttf'); TL = json.load(open(f'{d}/tl.json'))['lines']
 META = json.load(open(f'{d}/caps.json')); HOT = set(META['hot']); CY = META.get('y', 1330); SZ = META.get('size', 124); MW, MC = META.get('group', [3, 13]); SW = max(6, round(SZ * .13))
+UP = [(TL[int(k)]['at'], TL[int(k)]['at'] + TL[int(k)]['d'], v) for k, v in META.get('up', {}).items()]  # other caption heights for some lines
 chunks = []
 for L in TL:
     q = []
@@ -52,7 +53,7 @@ while True:
     if len(b) < W * H * 3: break
     t = f / FPS; im = Image.frombytes('RGB', (W, H), b)
     for c in chunks:
-        if c[0] <= t + .02 < c[1]: q = word(c, t); im.paste(q, ((W - q.width) // 2, CY - q.height // 2), q); break
+        if c[0] <= t + .02 < c[1]: q = word(c, t); im.paste(q, ((W - q.width) // 2, next((v for a, b, v in UP if a <= t < b), CY) - q.height // 2), q); break
     for st in META.get('stamps', []):
         if st['t'] <= t < st['t'] + st['d']:
             u = t - st['t']; z = 1 + 1.4 * max(0, 1 - u / .14) ** 2; a = min(1, (st['d'] - u) / .15); q = Image.new('RGBA', (W, 460), (0, 0, 0, 0)); dr = ImageDraw.Draw(q)
