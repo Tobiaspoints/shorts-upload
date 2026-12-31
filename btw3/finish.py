@@ -3,7 +3,7 @@ import sys, json, os, subprocess, re, math
 from PIL import Image, ImageDraw, ImageFont
 d, clean, mix, out = sys.argv[1:5]; W, H, FPS = 1080, 1920, 24
 F = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'fonts', 'title.ttf'); TL = json.load(open(f'{d}/tl.json'))['lines']
-META = json.load(open(f'{d}/caps.json')); HOT = set(META['hot']); CY = META.get('y', 1330)
+META = json.load(open(f'{d}/caps.json')); HOT = set(META['hot']); CY = META.get('y', 1330); SZ = META.get('size', 124); MW, MC = META.get('group', [3, 13]); SW = max(6, round(SZ * .13))
 chunks = []
 for L in TL:
     q = []
@@ -14,7 +14,7 @@ for L in TL:
     ws = [[{'A.M.': 'AM', 'G.P.': 'GP', 'forty-seven': '47'}.get(x[0], x[0])] + x[1:] for x in L['words']]; i = 0
     while i < len(ws):
         g = [ws[i]]; i += 1
-        while i < len(ws) and len(g) < 3 and not re.search(r'[.?!,]$', g[-1][0]) and sum(len(x[0]) + 1 for x in g) + len(ws[i][0]) <= 13: g.append(ws[i]); i += 1
+        while i < len(ws) and len(g) < MW and not re.search(r'[.?!,]$', g[-1][0]) and sum(len(x[0]) + 1 for x in g) + len(ws[i][0]) <= MC: g.append(ws[i]); i += 1
         chunks.append([L['at'] + g[0][1], None, [x[0] for x in g], [L['at'] + x[1] for x in g], L['who']])
     chunks[-1][1] = L['at'] + L['d']
 for a, b in zip(chunks, chunks[1:]):
@@ -22,12 +22,12 @@ for a, b in zip(chunks, chunks[1:]):
 ft = {}
 def font(s): return ft.setdefault(s, ImageFont.truetype(F, s))
 def word(c, t):
-    im = Image.new('RGBA', (W, 300), (0, 0, 0, 0)); dr = ImageDraw.Draw(im); ws = [w.upper().rstrip(',.') for w in c[2]]; s = 124
+    im = Image.new('RGBA', (W, 300), (0, 0, 0, 0)); dr = ImageDraw.Draw(im); ws = [w.upper().rstrip(',.') for w in c[2]]; s = SZ
     while font(s).getlength(' '.join(ws)) > 920: s -= 4
     x = (W - font(s).getlength(' '.join(ws))) / 2; act = max([k for k, q in enumerate(c[3]) if q <= t + .02] or [0]); base = '#ffffff' if c[4] == 'G' else '#ffb066'
     for k, w in enumerate(ws):
         hot = re.sub(r'[^a-z0-9]', '', w.lower()) in HOT; col = '#ff5a4a' if hot and k <= act else '#ffd92e' if k == act else base
-        dr.text((x, 150), w, font=font(s), fill='black', stroke_width=16, stroke_fill='black', anchor='lm'); x0 = x; x += font(s).getlength(w + ' ')
+        dr.text((x, 150), w, font=font(s), fill='black', stroke_width=SW, stroke_fill='black', anchor='lm'); x0 = x; x += font(s).getlength(w + ' ')
     x = (W - font(s).getlength(' '.join(ws))) / 2
     for k, w in enumerate(ws):
         hot = re.sub(r'[^a-z0-9]', '', w.lower()) in HOT; col = '#ff5a4a' if hot and k <= act else '#ffd92e' if k == act else base
