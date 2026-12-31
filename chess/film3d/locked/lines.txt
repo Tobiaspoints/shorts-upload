@@ -1,14 +1,17 @@
-G|You're locked in a room, and you only get out when you beat Magnus Carlsen.
-G|He's the best chess player in the world. You've just learned how the horse moves.
-G|Game one. You lose. But don't feel bad. Bill Gates lasted nine moves.
-G|Queen to h2, guarded by the knight. Checkmate.
-G|You're about eight hundred Elo. Magnus is about two thousand eight hundred.
-G|On paper, that's one win in a hundred thousand games.
-G|At ten minutes a game, with time to sleep, that's nearly three years.
-G|So you play. And you lose. And you lose. And you lose.
-G|But you're learning from the best player alive. By year two, you're actually dangerous.
-G|Then you notice something. Magnus is locked in here too.
-G|He looks at the door. He looks at you. He plays one move. And he resigns.
-G|And he's really done that! In 2022, he resigned a game after just one move.
-G|The door opens. You just beat Magnus Carlsen.
-G|So, how many days would you last?
+G|You're locked in a room until you beat Magnus Carlsen.
+G|Day one. You only learned the rules this morning. Queen takes f2. Checkmate, in four moves.
+G|So you set the pieces up again. And again. Ninety-six games. Ninety-six losses.
+G|Day two. You finally block that queen. You're so proud! So he checkmates you with a rook.
+G|Week two. You learn a real opening, the Italian Game. You last thirty moves. You still lose.
+G|Month three. Magnus gives you his queen, for free! So you take it.
+G|And his knight checkmates you. Your own pieces had trapped your king.
+G|You can't sleep. All night, you play that trick, over and over.
+G|Year one. Thirty-five thousand losses. But you're good now. And then, it's a draw!
+G|You jump out of your chair. But a draw doesn't open the door.
+G|Year two. You've stopped shaving. You see chess pieces everywhere.
+G|Then one night, his king is stuck in the corner, behind his own pieces. You've seen this before.
+G|It's checkmate in two. Can you find it?
+G|You give him your queen, for free. His rook has to take it.
+G|Knight to f7. Checkmate!
+G|Magnus smiles. He's the one who taught you that.
+G|The door opens. So, how many days would it take you?

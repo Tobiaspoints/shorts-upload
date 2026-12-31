@@ -2,6 +2,7 @@
 import os, sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 from snd import *
+pi_ = 3.14159
 E_ = lambda i: TL[i]['at'] + TL[i]['d']
 CH = [(40, 64, 67, 71), (36, 60, 64, 67), (43, 62, 67, 71), (38, 62, 66, 69)]  # Em C G D
 Q = 60 / 108 / 4; K_, S_, H_ = kick(), snare(), hat()
@@ -23,18 +24,24 @@ def tap(t, g=1.): add(fx, t, noise(.12, 700, 3800, .001, .018), .9 * g); add(fx,
 def sad(t): [add(fx, t + k * .14, tone(f, .3, .01, .12, (1, .5, .3)), .13) for k, f in enumerate((330, 294, 247))]
 def clunk(t): add(fx, t, thud(), 1.5); add(fx, t + .03, tone(130, .9, .002, .3, (1, .6, .5, .4)), .3); add(fx, t + .22, noise(.2, 1500, 6000, .001, .03), .9)
 # keep these times in step with film.py
-clunk(.22); add(fx, 0, whoosh(), .4); groove(.75, A(2) - .1, .8, .9, 1); add(fx, W(0, 'Magnus') - .1, thud(), .9); add(fx, W(0, 'and'), whoosh(), .25)
-add(fx, W(1, 'best') - .05, ding(1320), .14); add(fx, A(1) - .1, whoosh(), .3); add(fx, W(1, 'horse') - .05, pop(1.2), .6)
-tap(W(2, 'one'), 1.7); sad(W(2, 'lose')); groove(W(2, 'But'), A(4) - .15, .7, .8, 1); tap(W(2, 'Gates') + .1); tap(W(2, 'nine') + .3)
-tap(W(3, 'h2') + .05, 1.6); add(fx, W(3, 'Checkmate'), thud(), 1.); add(fx, W(3, 'Checkmate'), ding(990), .16)
-groove(A(4), A(6) - .05, .9, 1, 1); add(fx, W(4, 'eight') - .1, slide(300, 500, .3), .2); add(fx, W(4, 'two') - .3, slide(300, 1500, .9), .22); add(fx, W(4, 'two') + .6, thud(), .7)
-add(fx, A(5) - .1, whoosh(), .3); add(fx, W(5, 'one') - .05, ding(1560), .16); add(fx, W(5, 'hundred') - .05, thud(), .8)
-pad(A(6), A(7), (40, 52, 59, 64), .1); tick(A(6), A(7), .35); [add(fx, A(6) + .35 + k * .36, noise(.14, 1500, 6500, .01, .05), .45) for k in range(9)]; add(fx, W(6, 'three') - .05, thud(), .8)
-groove(A(7), A(9) - .1, 1, 1, 1); [(tap(W(7, 'lose', k) - .02, 1.3), add(fx, W(7, 'lose', k), slide(420 - 40 * k, 180, .4), .2)) for k in range(3)]
-add(fx, W(8, 'year') - .1, whoosh(), .3); add(fx, W(8, 'dangerous') - .05, thud(), .9)
-pad(A(9), W(10, 'And', 0), (40, 52, 55, 59), .11); tick(A(9), W(10, 'He', 2), .28); add(fx, W(9, 'Magnus') - .1, thud(), .9); add(fx, W(9, 'locked'), ding(740), .12)
-tap(W(10, 'plays') + .55, 1.5); add(fx, W(10, 'resigns') + .05, noise(.3, 500, 3000, .001, .06), 1.); tap(W(10, 'resigns') + .25, 1.2)
-groove(A(11), A(12) - .1, .8, .9, 1); add(fx, W(11, 'In') - .05, ding(1320), .14); tap(W(11, 'one') + .05); add(fx, E_(11) - .5, noise(.2, 300, 3000, .001, .05), 1.)
-clunk(A(12)); add(fx, A(12) + .1, slide(200, 700, .8), .16); groove(W(12, 'You'), at - .1, 1, 1, 1, 12); add(fx, W(12, 'You'), cheer(2.6, .22)); [add(fx, W(12, 'You') + k * .09, rhodes(m, 1.4), .22) for k, m in enumerate((64, 67, 71, 76))]
-add(fx, A(13) - .1, whoosh(), .25); add(fx, E_(13) - .8, ding(1320), .15)
+clunk(.22); add(fx, 0, whoosh(), .4); groove(.75, A(1) - .1, .8, .9, 1); add(fx, W(0, 'Magnus') - .1, thud(), .9); add(fx, W(0, 'until'), whoosh(), .25)
+def card(i): add(fx, A(i) - .12, whoosh(), .3); add(fx, A(i) + .05, ding(1174), .12)
+[card(i) for i in (1, 3, 4, 5, 8, 10)]
+X = W(1, 'takes') + .1; t0 = W(1, 'Queen') - 1.; dt = (X - .45 - t0) / 7; groove(A(1), A(5) - .1, .7, .9, 1); add(fx, A(1) + .15, pop(1.2), .4); [tap(t0 + (k + 1) * dt, .8) for k in range(7)]; tap(X, 1.6); add(fx, W(1, 'Checkmate'), thud(), 1.); add(fx, W(1, 'Checkmate'), ding(990), .15); sad(W(1, 'in'))
+t = A(2) + .55
+while t < W(2, 'Ninety', 1): tap(t, .8); t += .55
+sad(W(2, 'losses')); add(fx, W(3, "You're"), cheer(.9, .12)); tap(W(3, 'So', 1) + .4, 1.4); add(fx, W(3, 'checkmates') + .2, slide(420, 180, .4), .2)
+t1 = W(4, 'the') - .3; d1 = min(.42, (W(4, 'You', 2) - .1 - t1 - .35) / 5); [tap(t1 + (k + 1) * d1) for k in range(5)]; sad(W(4, 'lose'))
+groove(A(5), W(6, 'And') - .05, .5, 1, 1); add(fx, W(5, 'gives') - .1, slide(300, 900, .3), .2); add(fx, W(5, 'gives') + .15, shing(), .12); tap(W(5, 'free') - .1, 1.5); tap(W(5, 'take') + .05)
+tap(W(6, 'knight') + .25, 1.7); add(fx, W(6, 'checkmates'), thud(), 1.2); add(fx, W(6, 'checkmates'), ding(990), .15); pad(A(6), A(8), (40, 52, 55, 59), .11); [add(fx, W(6, 'own') + .12 * k, pop(.8 + .15 * k), .4) for k in range(3)]; add(fx, E_(6) - .7, slide(420, 160, .5), .2)
+[tap(A(7) + (k + .5) * pi_ / 2.1, .7) for k in range(int((A(8) - A(7)) * 2.1 / pi_))]; tick(A(7), A(8), .2)
+groove(A(8), W(9, 'But') - .05, .9, 1, 1); add(fx, W(8, 'draw') - .15, cheer(2.4, .2)); add(fx, W(8, 'draw'), ding(1560), .16); add(fx, W(9, 'But'), slide(420, 150, .6), .22); clunk(W(9, "doesn't") - .05)
+groove(A(10), A(11) - .1, .7, .8, 1, -5); add(fx, W(10, 'You', 1), slide(300, 1100, .9), .16)
+pad(A(11), A(13), (40, 52, 59, 64), .11); [add(bed, A(11) + k * .8, kick(), .55) for k in range(int((A(13) - A(11)) / .8))]; add(fx, W(11, "You've") + .1, ding(1320), .22)
+q = E_(12) - 2.9; [add(fx, q + k * .95, ding(880 if k < 3 else 1320), .2) for k in range(3)]; tick(q, E_(12), .4); add(fx, E_(12) - .35, slide(200, 900, .35), .2)
+tap(W(13, 'queen'), 1.8); add(fx, W(13, 'queen'), thud(), 1.2); tap(W(13, 'take') + .05, 1.4); groove(A(13), A(14) - .05, .8, .8, 1)
+tap(W(14, 'f7') + .1, 1.8); add(fx, W(14, 'Checkmate'), thud(), 1.4); add(fx, W(14, 'Checkmate'), cheer(2., .24)); add(fx, W(14, 'Checkmate'), ding(1320), .16)
+pad(A(15), A(16), (43, 55, 59, 62), .12); [add(fx, W(15, 'smiles') + k * .12, rhodes(m, 1.2), .16) for k, m in enumerate((67, 71, 74))]
+clunk(A(16)); add(fx, A(16) + .1, slide(200, 700, .8), .16); groove(W(16, 'So'), at - .1, 1, 1, 1, 12); add(fx, W(16, 'So'), cheer(2.4, .22)); [add(fx, W(16, 'So') + k * .09, rhodes(m, 1.4), .22) for k, m in enumerate((64, 67, 71, 76))]
+add(fx, E_(16) - .8, ding(1320), .15)
 finish(.17)
