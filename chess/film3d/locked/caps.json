@@ -1,0 +1,60 @@
+{
+ "y": 1520,
+ "hot": [
+  "locked",
+  "magnus",
+  "carlsen",
+  "lose",
+  "checkmate",
+  "dangerous",
+  "resigns",
+  "resigned",
+  "gates",
+  "elo",
+  "beat"
+ ],
+ "stamps": [
+  {
+   "t": 3.172,
+   "d": 1.3,
+   "s": "MAGNUS\nCARLSEN",
+   "size": 190,
+   "y": 260
+  },
+  {
+   "t": 4.835,
+   "d": 1.3,
+   "s": "WORLD No. 1",
+   "size": 170,
+   "y": 260
+  },
+  {
+   "t": 11.535,
+   "d": 2.0,
+   "s": "BILL GATES\n2014",
+   "size": 150,
+   "y": 1660
+  },
+  {
+   "t": 23.495,
+   "d": 2.2,
+   "s": "1 IN 100,000",
+   "size": 165,
+   "y": 330
+  },
+  {
+   "t": 29.622999999999998,
+   "d": 1.1,
+   "s": "3 YEARS",
+   "size": 230,
+   "y": 300
+  },
+  {
+   "t": 50.576,
+   "d": 2.3,
+   "s": "TRUE STORY\n2022",
+   "size": 165,
+   "y": 280
+  }
+ ]
+}
