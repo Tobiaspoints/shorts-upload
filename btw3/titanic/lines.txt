@@ -1,0 +1,23 @@
+L|Come on, climb! First voyage on the Titanic, and you're nearly late for work.
+S|All yours, lads. The bridge says, keep a sharp lookout for small ice.
+L|Right. That's the bell. That's the phone. You see something, you ring three times. That's the whole job.
+Y|Where are the binoculars?
+L|There aren't any. We asked in Southampton. They said there's none for us.
+Y|So we just use our eyes?
+L|Two hours. Then a nice warm bed.
+Y|Lee? What's that?
+L|What's what?
+Y|There. There's no stars there.
+P|What do you see?
+Y|Iceberg! Right ahead!
+P|Thank you.
+Y|Why aren't we turning?
+L|She's turning. Come on. Come on! She's going to miss it!
+L|Look at that! There's ice all over the deck!
+Y|That was a narrow shave.
+Y|Why have the engines stopped?
+L|Stay at your post. We're not done till midnight.
+L|Can you hear water?
+S|Row! Keep rowing! Don't look back!
+C|If you'd had binoculars, how much sooner would you have seen it?
+Y|Enough to get out of the way.
