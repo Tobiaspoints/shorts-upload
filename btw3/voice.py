@@ -2,14 +2,14 @@
 import os, sys, json, re, difflib, torch, torchaudio as ta
 from chatterbox.tts import ChatterboxTTS
 from faster_whisper import WhisperModel
-slug, shard, n = sys.argv[1], int(sys.argv[2]), int(sys.argv[3])
+slug, shard, n = sys.argv[1], int(sys.argv[-2]), int(sys.argv[-1]); ONLY=[int(x) for x in sys.argv[2:-2]]  # queue file: '<slug> [line numbers to redo]'
 lines=[l.strip() for l in open(f"btw3/{slug}/lines.txt") if l.strip()]
 out=f"out"; os.makedirs(out,exist_ok=True)
 m=ChatterboxTTS.from_pretrained(device="cpu"); w=WhisperModel("small.en",device="cpu",compute_type="int8")
 norm=lambda s: re.sub(r"[^a-z ]","",s.lower().replace("-"," ")).split()
 REF={"Y":("voice/t_y.wav",.75,.35),"L":("voice/t_l.wav",.8,.35),"S":("voice/t_s.wav",.8,.35),"P":("voice/t_p.wav",.4,.4),"C":("voice/t_c.wav",.45,.4)}
 for i,l in enumerate(lines):
-    if i%n!=shard: continue
+    if ONLY and i not in ONLY or (ONLY.index(i) if ONLY else i)%n!=shard: continue
     who,l=l.split("|",1); ref,ex,cf=REF[who]; best=None
     for t in range(4):
         torch.manual_seed(7+t*13)
