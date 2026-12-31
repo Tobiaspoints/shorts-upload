@@ -17,7 +17,7 @@ for L in TL:
         g = [ws[i]]; i += 1
         while i < len(ws) and len(g) < MW and not re.search(r'[.?!,]$', g[-1][0]) and sum(len(x[0]) + 1 for x in g) + len(ws[i][0]) <= MC: g.append(ws[i]); i += 1
         chunks.append([L['at'] + g[0][1], None, [x[0] for x in g], [L['at'] + x[1] for x in g], L['who']])
-    chunks[-1][1] = L['at'] + L['d']
+    chunks[-1][1] = min(L['at'] + L['d'], L['at'] + L['words'][-1][2] + META.get('hold', 99))
 for a, b in zip(chunks, chunks[1:]):
     if a[1] is None: a[1] = b[0]
 ft = {}
