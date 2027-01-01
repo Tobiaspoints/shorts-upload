@@ -1,0 +1,43 @@
+name: btw3-pubvoice
+on:
+  push:
+    branches: [claude/project-thread-xsp2qm]
+    paths: ["btw3/pub/say.py", "btw3/pub/tones.json"]
+permissions: { contents: write }
+jobs:
+  v:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    strategy: { fail-fast: false, matrix: { t: ["cast 0", "nar 0 10", "nar 1 10", "nar 2 10", "nar 3 10", "nar 4 10", "nar 5 10", "nar 6 10", "nar 7 10", "nar 8 10", "nar 9 10"] } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "btw3/voices\nbtw3/pub" }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: |
+          set -e
+          case "${{ matrix.t }}" in
+          nar*) pip install -q setuptools chatterbox-tts --extra-index-url https://download.pytorch.org/whl/cpu ;;
+          cast*) sudo apt-get install -y -q sox; pip install -q qwen-tts soundfile "torch==2.8.0" "torchaudio==2.8.0" --extra-index-url https://download.pytorch.org/whl/cpu ;;
+          esac
+          python btw3/pub/say.py ${{ matrix.t }}; echo "N=$(echo '${{ matrix.t }}' | tr ' ' '-')" >> $GITHUB_ENV
+      - uses: actions/upload-artifact@v4
+        with: { name: "${{ env.N }}", path: out }
+  collect:
+    needs: v
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: "btw3/voices\nbtw3/pub" }
+      - uses: actions/download-artifact@v4
+        with: { path: tmp, merge-multiple: true }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install -q faster-whisper soundfile numpy scipy && (cd tmp && ls *.wav | sed 's/.wav//' > /tmp/n.txt) && python btw3/voices/words.py tmp /tmp/n.txt
+      - run: |
+          mkdir -p btw3/pub/takes; cp tmp/* btw3/pub/takes/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --sparse btw3/pub/takes && git commit -m "Pub story voice takes [skip ci]"
+          for i in 1 2 3 4 5; do git pull --rebase && git push && exit 0; sleep $((i*4)); done; exit 1
