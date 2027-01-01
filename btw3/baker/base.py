@@ -20,7 +20,7 @@ rnd = random.Random(5)
 use('HANDS')
 class Hand:
     def __init__(h, side):
-        h.sg = side; h.e = empty(); sk = mat(SKIN, .5); h.fi = [tube([(0, 0, 0)] * 9, .0135, sk, h.e) for _ in range(5)]
+        h.sg = side; h.e = empty(); sk = mat(SKIN, .5); h.fi = [tube([(0, 0, 0)] * 9, .0135, sk, h.e) for _ in range(5)]; h.ti = [ball((.0119, .0119, .0119), (0, 0, 0), sk, h.e) for _ in range(5)]
         ball((.052, .026, .056), (0, 0, 0), sk, h.e); [ball((.0145, .012, .0145), ((i - 1.5) * .026, .012, -.047), mat(blush(SKIN), .5), h.e) for i in range(4)]
         h.sl = tube([(0, 0, 0)] * 8, .062, mat('#f4efe4', .9, noise=.05)); h.cu = tube([(0, 0, 0)] * 2, .07, mat('#ffffff', .95)); h.wr = tube([(0, 0, 0)] * 2, .034, sk)
     def pose(h, p, rot=(0, 0, 0), curl=.5, elbow=None, k=1.55, thumb=.5, spread=0.):
@@ -31,8 +31,8 @@ class Hand:
             for j, l in enumerate(ln):
                 a += curl[i] * 1.35 if isinstance(curl, (tuple, list)) else curl * 1.35
                 for r in (.5, 1): q = q + Vector((math.sin(sp), -math.sin(a) * math.cos(sp), -math.cos(a) * math.cos(sp))) * l * .5 * mid; pts.append(q.copy())
-            set_tube(h.fi[i], (pts + [pts[-1]] * 9)[:9], (1, .86))
-        sg = -h.sg; a = Vector((sg * .045, -.008, .012)); b = a + Vector((sg * .028, -.012 - .012 * thumb, -.022)); c = b + Vector((-sg * .03 * thumb, -.022 * thumb, -.034)); set_tube(h.fi[4], bez(a, b, c, 9), (1.15, .95))
+            set_tube(h.fi[i], (pts + [pts[-1]] * 9)[:9], (1, .86)); h.ti[i].location = pts[-1]
+        sg = -h.sg; a = Vector((sg * .045, -.008, .012)); b = a + Vector((sg * .028, -.012 - .012 * thumb, -.022)); c = b + Vector((-sg * .03 * thumb, -.022 * thumb, -.034)); set_tube(h.fi[4], bez(a, b, c, 9), (1.15, .95)); h.ti[4].location = c
         el = Vector(elbow or (h.sg * .5, -.75, .15)); w = Vector(p) + R.to_3x3() @ Vector((0, -.004, .06 * k)); d = (el - w).normalized(); w2 = Vector(p) + R.to_3x3() @ Vector((0, 0, .02))
         set_tube(h.wr, [M_ @ w2, M_ @ (w + d * .05)]); set_tube(h.cu, [M_ @ (w + d * .02), M_ @ (w + d * .1)]); set_tube(h.sl, [M_ @ (w + d * .08).lerp(el, i / 7) for i in range(8)], (1, 1.5))
     def off(h): h.pose((h.sg * 3, -5, 3))

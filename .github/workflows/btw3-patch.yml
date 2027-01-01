@@ -17,7 +17,7 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.13" }
       - run: sudo apt-get update -q && sudo apt-get install -y -q libxi6 libxxf86vm1 libxfixes3 libxrender1 libsm6 libxkbcommon0 libgl1 libegl1 && pip install -q bpy
-      - run: read S A B < btw3/patch-queue.txt; python btw3/$S/film.py btw3/$S/tl.json out $(seq -s, $((A+${{ matrix.shard }})) 19 $B) 80 12 | grep -v Fra | tail -3; ls out | wc -l
+      - run: read S R < btw3/patch-queue.txt; python btw3/$S/film.py btw3/$S/tl.json out $(for r in $R; do seq ${r%-*} ${r#*-}; done | awk 'NR%19==${{ matrix.shard }}' | paste -sd,) 80 12 | grep -v Fra | tail -3; ls out | wc -l
       - uses: actions/upload-artifact@v4
         with: { name: "f${{ matrix.shard }}", path: out, compression-level: 0 }
   collect:
@@ -29,8 +29,8 @@ jobs:
       - uses: actions/download-artifact@v4
         with: { path: tmp, merge-multiple: true }
       - run: |
-          read S A B < btw3/patch-queue.txt; sudo apt-get update -q; sudo apt-get install -y -q ffmpeg
-          ls tmp | wc -l
-          ffmpeg -v error -framerate 24 -start_number $A -i tmp/%05d.png -c:v libx264 -preset slow -crf 14 -pix_fmt yuv420p btw3/$S/patch.mp4; ls -la btw3/$S
+          read S R < btw3/patch-queue.txt; sudo apt-get update -q; sudo apt-get install -y -q ffmpeg
+          ls tmp | wc -l; rm -f btw3/$S/patch*.mp4
+          for r in $R; do a=${r%-*}; ffmpeg -v error -framerate 24 -start_number $a -i tmp/%05d.png -frames:v $((${r#*-}-a+1)) -c:v libx264 -preset slow -crf 12 -pix_fmt yuv420p btw3/$S/patch_$a.mp4; done; ls -la btw3/$S
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add btw3/$S/patch.mp4 && git commit -m "BTW patch [skip ci]" && git pull --rebase && git push
+          git add -A btw3/$S/patch*.mp4 && git commit -m "BTW patch [skip ci]" && git pull --rebase && git push

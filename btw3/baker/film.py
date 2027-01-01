@@ -225,12 +225,16 @@ def s7(t, l, d, u):
     for j, (x, y) in ((3, (-.3, 2.2)), (4, (.15, -1.0))): act(CR[j], t, None, 20 + j, loc=(BX[0] + x, BX[1] + y, .3 - .18), rz=face((BX[0] + x, BX[1] + y), cam.location), smile=-.3, brow=(.8, -.5), L=(-.15, -.42, 1.05), R=(.15, -.42, 1.05))
     [CR[j].pose(loc=(0, -30, 0), t=t) for j in (0, 1, 2)]; c = .05 * math.sin(l * 16) * (1 - q); r = ss(t, W(7, 'meant') - .3, W(7, 'meant')); hnd(HR, lerp(.07, .1, r) + c, lerp(-.3, -.2, r), -.62, (.35 + .1 * r, .3, -.5 + .4 * r), (.4, .4, .4, .4) if r < .5 else (.03, 1, 1, 1), t, thumb=.6); hnd(HL, .07 - c, -.31 - .3 * r, -.63, (.35, -.3, .5), .4, t)
 def s9(t, l, d, u):
+    y0 = W(9, 'You', 1) - .1
+    if t < y0:  # you, left behind, looking straight at us
+        scene(*DECKS, 'BAKER'); deck(t); v = (t - A(9)) / (y0 - A(9)); pov((-.1, -1.0 + .55 * ss(v), 1.5), (.0, 1.0, 1.45), 25, .03, t, f=3.5, dof=(0, .7, 1.5), sh=.8); w = W(9, 'anyone'); act(BK, t, None, 3, loc=(0, 1.0, 0), rz=face((0, 1.0), cam.location), e=.35, lid=.42 - .25 * ss(t, w, w + .15), brow=(.1 + .8 * ss(t, w, w + .15), .1), smile=-.35, mouth=dict(open=0, smile=-.35, wide=.1), look=(0, 0), L=(-.5, -.1, .72), R=(.5, -.1, .72)); return
+    u = min(1., (t - y0) / 1.6)
     h = W(9, 'back') - .15; k = W(9, 'have') - .45; scene('CABIN', 'GLASS'); cabin(.0, bed=False); BLK.location = (-1.02, .62, .5); r = ss(t, k, k + .5); dr = ss(t, W(9, 'drink') - .05, W(9, 'drink') + .35); pov((-.55, .15, 1.38), Vector((.75, 1.9, 1.0)) + V(0, 0, 1.1 * dr), 22, .16 + .03 * math.sin(t * .9), t, f=4, dof=(.9, 1.2, .95))
     if t < k - .15: pov(Vector((-.1, -.9, 1.6)).lerp(Vector((-.25, .1, 1.45)), ss(u, 0, .45)), Vector((1.15, 1.15, 1.0)), 23, .14 + .03 * math.sin(t * .9), t, f=4, dof=(1.1, 1.1, 1)); q = ss(t, k - .7, k - .2); hnd(HR, lerp(.3, .08, q), lerp(-.8, -.16, q), lerp(-.5, -.75, q), (.2, .3, -.1), lerp(.2, .6, q), t); GL.location = (1.12, .95, .85); GL.scale = (1.3, 1.3, 1.3); return
     DR_.rotation_euler = (0, 0, .25 + .2 * math.sin(t * 1.3)); COR.data.energy = 10; pr = ss(l, .15, .6) * (1 - ss(t, k - .1, k + .25)); hnd(HR, lerp(.13, .045, dr), lerp(lerp(-.3, -.19, r), -.05, dr), lerp(-.62, -.36, dr), (.35 + .75 * dr, .15, 1.25), .78, t); attach(GL, HR, (-.0, -.075, .06), (pi / 2 - .3 + .2 - .35, 0, -1.25) if 0 else (0, 0, 0)); m = cam.matrix_basis @ Matrix.Translation((lerp(.085, .0, dr), lerp(lerp(-.38, -.27, r), -.07, dr), lerp(-.62, -.33, dr))) @ Euler((.12 - 1.35 * dr * 0 + 1.05 * dr, 0, -.05)).to_matrix().to_4x4() @ Matrix.Rotation(-pi / 2, 4, 'X') @ Matrix.Rotation(0, 4, 'X'); GL.matrix_basis = m; GL.scale = (1.7, 1.7, 1.7)
     hnd(HL, .2, -.42, -.62, (.1, -.2, .2), .6, t)
 def s12(t, l, d, u):
-    h = W(12, 'crack') - .1; scene(*DECKS, 'CROWD', 'SAIL'); deck(t); fl = 1. if t < h or t > h + 1.0 else (.15 if math.sin(t * 43) > 0 else 1.); [setattr(o.data, 'energy', o.data.energy * fl) for o in DKL]; j = .05 * math.exp(-max(0, t - h) * 2.2) * (t > h)
+    h = W(12, 'crack') - .1; scene(*DECKS, 'CROWD', 'SAIL'); deck(t); fl = 1. if t < h or t > h + 1.0 else 1 - .55 * max(0, math.sin((t - h) * 4 * pi)) ** .7; [setattr(o.data, 'energy', o.data.energy * fl) for o in DKL]; j = .05 * math.exp(-max(0, t - h) * 2.2) * (t > h)
     pov((-.7 + j * math.sin(t * 60), -1.6 + .3 * u, 1.62 + j * math.cos(t * 51)), (lerp(.6, -.2, ss(t, h, h + .3)), 6, 1.0), 20, .06 + .12 * ss(t, h, h + .6), t, f=8, dof=(0, 3, 1.4), sh=1.5)
     r = W(12, 'crack') + .1
     for n, (c, x, st) in enumerate(((CR[0], -1.5, 0), (SA[1], .5, .35), (CR[3], -.5, .6), (CR[2], .9, .95), (SA[2], -1.7, 1.15), (CR[4], .1, 1.4), (CR[1], -1.0, 1.7), (SA[0], .7, 2.0))):
@@ -270,7 +274,10 @@ def s8(t, l, d, u):
     if t < e: n8a(t, l, e - A(8), l / (e - A(8)))
     else: n8b(t, t - e, E(8) - e, (t - e) / (E(8) - e))
 def chairs(t, l, d, u):
-    c, f, th = W(10, 'chairs') - .2, W(10, 'Chairs', 1) - .15, W(11, 'throw') - .35
+    c, f, th = W(10, 'chairs') - .15, W(10, 'Chairs', 1) - .15, W(11, 'throw') - .35
+    if t < c:  # the idea arrives
+        g = W(10, 'think') + .55; k = ss(t, g, g + .2); v = (t - A(10)) / (c - A(10)); scene('CABIN', 'BAKER'); cabin(.0); s.view_settings.exposure = 1.25; HATP.location = (0, 0, -9); pov((.75, .55, 1.4), (-1.05, .0, 1.38), lerp(28, 37, ss(v)), -.05, t, f=4, dof=(-.9, .05, 1.4)); p = (-1.02, -.1, -.12)
+        act(BK, t, None, 3, loc=p, rz=face(p, cam.location), e=.5, lid=.04, brow=(lerp(.5, 1.5, k), -.2), look=(.45 * (1 - k), .22 * (1 - k)), mouth=dict(open=.0, smile=lerp(-.3, .8, k), wide=.11 + .03 * k), head=(.12 * (1 - k), .08 * (1 - k), .05), L=(-.5, -.4, 1.0), R=(.2, -.5, 1.12)); BLK.location = (-1.02, .52, .72); return
     if t < f:
         scene('PROM', 'SEA', 'CHAIR', 'NIGHT_L'); night(.6); s.view_settings.exposure = .95; q = ss(t, c - .1, c + .25); pov((-.3, -.9, 1.55), Vector((.1, 3, 1.3)).lerp(Vector((.75, .7, .45)), q), lerp(22, 27, q), .08, t, f=5, dof=(.7, .7, .5)); CHR.location = (.75, .75, .32); CHR.rotation_euler = (0, 0, 2.6); r = ss(t, c, c + .3); hnd(HR, .13, lerp(-.8, -.22, r), -.62, (.1, .1, -.1), (.03, .95, 1, 1), t, thumb=1.)
         return
@@ -286,8 +293,12 @@ def chairs(t, l, d, u):
 s10 = s11 = chairs
 def s13(t, l, d, u):
     a, b, c = W(13, 'ride') - .35, W(13, 'like') - .1, E(13); night(.6); s.view_settings.exposure = 1.2
-    if t < a:
-        scene(*STERN, 'STARS'); P = ship(16.5, .36); q = ss(l, .1, a - A(13) - .1); y = lerp(-226.3, -228.45, q); z = -14.3 + .75 * math.sin(q * pi); pov(P(.1, y, z), P(.1, -236, -19 - 6 * q), 20, .12 * math.sin(q * pi), t, f=9, dof=P(0, -228, -15), sh=1.4); [grip(h, P(h.sg * .4, -227.75, -14.84), (.15, h.sg * .2, 0), .95) for h in (HR, HL)]
+    hl = W(13, 'rail') - .05
+    if hl <= t < W(13, 'Titanic') - .1:  # hanging on, same as the first shot
+        v = (t - hl) / (W(13, 'Titanic') - .1 - hl); P = ship(14, .36); scene(*STERN, 'BAKER', 'STARS'); pov(P(-1.5, lerp(-231.6, -231.1, v), -14.6), P(.05, -228.3, -15.0), 27, -.06, t, f=5, dof=P(0, -228.6, -14.8), sh=1.2)
+        act(BK, t, None, 3, loc=P(.0, -228.55, -16.15), rz=-.3, head=(-.1, -.1, -.06), look=(-.1, .1 - .5 * ss(v, .5, .7)), lid=.0, brow=(1.2, -.5), smile=-.5, L=(-.52, .32, 1.12), R=(.52, .30, 1.12), Lr=(0, 0, 0), lean=.10 + .03 * math.sin(t * 3), jit=.01, feet=[(-.16, .06, 0), (.16, .06, 0)])
+    elif t < a:
+        scene(*STERN, 'STARS'); P = ship(16.5, .36); q = ss(l, .1, a - A(13) - .1); y = lerp(-226.3, -228.45, q); z = -14.3 + .75 * math.sin(q * pi); pov(P(.1, y, z), P(.1, -236, -19 - 6 * q), 20, .12 * math.sin(q * pi), t, f=9, dof=P(0, -228, -15), sh=1.4); [grip(h, P(-h.sg * .4, -227.75, -14.84), (.15, h.sg * .2, 0), .95) for h in (HR, HL)]
     elif t >= (o := W(13, 'Titanic') - .1):
         q = cl((t - o) / (c - o)); E_ = ship(1.2, .42); C = E_(2.1, -233.4, -14.6); P = ship(lerp(11, 1.2, q), lerp(.38, .42, q)); scene(*STERN, 'BAKER', 'STARS'); C.z = max(C.z, .9 - 28); pov(C, P(-.02, -228.5, lerp(-15.6, -15.1, q)), lerp(22, 27, q), .04, t, f=6, dof=P(0, -228.6, -14.8), sh=.8)
         act(BK, t, None, 3, loc=P(.0, -228.5, -16.48), rz=.3, head=(.25 * math.sin(t * 2), -.05, .05), look=(.5 * math.sin(t * 2.2), .25), lid=.22, brow=(.9, .2), mouth=dict(open=.16, smile=-.2, wide=.05), L=(-.16, -.5, .98), R=(.16, -.5, 1.04), Lr=(0, 0, 0), jit=.004, feet=[(-.16, .06, 0), (.16, .06, 0)])
@@ -314,7 +325,10 @@ def s17(t, l, d, u):
     else: n17b(t, t - e, E(17) - e, (t - e) / (E(17) - e))
 def back2(t, l, d, u):
     HY[0] = 3.2 + 4.5 * ss(t, A(18), E(19)); k = W(19, 'well') - .2; wet(t, .5); scene(*WET, 'HULL', 'SAIL', 'CROWD'); q = ss(t, k, E(19)); swimcam(t, (0, HY[0], lerp(1.0, 3.4, q)), lerp(.36, .2, q), 21, .1 * q, f=8, dof=(0, HY[0], 1)); onhull_people(t); act(SA[0], t, None, 80, loc=(.05, HY[0] - .3, .3), rz=0, brow=(.3, .8), smile=-.5); [c.pose(loc=(0, -30, 0), t=t) for c in (CR[3], CR[4])]; paddle(t, lerp(2.6, 1.0, q), 1 - .6 * q); myvest()
-s18 = s19 = back2
+s18 = back2
+def s19(t, l, d, u):  # alone in the dark, going under
+    w = W(19, "that's"); k = ss(t, w - .1, E(19) - .2); wet(t, .58); scene('WATER', 'NIGHT_L', 'STARS2', 'BAKER'); pov((.15, lerp(-1.5, -1.0, u), .5), (0, .75, lerp(.62, .5, k)), 25, .03, t, f=4, dof=(0, .5, .6))
+    act(BK, t, None, 3, loc=(0, .75, -1.22 + wav(0, .75, t) - .55 * k), rz=-.12, e=.5, head=(.05 - .1 * k, 0, .07), look=(0, .12 * k), lid=.22 - .15 * k, brow=(lerp(.4, 1.3, k), -.9), mouth=dict(open=0, smile=-.6, wide=.1), L=(-.72, -.3, 1.3 + .05 * math.sin(t * 3)), R=(.72, -.3, 1.3 - .05 * math.sin(t * 3)))
 # stars live in their own collections so near scenes stay clean
 for nm, h in (('STARS', 0), ('STARS2', 28)):
     use(nm); e_ = STR.children[0].copy(); COL[0].objects.link(e_); e_.parent = None; e_.location = (0, 0, h)
