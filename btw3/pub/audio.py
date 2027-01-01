@@ -26,7 +26,7 @@ p=W(6,'pint')+.12; f(p-.35,slide(900,300,.32),.1); f(p,noise(.4,250,2600,.002,.1
 # the watch
 tune(A(7),w(7,'and',1),S,.2,.13); k=W(7,'watch')+.05; f(k,tone(1760,.1,.003,.12,(1,.3)),.16); f(k+.13,tone(2349,.16,.003,.15,(1,.3)),.16); band(w(7,'and',1),w(7,'and',2),150,500,.05); f(w(7,'hes'),ding(1568)[:int(.8*SR)],.1); [f(w(7,'hes')+.07*i,ding(1046*2**(i*2/12))[:int(.25*SR)],.05) for i in range(6)]
 # the telly
-tune(A(8),w(8,'and',1),S,.24,.12); q=W(8,'remote')+.12; f(q,thud(),.5); f(q+.05,tone(1200,.06,.002,.06),.2); tv=w(8,'and',2)+.22; f(tv,noise(.3,300,6000,.002,.08),.3); ty=W(8,'happy')-.05; [f(ty+.13*i,tone(m,.16,.005,.15,(1,.6,.4,.3)),.11) for i,m in enumerate((523,659,784,1046,1046))]; [f(ty+.5+.33*i,noise(.35,400,5000,.002,.09),.2) for i in range(4)]
+tune(A(8),w(8,'and',1),S,.24,.12); q=W(8,'sits')+.28; f(q,thud(),.5); f(q+.05,tone(1200,.06,.002,.06),.2); tv=w(8,'and',2)+.22; f(tv,noise(.3,300,6000,.002,.08),.3); ty=W(8,'happy')-.05; [f(ty+.13*i,tone(m,.16,.005,.15,(1,.6,.4,.3)),.11) for i,m in enumerate((523,659,784,1046,1046))]; [f(ty+.5+.33*i,noise(.35,400,5000,.002,.09),.2) for i in range(4)]
 # dead silence, then the walk
 f(STOP,slide(420,60,.5),.2); f(STOP,thud(),.6); band(A(9),A(12),60,200,.05); cl=ding(3000)[:int(.05*SR)]; [f(A(9)+.35+.7*i,cl,.05) for i in range(int((A(11)-A(9))/.7))]
 st=w(10,'and',1); [f(st+.15+.75*i,thud(),.55) for i in range(int((w(10,'and',2)-st)/.75)+1)]; g_=w(10,'and',3); f(g_,tone(98,1.6,.01,1.2,(1,.7,.5,.4)),.35)
