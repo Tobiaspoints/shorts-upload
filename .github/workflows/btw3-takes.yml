@@ -1,0 +1,38 @@
+name: btw3-takes
+on:
+  push:
+    branches: [claude/project-thread-xsp2qm]
+    paths: ["btw3/voices/takes.py"]
+permissions: { contents: write }
+jobs:
+  v:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy: { fail-fast: false, matrix: { t: [0, 1, 2, 3, 4, 5] } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: btw3/voices }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: sudo apt-get install -y -q sox && pip install -q qwen-tts soundfile "torch==2.8.0" "torchaudio==2.8.0" --extra-index-url https://download.pytorch.org/whl/cpu
+      - run: python btw3/voices/takes.py ${{ matrix.t }}
+      - uses: actions/upload-artifact@v4
+        with: { name: "t${{ matrix.t }}", path: out }
+  collect:
+    needs: v
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: btw3/voices }
+      - uses: actions/download-artifact@v4
+        with: { path: tmp, merge-multiple: true }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install -q faster-whisper soundfile numpy scipy && (cd tmp && ls *.wav | sed 's/.wav//' > /tmp/n.txt) && python btw3/voices/words.py tmp /tmp/n.txt
+      - run: |
+          mkdir -p btw3/voices/r6; cp tmp/* btw3/voices/r6/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --sparse btw3/voices/r6 && git commit -m "Storyteller takes [skip ci]"
+          for i in 1 2 3 4 5; do git pull --rebase && git push && exit 0; sleep $((i*4)); done; exit 1
