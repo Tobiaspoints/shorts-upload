@@ -1,0 +1,36 @@
+name: btw3-voices
+on:
+  push:
+    branches: [claude/project-thread-xsp2qm]
+    paths: ["btw3/voices/qwen.py"]
+permissions:
+  contents: write
+jobs:
+  v:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix: { t: [0, 1, 2, 3] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: sudo apt-get install -y -q sox && pip install -q qwen-tts soundfile "torch==2.8.0" "torchaudio==2.8.0" --extra-index-url https://download.pytorch.org/whl/cpu
+      - run: python btw3/voices/qwen.py ${{ matrix.t }}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: "q${{ matrix.t }}", path: out }
+  collect:
+    needs: v
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: tmp, merge-multiple: true }
+      - run: |
+          cp tmp/* btw3/voices/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add btw3 && git commit -m "Voice samples [skip ci]" && git pull --rebase && git push
