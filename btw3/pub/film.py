@@ -67,7 +67,8 @@ area((-5, -2.2, 2.9), (-5, 1.2, 1.5), 150, 1.8, '#ffeed6'); area((1.2, -1.9, 2.9
 # ---------------------------------------------------------------- people
 def mk(n, **k): use(n); return Guy(**k)
 YOU = mk('YOU', skin='#f0c9a2', top='#2f7f78', hair='#b5582a', fat=.92); q = lathe([(.262, .5), (.27, .68), (.268, .84), (.25, .93)], (0, 0, 0), mat('#23262e', .9), YOU.body, sc=(1.06, .74, 1)); BDG = empty((.135, -.205, 1.0), YOU.body); BDG.rotation_euler = (-.05, .06, .25); box((.17, .014, .1), (0, 0, 0), mat('#ffd92e', .6), BDG, bev=.008); text('DAY 1', (0, -.009, 0), '#161b30', .06, BDG, font=FONT, ext=.001); SW = [ball((.011, .008, .018), (0, 0, 0), mat('#bfe8ff', .05, .25), YOU.head) for _ in range(3)]
-BOSS = mk('BOSS', skin='#e9b893', top='#8a2f6b', hair='#e8c25a', style='bun', fat=1.12); [BOSS.body and torus(.045, .008, (x * .21, .0, -.1), GOLD, BOSS.head).__setattr__('rotation_euler', (HP, 0, HP)) for x in (-1, 1)]; [ball(.024, (.13 * math.sin(a), -.16 * math.cos(a) * .75 - .02, BOSS.nz - .05 + .03 * abs(math.sin(a)) - .03), mat('#fff6e8', .2), BOSS.body) for a in [-1.3 + .26 * k for k in range(11)]]
+BOSS = mk('BOSS', skin='#e9b893', top='#8a2f6b', hair='#2b1d16', fat=1.12)
+gtache(BOSS, '#2b1d16', 1.05); [tube([(x * .12, -.11, BOSS.nz), (x * .03, -.15, BOSS.nz - .08)], .024, mat('#a64a86', .9), BOSS.body) for x in (-1, 1)]
 def hat(c, tip=.34): cyl(.1, tip, (0, .02, .2 + tip / 2), mat('#4a3fb0', .5), c.head, r2=.004, bev=0); ball(.035, (0, .02, .2 + tip), mat('#ffe22e', .8), c.head); [ball(.02, (.1 * (1 - z / tip) * math.sin(a), .02 - .1 * (1 - z / tip) * math.cos(a), .2 + z), mat('#ffe22e', .6), c.head) for z, a in ((.05, -.5), (.08, .5), (.15, -.1), (.2, .4), (.05, 1.3))]
 def shell(c):   # his lovely shell suit
     f = c.fat; lathe([(.3 * f, .7), (.318 * f, .84), (.322 * f, .97), (.308, 1.06)], (0, 0, 0), mat('#e84a8a', .4), c.body, sc=(1, .67, 1)); box((.02, .02, .55), (0, -.207 * f, .8), mat('#ffe22e', .5), c.body, (-.05, 0, 0), bev=.005); torus(.1, .035, (0, 0, c.nz - .02), mat('#1f9e9a', .45), c.body)
@@ -118,7 +119,7 @@ def regs(t, tgt=None, who=range(6), shush=False, pop=1., freeze_=False, **k):
         (sit if st else stand)(c, t, 20 + i, x, y, rz, **{**dict(e=.05 if freeze_ else .4, head=h, look=lk, pop=pop, smile=-.3, lid=0 if freeze_ or shush else .2), **hands, **k})
 def you_bar(t, x=-5., rz=0., **k): stand(YOU, t, 7, x, 1.55, rz, **{**dict(L=(-.25, -.42, .86), R=(.25, -.42, .86)), **k})
 def boss_bar(t, x=-5.62, rz=0., i=None, **k): stand(BOSS, t, 5, x, 1.6, rz, i, **{**dict(L=(-.25, -.4, .86), R=(.25, -.4, .86)), **k})
-def p0a(t, l, d, u):   # first picture: the landlady has got you by the face
+def p0a(t, l, d, u):   # first picture: the landlord has got you by the face
     room('YOU', 'BOSS'); dry(); z = ss(u); pov((-5.25, lerp(-.62, -.3, z), 1.86), (-5.25, 1.5, 1.72), 31, .03 * (1 - z), t, f=7, dof=(-5.2, 1.3, 1.85))
     boss_bar(t, -5.6, .42, 0, brow=(-1.2, 1.5), lid=.05, smile=-.6, look=(.75, 0), head=(.35, .04, .1), R=(.42, -.42, 1.28), L=(-.25, -.38, .9)); you_bar(t, -4.95, -.2, head=(-.28, 0, -.06), look=(-.8, .1), pop=1.22, brow=(1.3, -.7), smile=-.35, e=.25)
 def p0b(t, l, d, u):   # do not tell... the bloke in the corner
