@@ -121,15 +121,15 @@ def you_bar(t, x=-5., rz=0., **k): stand(YOU, t, 7, x, 1.55, rz, **{**dict(L=(-.
 def boss_bar(t, x=-5.62, rz=0., i=None, **k): stand(BOSS, t, 5, x, 1.6, rz, i, **{**dict(L=(-.25, -.4, .86), R=(.25, -.4, .86)), **k})
 def p0a(t, l, d, u):   # first picture: the landlord has got you by the face
     room('YOU', 'BOSS'); dry(); z = ss(u); pov((-5.25, lerp(-.62, -.3, z), 1.86), (-5.25, 1.5, 1.72), 31, .03 * (1 - z), t, f=7, dof=(-5.2, 1.3, 1.85))
-    boss_bar(t, -5.6, .42, 0, brow=(-1.2, 1.5), lid=.05, smile=-.6, look=(.75, 0), head=(.35, .04, .1), R=(.42, -.42, 1.28), L=(-.25, -.38, .9)); you_bar(t, -4.95, -.2, head=(-.28, 0, -.06), look=(-.8, .1), pop=1.22, brow=(1.3, -.7), smile=-.35, e=.25)
+    boss_bar(t, -5.6, .42, brow=(-1.2, 1.5), lid=.05, smile=-.6, look=(.75, 0), head=(.35, .04, .1), R=(.42, -.42, 1.28), L=(-.25, -.38, .9)); you_bar(t, -4.95, -.2, head=(-.28, 0, -.06), look=(-.8, .1), pop=1.22, brow=(1.3, -.7), smile=-.35, e=.25)
 def p0b(t, l, d, u):   # do not tell... the bloke in the corner
     room('KEITH', 'R3'); z = ss(l / max(.1, d), 0, .75); keith(t, L=(-.2, -.45, .8), R=(.2, -.42, .84), look=(0, 0), lid=.2); regs(t, who=[3]); pov((lerp(.2, 1.5, z), lerp(-3.2, .0, z), lerp(1.9, 1.5, z)), (1.6, 2, lerp(1.35, 1.42, z)), lerp(28, 30, z), 0, t, f=7, dof=(1.6, 1.8, 1.45))
 def p0c(t, l, d, u):   # what f year it is
-    room('BOSS'); k = W(0, 'f'); q = ss(t, k - .08, k + .06); SHAKE[0] = .012 * q; pov((-5.55, lerp(.52, .36, q), 1.86), (-5.6, 1.5, 1.83), lerp(30, 34, q), -.03, t, f=7, dof=(-5.6, 1.3, 1.85)); boss_bar(t, -5.6, .1, 0, amp=1.5, brow=(-1.4, 1.9), lid=0, pop=1. + .25 * q, look=(0, 0), head=(0, .06, 0), R=(.1, -.5, 1.28))
+    room('BOSS'); k = W(0, 'fing'); q = ss(t, k - .08, k + .06); SHAKE[0] = .012 * q; pov((-5.55, lerp(.52, .36, q), 1.86), (-5.6, 1.5, 1.83), lerp(30, 34, q), -.03, t, f=7, dof=(-5.6, 1.3, 1.85)); boss_bar(t, -5.6, .1, 0, amp=1.5, brow=(-1.4, 1.9), lid=0, pop=1. + .25 * q, look=(0, 0), head=(0, .06, 0), R=(.1, -.5, 1.28))
 def p1a(t, l, d, u):   # why?
     room('YOU'); dry(); pov((-4.95, lerp(-.0, .18, u), 1.84), (-4.95, 1.5, 1.76), 30, 0, t, f=7, dof=(-4.95, 1.3, 1.85)); you_bar(t, -4.95, 0, head=(0, 0, .2), look=(-.5, 0), brow=(.9, .9), mouth=dict(open=.28 if t > W(1, 'why') - .05 else 0, smile=0, wide=.1), R=(.34, -.42, 1.12), L=(-.34, -.42, 1.12), Rr=(0, 0, 0))
 def p1b(t, l, d, u):   # because he thinks
-    room('BOSS'); pov((-5.6, lerp(.1, .25, u), 1.85), (-5.6, 1.5, 1.78), 30, 0, t, f=7, dof=(-5.6, 1.3, 1.85)); boss_bar(t, -5.6, .12, 1, brow=(.2, 0), lid=.4, smile=-.5, look=(.3, 0), head=(.12, 0, 0))
+    room('BOSS'); pov((-5.6, lerp(.1, .25, u), 1.85), (-5.6, 1.5, 1.78), 30, 0, t, f=7, dof=(-5.6, 1.3, 1.85)); boss_bar(t, -5.6, .12, 1, fr=W(1, 'because') - .05, brow=(.2, 0), lid=.4, smile=-.5, look=(.3, 0), head=(.12, 0, 0))
 def p1c(t, l, d, u):   # it's 1999
     room(); q = back(l, 0, .25); pov((1.18 + .25 * (1 - u), lerp(1.55, 1.75, u), 2.0), (1.18, 2.6, 1.99), 29, -.06, t, f=8, dof=(1.18, 2.6, 2)); CAL.rotation_euler = (0, .12 * math.exp(-l * 3) * math.sin(l * 14), 0)
 def p2a(t, l, d, u):   # his name's Keith
@@ -162,7 +162,7 @@ def phone(p, r, k=1.): PH.location = p; PH.rotation_euler = r; PH.scale = (k,) *
 def p4b(t, l, d, u):   # the phone goes off
     room('YOU', 'PHONE'); SHAKE[0] = .004; q = back(l, 0, .22); b = .05 * math.sin(t * 70); phone((-4.72, 1.02, lerp(1.1, 1.72, q)), (-.05, b, .0), 1.25); you_bar(t, -5.02, 0, look=(.8, -.1), head=(.2, .05, 0), pop=1.3, brow=(1.4, -.9), smile=-.5, R=(.32, -.5, lerp(.9, 1.1, q)), L=(-.35, -.35, 1.25), e=.15); pov((-4.86, lerp(-.0, .1, u), 1.8), (-4.88, 1.5, 1.74), 30, .03, t, f=8, dof=(-4.8, 1.1, 1.75))
 def p4c(t, l, d, u):   # what the f is that
-    room('KEITH'); k = W(4, 'f') - .05; q = ss(t, k - .1, k + .05); keith(t, i=4, lean=.12 * q, look=(-.5, 0), head=(-.3, 0, 0), lid=0, pop=1.1 + .2 * q, brow=(-.6 + 1.2 * (1 - q), 1.5), amp=1.4); pov((1.35, lerp(.72, .52, q), 1.52), (1.57, 1.9, 1.5), 30, -.03, t, f=7, dof=(1.6, 1.75, 1.5))
+    room('KEITH'); k = W(4, 'f') - .05; q = ss(t, k - .1, k + .05); keith(t, i=4, fr=W(4, 'what') - .05, lean=.12 * q, look=(-.5, 0), head=(-.3, 0, 0), lid=0, pop=1.1 + .2 * q, brow=(-.6 + 1.2 * (1 - q), 1.5), amp=1.4); pov((1.35, lerp(.72, .52, q), 1.52), (1.57, 1.9, 1.5), 30, -.03, t, f=7, dof=(1.6, 1.75, 1.5))
 def p5a(t, l, d, u):   # it's a calculator
     room('YOU', 'PHONE'); sweat(t); k = W(5, 'its') - .1; q = back(t, k, k + .25); phone((-5.0 + lerp(.0, .24, q), 1.0, lerp(1.25, 1.64, q)), (0, .1 + .03 * math.sin(t * 60), pi), 1.15); you_bar(t, -5.05, 0, i=5, fr=k, look=(.55 * math.sin(t * 9), 0), pop=1.2, brow=(1.4, -1.2), smile=.9, R=(lerp(.1, .3, q), -.5, lerp(.9, 1.06, q)), L=(-.38, -.35, 1.2), e=.4, tremble=.003); pov((-4.93, lerp(-.05, .1, u), 1.83), (-4.93, 1.5, 1.74), 30, 0, t, f=8, dof=(-5, 1.2, 1.8))
 def p5b(t, l, d, u):   # hiya love, it's your mum
