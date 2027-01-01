@@ -8,7 +8,7 @@ jobs:
   v:
     runs-on: ubuntu-latest
     timeout-minutes: 50
-    strategy: { fail-fast: false, matrix: { t: ["cast 0", "nar 0 10", "nar 1 10", "nar 2 10", "nar 3 10", "nar 4 10", "nar 5 10", "nar 6 10", "nar 7 10", "nar 8 10", "nar 9 10"] } }
+    strategy: { fail-fast: false, matrix: { t: ["nar 0 2", "nar 1 2"] } }
     steps:
       - uses: actions/checkout@v4
         with: { sparse-checkout: "btw3/voices\nbtw3/pub" }
@@ -36,8 +36,8 @@ jobs:
         with: { python-version: "3.11" }
       - run: pip install -q faster-whisper soundfile numpy scipy && (cd tmp && ls *.wav | sed 's/.wav//' > /tmp/n.txt) && python btw3/voices/words.py tmp /tmp/n.txt
       - run: |
-          mkdir -p btw3/pub/takes; cp tmp/* btw3/pub/takes/
+          mkdir -p btw3/pub/takes2; cp tmp/* btw3/pub/takes2/
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add --sparse btw3/pub/takes && git commit -m "Pub story voice takes [skip ci]"
+          git add --sparse btw3/pub/takes2 && git commit -m "Pub story voice takes [skip ci]"
           for i in 1 2 3 4 5; do git pull --rebase && git push && exit 0; sleep $((i*4)); done; exit 1
