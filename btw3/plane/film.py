@@ -95,7 +95,7 @@ def s5(t, l, d, u):   # the sum
     wr = t > k and t < k + 1.3; x = lerp(-.4, .46, cl((t - k) / .9)) if t < k + .95 else .5; tip = V(x + .02 * math.sin(t * 40) * wr, -.05, .1 + .05 * math.sin(t * 31) * wr - .12 * ss(t, k + 1, k + 1.2)); PEN.location = tip; PEN.rotation_euler = (.75, .55, 0)
     bpy.context.view_layer.update(); g = cam.matrix_basis.inverted() @ (tip + V(.17, -.2, .1)); HR.pose(tuple(g + V(.05, -.06, .05)), (1.0, .25, .7), (.75, .8, .9, 1.), elbow=(.6, -1.0, -.35), k=2.1, thumb=.9); HL.off()
 def s6(t, l, d, u):   # proud... then it lands
-    day(); scene('COCKPIT', 'COCK_L'); k = W(6, 'until') - .05; q = ss(t, k, k + .12); blink_(t, t > k); z = ss(t, k, E(6)); n_ = W(6, 'about') - .05; z2 = (t - n_) / (END - n_)
+    day(); scene('COCKPIT', 'COCK_L'); k = W(6, 'until') - .05; q = ss(t, k, k + .12); blink_(t, t > k); z = ss(t, k, E(6)); n_ = W(6, 'about') - .05; z2 = (t - n_) / (E(6) - n_)
     if t < n_: pov((.6, lerp(-1.9, -1.45, z), 1.52), (.6, 0, 1.42), 27, 0, t, f=6, dof=(.6, -.2, 1.5))
     else: pov((.6, lerp(-1.02, -.84, z2), 1.6), (.6, 0, 1.575), 30, 0, t, f=5, dof=(.6, -.15, 1.6), hand=.004)
     SW.hide_render = t < n_; SW.location = (.135, YOU.surf(.135, .0) + .0, lerp(.09, -.13, ss(z2, .1, .9))); SW.location.y = YOU.surf(.135, SW.location.z) - .004
