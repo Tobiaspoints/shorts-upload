@@ -24,6 +24,7 @@ box((.5, .7, .5), (0, -.35, .5), DARK, bev=.05); [(cyl(.022, .26, (x, -.4, .86),
 CAP = Guy(skin='#dfa67c', top='#f7f7f4', hair='#b9bcc0', style='short', fat=1.16); pcap(CAP); gtache(CAP, '#c9ccd0', 1.1); ptie(CAP, 4)
 YOU = Guy(skin='#f0c9a2', top='#f7f7f4', hair='#b5582a', fat=.92); YC = pcap(YOU, 1.22); YC.location.z = .165; YC.rotation_euler = (-.1, .1, 0); ptie(YOU, 1)
 BDG = empty((.135, -.2, .98), YOU.body); BDG.rotation_euler = (-.05, .06, .25); box((.17, .014, .1), (0, 0, 0), mat('#ffd92e', .6), BDG, bev=.008); text('DAY 1', (0, -.009, 0), '#161b30', .06, BDG, font=FONT, ext=.001)
+SW = ball((.011, .008, .018), (0, 0, 0), mat('#bfe8ff', .05, .25), YOU.head); SW.hide_render = True
 use('COCK_L'); KEYL = area((-1.6, -3.2, 3.0), (0, 0, 1.3), 210, 1.5, '#ffe3b8'); FILL = area((1.8, -2.6, 1.2), (.3, 0, 1.4), 60, 2, '#bfe0ff'); area((0, .9, 2.5), (0, .2, 1.6), 30, 1.2, '#ffe2b0'); ALARM = area((0, -1.3, 1.1), (0, .3, 1.6), 1, .8, '#ff2a1a')
 # ---------------------------------------------------------------- the fuel gauge, close up
 use('GAUGE'); box((3.4, .1, 5), (0, .06, 0), mat('#39465a', .55), bev=0)
@@ -84,7 +85,7 @@ def s3(t, l, d, u):   # this morning: first day, over the moon
     act(CAP, t, None, 3, loc=(-.52, .05, .1), e=.5, head=(.55, 0, 0), look=(.8, 0), lid=.3, brow=(-.2, .2), smile=-.3)
     act(YOU, t, None, 7, loc=(.6, .0, .1 + .03 * p), e=.5, head=(0, -.05, .05), look=(0, 0), brow=(1., 0), mouth=dict(open=.55, smile=1, wide=.17), L=(-.2, -.45, .84), R=lerp(V(.25, -.4, .84), V(.5, -.3, 1.42), p), Rr=(0, 0, 0))
 def s4(t, l, d, u):   # the note
-    day(.5); scene('GAUGE', 'NOTE', 'HANDS'); blink_(t, False); k = W(4, 'gauge') - .15; p = ss(t, k, k + .16); ND.rotation_euler = (0, 2.2 + .12 * math.sin(t * 9), 0); HL.off(); HR.off()
+    day(.5); scene('GAUGE', 'NOTE'); blink_(t, False); k = W(4, 'gauge') - .15; p = ss(t, k, k + .16); ND.rotation_euler = (0, 2.2 + .12 * math.sin(t * 9), 0); HL.off(); HR.off()
     NT.location = (.02, lerp(-1.8, -.2, p), lerp(-.5, 0, p)); NT.scale = (lerp(1.5, 1, back(t, k, k + .3)),) * 3; NT.rotation_euler = (0, .07 + .03 * math.sin(t * 5) * (1 - u), 0); SHAKE[0] = .025 * (1 - ss(t, k + .16, k + .4)) if t > k + .14 else 0
     if t < k: NT.location = (0, 5, 0)
     pov((-.05, lerp(-2.5, -2.15, u), .1), (0, 0, .1), 31, .03, t, f=6, dof=(0, -.1, 0))
@@ -94,9 +95,12 @@ def s5(t, l, d, u):   # the sum
     wr = t > k and t < k + 1.3; x = lerp(-.4, .46, cl((t - k) / .9)) if t < k + .95 else .5; tip = V(x + .02 * math.sin(t * 40) * wr, -.05, .1 + .05 * math.sin(t * 31) * wr - .12 * ss(t, k + 1, k + 1.2)); PEN.location = tip; PEN.rotation_euler = (.75, .55, 0)
     bpy.context.view_layer.update(); g = cam.matrix_basis.inverted() @ (tip + V(.17, -.2, .1)); HR.pose(tuple(g + V(.05, -.06, .05)), (1.0, .25, .7), (.75, .8, .9, 1.), elbow=(.6, -1.0, -.35), k=2.1, thumb=.9); HL.off()
 def s6(t, l, d, u):   # proud... then it lands
-    day(); scene('COCKPIT', 'COCK_L'); k = W(6, 'until') - .05; q = ss(t, k, k + .12); blink_(t, t > k); z = ss(t, k, E(6)); pov((.6, lerp(-1.9, -1.0, z), 1.52), (.6, 0, lerp(1.4, 1.5, z)), 27, 0, t, f=6, dof=(.6, -.2, 1.5))
+    day(); scene('COCKPIT', 'COCK_L'); k = W(6, 'until') - .05; q = ss(t, k, k + .12); blink_(t, t > k); z = ss(t, k, E(6)); n_ = W(6, 'about') - .05; z2 = (t - n_) / (END - n_)
+    if t < n_: pov((.6, lerp(-1.9, -1.45, z), 1.52), (.6, 0, 1.42), 27, 0, t, f=6, dof=(.6, -.2, 1.5))
+    else: pov((.6, lerp(-1.02, -.84, z2), 1.6), (.6, 0, 1.575), 30, 0, t, f=5, dof=(.6, -.15, 1.6), hand=.004)
+    SW.hide_render = t < n_; SW.location = (.135, YOU.surf(.135, .0) + .0, lerp(.09, -.13, ss(z2, .1, .9))); SW.location.y = YOU.surf(.135, SW.location.z) - .004
     act(CAP, t, None, 3, loc=(-.6, .05, .1), e=.5, head=(.2, 0, 0), look=(.4, 0), brow=(.2, 1), smile=-.5)
-    act(YOU, t, None, 7, loc=(.6, .05, .1), e=.5 - .45 * q, head=(0, lerp(-.14, .02, q), 0), look=(0, 0), lid=lerp(.55, 0, q), pop=1 + .25 * q, brow=(lerp(.3, 1.3, q), lerp(0, -.9, q)), smile=lerp(1.3, -.3, q), tremble=.0025 * q, L=lerp(V(-.02, -.3, .95), V(-.2, -.5, .84), q), R=lerp(V(.02, -.33, 1.0), V(.2, -.5, .84), q))
+    act(YOU, t, None, 7, loc=(.6, .05, .1), e=.5 - .45 * q, head=(0, lerp(-.14, .02, q), 0), look=(-.95 * ss(t, n_ + 1., n_ + 1.06) * (1 - ss(t, n_ + 1.7, n_ + 1.76)), 0), lid=lerp(.55, 0, q), pop=1 + .25 * q, brow=(lerp(.3, 1.3, q), lerp(0, -.9, q)), smile=lerp(1.3, -.3, q), tremble=.0025 * q, L=lerp(V(-.02, -.3, .95), V(-.2, -.5, .84), q), R=lerp(V(.02, -.33, 1.0), V(.2, -.5, .84), q))
 CUT = [(A(i), globals()[f's{i}']) for i in range(len(TL))]; END = E(len(TL) - 1); SUB = [W(2, "you're"), W(6, 'until')]; RESET = freeze()
 def frame(f):
     RESET(); s.view_settings.exposure = .95; SHAKE[0] = 0.; t = f / FPS; i = max(k for k, c in enumerate(CUT) if c[0] <= t + 1e-6); a = CUT[i][0]; b = CUT[i + 1][0] if i + 1 < len(CUT) else END

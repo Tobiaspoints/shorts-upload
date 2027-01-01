@@ -1,0 +1,4 @@
+import json,re
+T=json.load(open('tl.json'))['lines']; n=lambda s:re.sub(r'[^a-z0-9]','',s.lower()); W=lambda i,w:T[i]['at']+[x[1] for x in T[i]['words'] if n(x[0]).startswith(w)][0]; A=lambda i:T[i]['at']; E=lambda i:A(i)+T[i]['d']
+b=lambda t,e,s,x,y,tail,**k:dict(bubble=1,t=round(t,2),d=round(e-t,2),s=s,x=x,y=y,tail=tail,**k); g=lambda t,d,s,size,y,**k:dict(t=round(t,2),d=round(d,2),s=s,size=size,y=y,**k)
+json.dump(dict(y=1500,size=92,group=[1,14],hot=['fuel','fing','pounds'],base=dict(Y='#ffffff'),hold=.3,stamps=[g(W(1,'out'),E(1)-W(1,'out'),'BEEP BEEP',120,250,col='#ff5a4a'),b(A(2)+.15,W(2,'youre')-.1,'weird.',300,400,[-10,130],size=70),g(W(4,'gauge')+.02,.6,'SLAP!',170,300,col='#ffffff'),b(W(3,'first'),E(3),'HIYA!',330,430,[90,150],size=80),g(W(6,'about')+.1,1.2,'oh no.',110,1700-1440,col='#ffffff')]),open('caps.json','w'))
