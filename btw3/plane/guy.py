@@ -32,7 +32,7 @@ class Guy:
             sg = -1 if i == 0 else 1; P = []
             for j in range(5): u = j / 4 - .5; x = sg * (.078 + u * .085); z = .117 + brow[0] * .02 + u * brow[1] * .05 - u * u * .03; P.append((x, s.surf(x, z) - .012, z))
             set_tube(s.brows[i], P)
-        m = {**dict(open=0., smile=0., wide=.05), **(mouth or {})}; op = m['open']; w = min(.1, m['wide'] * .42); z0 = -.105
+        m = {**dict(open=0., smile=0., wide=.05), **(mouth or {})}; op = min(1.05, m['open']); w = min(.1, max(m['wide'] * .42, .066 * op)); z0 = -.105
         s.mo.hide_render = s.tg.hide_render = op < .06; s.ln.hide_render = op >= .06; h = .012 + .06 * op; s.mo.location = (0, s.surf(0, z0 - h * .3) + .004, z0 - h * .3); s.mo.scale = (w * (.75 + .25 * (1 - op)), .018, h); s.mo.rotation_euler = (-.35, 0, 0); s.tg.location = (0, s.surf(0, z0 - h * .7) - .002, z0 - h * .72); s.tg.scale = (w * .5, .014, h * .3); s.tg.rotation_euler = (-.35, 0, 0)
         set_tube(s.ln, [(w * u, s.surf(w * u, z0 + m['smile'] * .035 * (u * u - .4)) - .004, z0 + m['smile'] * .035 * (u * u - .4)) for u in [-1 + i / 4 for i in range(9)]])
         for i, (T_, rr) in enumerate(((L, Lr), (R, Rr))):
