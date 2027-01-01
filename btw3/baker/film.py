@@ -201,9 +201,11 @@ def s1(t, l, d, u):
     act(BK, t, None, 3, loc=p, rz=face(p, cam.location) * .6, lid=.12, brow=(.9, -.2), smile=.9, mouth=dict(open=.22 * k, smile=.9, wide=.15), head=(.1 * w * .5, -.04 * k, .10 * k), lean=.1 * (1 - k), L=(-.32, -.48 - .08 * w, lerp(1.02, 1.5, k)), R=(.3, -.48 + .08 * w, lerp(1.02, 1.5, k))); BUN.matrix_basis = Matrix.Translation((0, 0, -50))
 def s2(t, l, d, u):
     scene('CABIN', 'OFF'); cabin(1.); o = ss(l, .1, .28); cabin(o); z = ss(l, .1, .6); bedcam(t, .35 * z, .1 * (1 - z), (.22, 2.4, 1.4)); g = ss(t, W(2, 'lifeboats') - .5, W(2, 'lifeboats') - .2); w = math.sin(t * 9) * (1 - g)
+    if t > W(2, 'He') - .08: pov((-.55, .35, 1.5), (.3, 2.05, 1.52), 27 + 4 * ss(l, 2, 3.9), -.09, t, f=4, dof=(.3, 1.8, 1.5))
     off_door(t, 2, fr=W(2, 'get') - .05, amp=1.35, lid=.03, brow=(.9, .7), smile=-.2, lean=.12, R=(lerp(.5, .72, g), -.4, lerp(1.25, 1.75, g) + .06 * w), L=(-.46, -.1, 1.0), e=1.4)
 def s3(t, l, d, u):
-    scene('CABIN', 'OFF'); cabin(1.); bedcam(t, .35 + .3 * ss(u), 0, (.22, 2.4, 1.4)); off_door(t, None, lid=.1, brow=(.3, .9), smile=-.45, R=(.5, -.35, 1.2), L=(-.46, -.1, 1.0)); r = ss(l, .1, .4); hnd(HR, .15, lerp(-.6, -.26, r), -.6, (.9, .4, -.5), .22, t); hnd(HL, .15, lerp(-.6, -.28, r), -.6, (.9, -.4, .5), .22, t)
+    w = W(3, 'what'); scene('CABIN', 'BAKER'); cabin(1.); s.view_settings.exposure = 1.25; HATP.location = (0, 0, -9); pov((.95, .75, 1.35), (-1.05, .0, lerp(1.28, 1.36, u)), lerp(25, 31, ss(u)), .05, t, f=4, dof=(-.9, .05, 1.4)); k = ss(t, w - .12, w + .08); p = (-1.02, -.1, -.12)
+    act(BK, t, 3, 3, fr=w - .05, loc=p, rz=face(p, cam.location), lid=.3 - .3 * k, brow=(lerp(.2, 1.3, k), -.4), smile=-.2, amp=1.3, head=(.05, .02, .16 * k), look=(0, 0), L=(-.5, -.4, 1.0 + .2 * k), R=(.5, -.4, 1.0 + .2 * k)); BLK.location = (-1.02, .52, .72)
 def s4(t, l, d, u):
     k = E(4) + 9; scene(*DECKS, 'BOAT', 'ROPES', 'CROWD', 'LOAVES', 'BOAT_P'); deck(t); boat(.18, .02 * math.sin(t)); st = .035 * abs(math.sin(l * 6.2)) * (1 - ss(t, W(4, 'nobody') - .3, W(4, 'nobody'))); y = lerp(-2.6, -1.1, ss(l, 0, W(4, 'nobody') - A(4))); pov((-.45, y, 1.58 + st), (lerp(2.6, .1, ss(t, W(4, 'nobody') - .7, W(4, 'nobody') - .1)), 3.2, 1.3), 21, .03, t, f=6, dof=(0, 2.2, 1.4))
     [act(CR[j], t, None, 20 + j, loc=p, rz=face(p, cam.location) * .8 + z, head=(sh_ * .42 * math.sin(t * 7 + j) * ss(t, W(4, 'nobody') - .1, W(4, 'nobody') + .15), .0, 0), smile=-.35, brow=(.3, .4), L=L_, R=R_) for j, p, z, sh_, L_, R_ in ((0, (-1.35, 1.5, 0), 0, 1, (-.08, -.42, 1.02), (.1, -.44, .95)), (3, (-.35, 2.2, 0), 0, 1, None, (.14, -.42, 1.05)), (1, (.62, 1.55, 0), 0, 1, (-.4, -.35, .95), (.42, -.4, 1.2)), (4, (-1.1, 3.3, 0), .2, 1, None, None), (2, (.45, 3.5, 0), -.2, 1, None, (.42, -.38, 1.35)))]
@@ -319,7 +321,7 @@ for nm, h in (('STARS', 0), ('STARS2', 28)):
 [c.unlink(STR.children[0]) for c in list(STR.children[0].users_collection)] if False else setattr(STR.children[0], 'scale', (1, 1, 1))
 SEA0 = [o for o in bpy.data.collections['SEA'].objects if o.type == 'MESH'][0]
 L_ = len(TL); END = E(L_ - 1); CUT = [(A(i), globals()[f's{i}']) for i in range(L_)]
-SUB = [W(0, 'and') - .12, W(1, "You're", 1) - .08, W(13, 'Titanic') - .1, W(5, 'One'), W(6, 'throw') + .3, W(7, 'Boat') + .3, W(8, 'leave'), W(9, 'have') - .2, W(10, 'Chairs', 1) - .2, W(12, 'crack') + .5, W(13, 'ride') - .35, W(15, 'Most') - .1, W(16, 'Just') - .1, W(17, 'they') - .2, W(20, 'grabs') - .1, W(22, 'till'), W(22, 'live')]
+SUB = [W(0, 'and') - .12, W(1, "You're", 1) - .08, W(13, 'Titanic') - .1, W(2, 'He') - .08, W(5, 'One'), W(6, 'throw') + .3, W(7, 'Boat') + .3, W(8, 'leave'), W(9, 'have') - .2, W(10, 'Chairs', 1) - .2, W(12, 'crack') + .5, W(13, 'ride') - .35, W(15, 'Most') - .1, W(16, 'Just') - .1, W(17, 'they') - .2, W(20, 'grabs') - .1, W(22, 'till'), W(22, 'live')]
 lights(1); BUN.scale = (1, 1, 1); RESET = freeze()
 def frame(f):
     RESET(); s.view_settings.exposure = 1.; lights(1); SHAKE[0] = 0.; [setattr(o.data, 'energy', o.data.energy) for o in DKL]
