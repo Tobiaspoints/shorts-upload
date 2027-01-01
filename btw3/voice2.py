@@ -7,7 +7,7 @@ from voxcpm import VoxCPM; from faster_whisper import WhisperModel
 m = VoxCPM.from_pretrained("openbmb/VoxCPM2", load_denoiser=False, optimize=False); sr = m.tts_model.sample_rate; w = WhisperModel("small.en", device="cpu", compute_type="int8")
 norm = lambda s: re.sub(r"[^a-z0-9 ]", "", s.lower().replace("-", " ")).split(); mos = torch.hub.load("tarepan/SpeechMOS:v1.2.0", "utmos22_strong", trust_repo=True)
 import librosa
-for sd in range(sd, sd + int(sys.argv[4])):
+for sd in range(sd + tk * 100, sd + tk * 100 + int(sys.argv[4])):
     torch.manual_seed(sd); np.random.seed(sd); kw = dict(cfg_value=tk_.get('cfg', 2.0), inference_timesteps=12, reference_wav_path=ref['wav'])
     if tk_.get('style'): txt_ = f"({tk_['style']}){txt}"
     else: txt_ = txt; kw.update(prompt_wav_path=ref['wav'], prompt_text=ref['text'])

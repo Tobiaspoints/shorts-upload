@@ -1,13 +1,12 @@
 """choose the best try of every take, cut it into lines. usage: pick.py [take=seed ...]   writes voice/l###.wav/json and gap.json"""
 import json, glob, sys, os, re, difflib, numpy as np, soundfile as sf
 H = os.path.dirname(os.path.abspath(__file__)); L = [l.strip().split('|', 1) for l in open(f'{H}/lines.txt') if l.strip()]; J = [(f, json.load(open(f))) for f in glob.glob(f'{H}/takes/*.json')]; F = dict(a.split('=') for a in sys.argv[1:]); os.makedirs(f'{H}/voice', exist_ok=True)
-GAP = json.load(open(f'{H}/gapset.json')); nat = {}; norm = lambda s: re.sub(r'[^a-z0-9]', '', s.lower()); N = len(json.load(open(f'{H}/takes.json'))['takes'])
+GAP = json.load(open(f'{H}/gapset.json')); nat = {}; norm = lambda s: re.sub(r'[^a-z0-9]', '', s.lower()); N = len(json.load(open(f'{H}/takes.json'))['takes']) // 2; P0 = float(os.environ.get('PITCH', 6.5))
 for tk in range(N):
-    C = [x for x in J if x[1]['take'] == tk]
+    C = [x for x in J if x[1]['take'] % N == tk]
     if not C: print('missing', tk); continue
-    C.sort(key=lambda x: -(x[1]['mos'] + .06 * min(5, x[1]['lively']) - 6 * max(0, .97 - x[1]['score'])))
+    C.sort(key=lambda x: -(x[1]['mos'] + .06 * min(5, x[1]['lively']) - 6 * max(0, .97 - x[1]['score']) - .08 * abs(x[1]['pitch'] - P0) - .25 * max(0, 3.4 - len(x[1]['text'].split()) / x[1]['dur'])))
     for f, j in C: print(tk, j['seed'], j['who'], 'match', j['score'], 'mos', j['mos'], 'lively', j['lively'], 'pitch', j['pitch'], 'dur', j['dur'], '|', j['heard'])
-    if tk >= 20: continue
     f, j = next((x for x in C if str(x[1]['seed']) == F.get(str(tk))), C[0]); x, sr = sf.read(f[:-4] + 'wav'); W = j['words']; A = [norm(w) for i in j['lines'] for w in L[i][1].split()]; own = [i for i in j['lines'] for w in L[i][1].split()]; B = [norm(w[0]) for w in W]; lab = [None] * len(B)
     for a, b, n in difflib.SequenceMatcher(None, A, B, autojunk=False).get_matching_blocks():
         for k in range(n): lab[b + k] = own[a + k]

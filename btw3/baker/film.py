@@ -90,7 +90,7 @@ def dense(P, st=1.0):
 RD = dense(RP); [tube([(x, y, -16 + h) for x, y in RD], r, mat('#f4efe2', .35), SH) for h, r in ((1.12, .05), (.78, .028), (.44, .028))]
 for x, y in RD[::2]: cyl(.032, 1.12, (x, y, -15.44), mat('#f4efe2', .35), SH, bev=0)
 def onhull(s_):  # arc length from the very end of the stern -> point and outward normal
-    P = [(-hw(y), y) for y in [-227.99 + .02 * i for i in range(900)]][::-1] + [(hw(y), y) for y in [-227.99 + .02 * i for i in range(900)]]; m = len(P) // 2; d = 0; i = m; st = 1 if s_ > 0 else -1
+    ys_ = [-227.9 + .02 * i for i in range(900)]; P = [(-hw(y), y) for y in ys_][::-1] + [(-.8 + .02 * i, -228.03) for i in range(81)] + [(hw(y), y) for y in ys_]; m = len(P) // 2; d = 0; i = m; st = 1 if s_ > 0 else -1
     while d < abs(s_): d += math.hypot(P[i + st][0] - P[i][0], P[i + st][1] - P[i][1]); i += st
     a, b = Vector(P[i - 3]), Vector(P[i + 3]); tg = (b - a).normalized(); return P[i], math.atan2(tg.y, tg.x)
 box((1.7, .16, 13), (0, -227.95, -23.55), BLACK, SH, bev=0); box((1.7, .16, .95), (0, -227.95, -16.5), WHITE, SH, bev=0)
@@ -137,7 +137,7 @@ def boat(z=.18, roll=0., pitch=0.):
 DECKS = ('DECK', 'RAILC', 'SEA', 'DAV')
 
 # ------------------------------------------------------------ the window you throw chairs out of
-use('PROM'); PY = 1.5; [box(sz, lc, WHITE, bev=0) for sz, lc in (((3.4, .22, 3.4), (-2.55, PY, 1.5)), ((3.4, .22, 3.4), (2.55, PY, 1.5)), ((1.9, .22, .86), (0, PY, .41)), ((1.9, .22, .9), (0, PY, 2.85)))]; [box(sz, lc, PD, bev=.02) for sz, lc in (((.12, .34, 1.7), (-.86, PY, 1.62)), ((.12, .34, 1.7), (.86, PY, 1.62)), ((1.84, .36, .1), (0, PY, .84)), ((1.84, .34, .1), (0, PY, 2.42)))]
+use('PROM'); PY = 1.5; [box(sz, lc, WHITE, bev=0) for sz, lc in (((3.4, .22, 3.4), (-2.55, PY, 1.5)), ((3.4, .22, 3.4), (2.55, PY, 1.5)), ((1.7, .22, .86), (0, PY, .41)), ((1.7, .22, .9), (0, PY, 2.85)))]; [box(sz, lc, PD, bev=.02) for sz, lc in (((.12, .34, 1.7), (-.86, PY, 1.62)), ((.12, .34, 1.7), (.86, PY, 1.62)), ((1.84, .36, .1), (0, PY, .84)), ((1.84, .34, .1), (0, PY, 2.42)))]
 box((7, 6, .1), (0, -1.4, -.05), mat('#b98a55', .75, noise=.1), bev=0); [box((.02, 6, .012), (-2.4 + .24 * i, -1.4, .004), mat('#80603a', .9), bev=0) for i in range(21)]; area((-.9, -.6, 2.7), (0, 1.3, 1), 60, 1., '#ffcf8e'); area((1.4, 0, 2.4), (0, 1.4, 1), 30, 1., '#ffdcae'); area((0, 5, 5), (0, 9, -8), 900, 5, '#a8d0ff')
 
 # ------------------------------------------------------------ in the water
@@ -220,6 +220,7 @@ def s7(t, l, d, u):
     [CR[j].pose(loc=(0, -30, 0), t=t) for j in (0, 1, 2)]; c = .05 * math.sin(l * 16) * (1 - q); r = ss(t, W(7, 'meant') - .3, W(7, 'meant')); hnd(HR, lerp(.07, .1, r) + c, lerp(-.3, -.2, r), -.62, (.35 + .1 * r, .3, -.5 + .4 * r), (.4, .4, .4, .4) if r < .5 else (.03, 1, 1, 1), t, thumb=.6); hnd(HL, .07 - c, -.31 - .3 * r, -.63, (.35, -.3, .5), .4, t)
 def s9(t, l, d, u):
     h = W(9, 'back') - .15; k = W(9, 'have') - .45; scene('CABIN', 'GLASS'); cabin(.0, bed=False); BLK.location = (-1.02, .62, .5); r = ss(t, k, k + .5); dr = ss(t, W(9, 'drink') - .05, W(9, 'drink') + .35); pov((-.55, .15, 1.38), Vector((.75, 1.9, 1.0)) + V(0, 0, 1.1 * dr), 22, .16 + .03 * math.sin(t * .9), t, f=4, dof=(.9, 1.2, .95))
+    if t < k - .15: pov(Vector((-.1, -.9, 1.6)).lerp(Vector((-.25, .1, 1.45)), ss(u, 0, .45)), Vector((1.15, 1.15, 1.0)), 23, .14 + .03 * math.sin(t * .9), t, f=4, dof=(1.1, 1.1, 1)); q = ss(t, k - .7, k - .2); hnd(HR, lerp(.3, .08, q), lerp(-.8, -.16, q), lerp(-.5, -.75, q), (.2, .3, -.1), lerp(.2, .6, q), t); GL.location = (1.12, .95, .85); GL.scale = (1.3, 1.3, 1.3); return
     DR_.rotation_euler = (0, 0, .25 + .2 * math.sin(t * 1.3)); COR.data.energy = 10; pr = ss(l, .15, .6) * (1 - ss(t, k - .1, k + .25)); hnd(HR, lerp(.13, .045, dr), lerp(lerp(-.3, -.19, r), -.05, dr), lerp(-.62, -.36, dr), (.35 + .75 * dr, .15, 1.25), .78, t); attach(GL, HR, (-.0, -.075, .06), (pi / 2 - .3 + .2 - .35, 0, -1.25) if 0 else (0, 0, 0)); m = cam.matrix_basis @ Matrix.Translation((lerp(.085, .0, dr), lerp(lerp(-.38, -.27, r), -.07, dr), lerp(-.62, -.33, dr))) @ Euler((.12 - 1.35 * dr * 0 + 1.05 * dr, 0, -.05)).to_matrix().to_4x4() @ Matrix.Rotation(-pi / 2, 4, 'X') @ Matrix.Rotation(0, 4, 'X'); GL.matrix_basis = m; GL.scale = (1.7, 1.7, 1.7)
     hnd(HL, .2, -.42, -.62, (.1, -.2, .2), .6, t)
 def s12(t, l, d, u):
