@@ -1,0 +1,163 @@
+{
+"refs": {
+"Y": {
+"wav": "btw3/vtest/out/y2_2.wav",
+"text": "Yeah, so, I've been a baker for years, right, and honestly, nothing ever happens. You get up, you make the bread, you go back to bed. That's it. That's the job. And I was perfectly happy with that, you know?"
+},
+"YB": {
+"wav": "btw3/vtest/out/y3_2.wav",
+"text": "Yeah, so, I've been a baker for years, right, and honestly, nothing ever happens. You get up, you make the bread, you go back to bed. That's it. That's the job. And I was perfectly happy with that, you know?"
+},
+"YC": {
+"wav": "btw3/vtest/out/y1_2.wav",
+"text": "Yeah, so, I've been a baker for years, right, and honestly, nothing ever happens. You get up, you make the bread, you go back to bed. That's it. That's the job. And I was perfectly happy with that, you know?"
+},
+"O": {
+"wav": "btw3/vtest/out/o_1.wav",
+"text": "Everybody up! Come on, get up, get up! The captain wants every man on deck, and he wants them there now!"
+},
+"W": {
+"wav": "btw3/vtest/out/w_1.wav",
+"text": "I beg your pardon? I have never been spoken to like that in my life. I shall stay exactly where I am, thank you."
+},
+"M": {
+"wav": "btw3/vtest/out/m_1.wav",
+"text": "Stay back! We're going to tip over! Get back, all of you, there's too many of us already!"
+},
+"K": {
+"wav": "btw3/vtest/out/k_1.wav",
+"text": "Oh, thank God. I thought you were gone. I really did. Here, hold on to me, all right? Just hold on."
+}
+},
+"takes": [
+{
+"lines": [
+0
+]
+},
+{
+"lines": [
+1
+]
+},
+{
+"lines": [
+2
+]
+},
+{
+"lines": [
+3
+]
+},
+{
+"lines": [
+4
+]
+},
+{
+"lines": [
+5
+]
+},
+{
+"lines": [
+6
+]
+},
+{
+"lines": [
+7
+]
+},
+{
+"lines": [
+8
+]
+},
+{
+"lines": [
+9
+]
+},
+{
+"lines": [
+10,
+11
+]
+},
+{
+"lines": [
+12
+]
+},
+{
+"lines": [
+13,
+14
+]
+},
+{
+"lines": [
+15
+]
+},
+{
+"lines": [
+16
+]
+},
+{
+"lines": [
+17
+]
+},
+{
+"lines": [
+18
+]
+},
+{
+"lines": [
+19
+]
+},
+{
+"lines": [
+20
+]
+},
+{
+"lines": [
+21,
+22
+]
+},
+{
+"lines": [
+10,
+11
+],
+"ref": "YB"
+},
+{
+"lines": [
+10,
+11
+],
+"ref": "YC"
+},
+{
+"lines": [
+5
+],
+"ref": "YB"
+},
+{
+"lines": [
+5
+],
+"ref": "YC"
+}
+]
+}

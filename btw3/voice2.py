@@ -2,7 +2,7 @@
 import sys, os, json, re, difflib, numpy as np, soundfile as sf, torch
 slug, tk, sd = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]); os.makedirs('out', exist_ok=True); torch.set_num_threads(4)
 D = f'btw3/{slug}'; T = json.load(open(f'{D}/takes.json')); R = T['refs']; tk_ = T['takes'][tk]; L = [l.strip().split('|', 1) for l in open(f'{D}/lines.txt') if l.strip()]
-who = L[tk_['lines'][0]][0]; ref = R[who]; txt = ' '.join(L[i][1] for i in tk_['lines'])
+who = L[tk_['lines'][0]][0]; ref = R[tk_.get('ref', who)]; txt = ' '.join(L[i][1] for i in tk_['lines'])
 from voxcpm import VoxCPM; from faster_whisper import WhisperModel
 m = VoxCPM.from_pretrained("openbmb/VoxCPM2", load_denoiser=False, optimize=False); sr = m.tts_model.sample_rate; w = WhisperModel("small.en", device="cpu", compute_type="int8")
 norm = lambda s: re.sub(r"[^a-z0-9 ]", "", s.lower().replace("-", " ")).split(); mos = torch.hub.load("tarepan/SpeechMOS:v1.2.0", "utmos22_strong", trust_repo=True)
