@@ -25,6 +25,7 @@ def font(s): return ft.setdefault(s, ImageFont.truetype(F, s))
 def word(c, t):
     im = Image.new('RGBA', (W, 300), (0, 0, 0, 0)); dr = ImageDraw.Draw(im); ws = [w.upper().rstrip(',.') for w in c[2]]; s = SZ
     while font(s).getlength(' '.join(ws)) > 920: s -= 4
+    if any(a <= t < b for a, b in META.get('pill', [])): tw = font(s).getlength(' '.join(ws)); dr.rounded_rectangle([(W - tw) / 2 - 44, 150 - s * .72, (W + tw) / 2 + 44, 150 + s * .72], 34, fill=(12, 14, 26, 225))  # dark plate where the picture behind has writing on it
     x = (W - font(s).getlength(' '.join(ws))) / 2; act = max([k for k, q in enumerate(c[3]) if q <= t + .02] or [0]); base = META.get('base', {}).get(c[4], '#ffffff' if c[4] == 'G' else '#ffb066')
     for k, w in enumerate(ws):
         hot = re.sub(r'[^a-z0-9]', '', w.lower()) in HOT; col = '#ff5a4a' if hot and k <= act else '#ffd92e' if k == act else base
