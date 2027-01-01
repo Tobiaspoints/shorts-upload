@@ -9,7 +9,7 @@ def murmur(a,b,g):   # pub chatter: lots of soft wobbly vowels
     for k in range(14):
         p=95+12*k+rg.uniform(-5,5); m=np.clip(np.sin(2*np.pi*rg.uniform(2.2,4.2)*tt+rg.uniform(0,6))+np.sin(2*np.pi*rg.uniform(.15,.5)*tt+rg.uniform(0,6)),0,None); ph=2*np.pi*np.cumsum(p*(1+.06*np.sin(2*np.pi*rg.uniform(.4,1.1)*tt+k)))/SR; x+=m*sum(np.sin(h*ph)/h for h in (1,2,3,4,5))
     x=sosfilt(butter(2,[260,1100],'band',fs=SR,output='sos'),x); x/=np.abs(x).max(); k=np.arange(n); f(a,x*np.minimum(1,np.minimum(k,k[::-1])/SR/.06),g)
-murmur(0,STOP,.07); murmur(A(14),W(16,'headbutt'),.05); band(0,E(16),90,400,.03)
+murmur(0,STOP,.07); S_16=A(16)+TL[16]['words'][-1][2]+.05; END_=S_16-.05+1.75; murmur(A(14),S_16,.05); band(0,E(16),90,400,.03)
 def clink(t,g=.12): f(t,ding(2637)[:int(.35*SR)],g); f(t+.03,ding(3520)[:int(.25*SR)],g*.6)
 # opening: a plucky pub shuffle, hits on the hook words
 S=(53,57,60,62,60,57,58,55); tune(A(1),w(1,'because'),S,.2,.13); f(w(0,'do'),whoosh(),.2); f(w(0,'what'),thud(),.5); f(W(0,'fing')-.03,thud(),.4); f(w(1,'1999') if 0 else w(1,'its'),thud(),.6); f(w(1,'its')+.05,ding(784)[:int(.9*SR)],.1)
@@ -33,6 +33,6 @@ st=w(10,'and',1); [f(st+.15+.75*i,thud(),.55) for i in range(int((w(10,'and',2)-
 pad(A(10),A(11),(38,41,45),.06); f(W(11,'2003')-.05,thud(),.5); f(A(12),thud(),.3); f(W(12,'f')-.05,thud(),.5)
 clink(W(13,'pint'),.12); f(W(13,'one')-.05,ding(1046)[:int(1.2*SR)],.12); f(W(13,'eighty') if 'eighty' in [norm(x[0]) for x in TL[13]['words']] else E(13)-.5,ding(1568)[:int(.8*SR)],.06)
 f(w(14,'and',1),whoosh(),.18); f(W(14,'seven')-.03,thud(),.55); f(W(14,'seven'),tone(98,1.,.01,.6,(1,.7,.5)),.2); [f(A(15)+.25+.5*i,cl,.1) for i in range(int((E(15)-A(15))/.5)+1)]
-tune(A(16),W(16,'headbutt')-.15,S,.2,.14); hb=W(16,'headbutt')+.18; c=int(hb*SR); bed[c:]*=np.exp(-np.arange(N-c)/SR/.03) if c<N else 1
-f(hb,thud(),1.3); f(hb,noise(.3,150,2500,.001,.06),.7); [f(hb+.06+.05*i,tone(700+60*(i%4),.04,.002,.04),.07) for i in range(8)]; [f(hb+.45+.22*i,thud(),.35) or f(hb+.45+.22*i,ding(1318)[:int(.3*SR)],.1) for i in range(4)]; [f(hb+1.25+.06*i,ding((1568,2093)[i%2])[:int(.2*SR)],.07) for i in range(6)]
+tune(A(16),S_16,S,.2,.14); c=int((S_16+.02)*SR); bed[c:]*=np.exp(-np.arange(N-c)/SR/.03); f(S_16,thud(),.35)
+[f(S_16+.35+.5*i,cl,.1) for i in range(2)]; f(END_-.62,slide(160,620,.58),.14)   # leaning back... and it stops before the bonk
 exec('# tuck music'+tail)

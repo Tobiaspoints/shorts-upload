@@ -1,7 +1,7 @@
 """Join the pub story up: opening (take 1 + boss), best storyteller take per line, Keith and mum in their own voices. usage: build_voice.py [line=seed,...] [keith=seed,mum=seed in the same list]
 writes voice.wav, tl.json (film), cap/tl.json (captions, one entry per speaker), env.npy, picks.json"""
 import sys,json,re,glob,os,subprocess,difflib,numpy as np,soundfile as sf
-OV=dict(x.split('=') for x in sys.argv[1].split(',')) if len(sys.argv)>1 and sys.argv[1] else {}; D='takes/'; WD=json.load(open(D+'words.json')); SR=48000
+OV=dict(x.split('=') for x in sys.argv[1].split(',')) if len(sys.argv)>1 and sys.argv[1] else {}; D='takes/'; WD=json.load(open(D+'words.json')); WD.update({k+'n':v for k,v in json.load(open('takes2/words.json')).items()}); SR=48000
 TX=[l.replace('"','') for l in open('script.txt').read().strip().split('\n')]; TN=json.load(open('tones.json')); R7='../voices/r7/'; W7=json.load(open(R7+'words.json'))
 nm=lambda s:re.sub(r'[^a-z0-9 ]','',s.lower().replace('-',' ')); N2={'2003':'two thousand and three','2027':'twenty twenty seven','27':'twenty seven','1999':'nineteen ninety nine','180':'one pound eighty'}
 spell=lambda s:' '.join(N2.get(w,w) for w in nm(s.replace('.80','80').replace('£','')).replace('head butt','headbutt').split())
@@ -44,8 +44,8 @@ GAP={0:.28,1:.3,2:.22,3:.3,4:.16,5:.25,6:.55,7:.22,8:.1,9:.75,10:.4,11:.3,12:.25
 CAST={4:('what','K'),5:('hiya','M'),11:('keep','K'),13:('one','K')}; PK={}
 def take(i):
     C=[]; t,mood,_,_=TN[i-2]
-    for f in sorted(glob.glob(f'{D}t{i:02d}_*.wav')):
-        k=os.path.basename(f)[:-4]; x,sr=sf.read(f); w=WD[k]; er=lev(spell(t).split(),spell(' '.join(q[0] for q in w)).split()); m=meas(x,sr); C.append((k,er,m[1],np.log(m[2]/m[0]),len(t)/(w[-1][2]-w[0][1]) if w else 99,abs(m[1]-192)))
+    for f in sorted(glob.glob(f'takes2/t{i:02d}_*.wav')) or sorted(glob.glob(f'{D}t{i:02d}_*.wav')):
+        k=os.path.basename(f)[:-4]+('n' if 'takes2' in f else ''); x,sr=sf.read(f); w=WD[k]; er=lev(spell(t).split(),spell(' '.join(q[0] for q in w)).split()); m=meas(x,sr); C.append((k,er,m[1],np.log(m[2]/m[0]),len(t)/(w[-1][2]-w[0][1]) if w else 99,abs(m[1]-192)))
     a=np.array([c[2:5] for c in C]); z=np.clip((a-a.mean(0))/(a.std(0)+1e-6),-1.5,1.5); sc=[-3*c[1]-max(0,c[5]-45)*.05-max(0,c[4]-21)*.5+float(np.dot(z[j],MOOD[mood])) for j,c in enumerate(C)]; b=int(np.argmax(sc))
     if str(i) in OV: b=[c[0] for c in C].index(f't{i:02d}_{OV[str(i)]}')
     print(f'{i:2d}',C[b][0],mood,'err',C[b][1],round(C[b][2]),'Hz move',round(C[b][3],2),round(C[b][4],1),'ch/s','| '+' '.join(q[0] for q in WD[C[b][0]]) if C[b][1] else ''); PK[i]=C[b][0]; return C[b][0],mood
@@ -70,12 +70,12 @@ put([('G',level(y),S1[:k],[[a-o,b-o] for a,b in align(S1[:k],[q for q in w if c<
 KX,KW=voice('keith',"What the fuck is that Keep your voice down I've known since two thousand and three One pound eighty"); MX,MW=voice('mum',"Hiya love it's your mum"); kn=[nm(q[0]) for q in KW]; ix=lambda *w: next(j for j,q in enumerate(kn) if q in w)
 c1=quiet(KX,(KW[ix('keep')-1][2]+KW[ix('keep')][1])/2,.25); one=max(j for j,q in enumerate(kn) if q in ('one','180')); c2=quiet(KX,(KW[one-1][2]+KW[one][1])/2,.25); KP={4:(0,c1),11:(c1,c2),13:(c2,len(KX)/SR)}
 for i in range(2,17):
-    k,mood=take(i); x=rd(f'{D}{k}.wav'); hw=WD[k]; S=TX[i].split(); T=align(S,hw)
+    k,mood=take(i); x=rd(f'takes2/{k[:-1]}.wav' if k[-1]=='n' else f'{D}{k}.wav'); hw=WD[k]; S=TX[i].split(); T=align(S,hw)
     if i not in CAST: y,o=trim(x); put([('G',level(y,DB.get(mood,0)),S,[[a-o,b-o] for a,b in T])],i); continue
     w0,who=CAST[i]; j=max(q for q,s_ in enumerate(S) if nm(s_)==w0); cut=quiet(x,(T[j-1][1]+T[j][0])/2,.14); y,o=trim(x[:int(cut*SR)]); segs=[('G',level(y,DB.get(mood,0)),S[:j],[[a-o,b-o] for a,b in T[:j]])]
     if who=='K': a_,b_=KP[i]; z,o2=trim(KX[int(a_*SR):int(b_*SR)]); o2+=a_; hw2=[q for q in KW if a_-.05<=q[1]<b_]; z=level(z,1.5 if i==4 else .3)
     else: z,o2=trim(MX); hw2=MW; z=level(sos(z,380,3400),1.)
     segs.append((who,z,S[j:],[[a-o2,b-o2] for a,b in align(S[j:],hw2)])); put(segs,i)
-y=np.concatenate(out+[np.zeros(int(.9*SR))]); sf.write('/tmp/pv.wav',y,SR); subprocess.run(['ffmpeg','-v','error','-y','-i','/tmp/pv.wav','-af','highpass=f=70,loudnorm=I=-16:TP=-1.5:LRA=11','-ar','48000','voice.wav'],check=True)
+y=np.concatenate(out+[np.zeros(int(2*SR))]); sf.write('/tmp/pv.wav',y,SR); subprocess.run(['ffmpeg','-v','error','-y','-i','/tmp/pv.wav','-af','highpass=f=70,loudnorm=I=-16:TP=-1.5:LRA=11','-ar','48000','voice.wav'],check=True)
 os.makedirs('cap',exist_ok=True); json.dump(dict(lines=TL),open('tl.json','w')); json.dump(dict(lines=CP),open('cap/tl.json','w')); json.dump(PK,open('picks.json','w'))
-z,_=sf.read('voice.wav'); g=SR//24; n=len(z)//g; np.save('env.npy',np.array([min(1,np.sqrt(np.mean(z[i*g:(i+1)*g]**2))/.2) for i in range(n)])); print('total',round(at+.9,1))
+z,_=sf.read('voice.wav'); g=SR//24; n=len(z)//g; np.save('env.npy',np.array([min(1,np.sqrt(np.mean(z[i*g:(i+1)*g]**2))/.2) for i in range(n)])); print('total',round(at+2,1))
