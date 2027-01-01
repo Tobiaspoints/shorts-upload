@@ -34,5 +34,5 @@ pad(A(10),A(11),(38,41,45),.06); f(W(11,'2003')-.05,thud(),.5); f(A(12),thud(),.
 clink(W(13,'pint'),.12); f(W(13,'one')-.05,ding(1046)[:int(1.2*SR)],.12); f(W(13,'eighty') if 'eighty' in [norm(x[0]) for x in TL[13]['words']] else E(13)-.5,ding(1568)[:int(.8*SR)],.06)
 f(w(14,'and',1),whoosh(),.18); f(W(14,'seven')-.03,thud(),.55); f(W(14,'seven'),tone(98,1.,.01,.6,(1,.7,.5)),.2); [f(A(15)+.25+.5*i,cl,.1) for i in range(int((E(15)-A(15))/.5)+1)]
 tune(A(16),S_16,S,.2,.14); c=int((S_16+.02)*SR); bed[c:]*=np.exp(-np.arange(N-c)/SR/.03); f(S_16,thud(),.35)
-[f(S_16+.35+.5*i,cl,.1) for i in range(2)]; f(END_-.62,slide(160,620,.58),.14)   # leaning back... and it stops before the bonk
+[f(S_16+.35+.5*i,cl,.1) for i in range(2)]; f(S_16-.05+.42,slide(160,620,.5),.14); f(S_16-.05+1.05,whoosh(),.3)   # leaning back... and it hangs halfway, no bonk
 exec('# tuck music'+tail)

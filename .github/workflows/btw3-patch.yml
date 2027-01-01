@@ -30,7 +30,7 @@ jobs:
         with: { path: tmp, merge-multiple: true }
       - run: |
           read S R < btw3/patch-queue.txt; sudo apt-get update -q; sudo apt-get install -y -q ffmpeg
-          ls tmp | wc -l; rm -f btw3/$S/patch*.mp4
+          ls tmp | wc -l
           for r in $R; do a=${r%-*}; ffmpeg -v error -framerate 24 -start_number $a -i tmp/%05d.png -frames:v $((${r#*-}-a+1)) -c:v libx264 -preset slow -crf 12 -pix_fmt yuv420p btw3/$S/patch_$a.mp4; done; ls -la btw3/$S
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A btw3/$S/patch*.mp4 && git commit -m "BTW patch [skip ci]" ; for k in 1 2 3 4 5; do git pull --rebase origin claude/project-thread-xsp2qm && git push origin HEAD:claude/project-thread-xsp2qm && exit 0; sleep 5; done; exit 1
