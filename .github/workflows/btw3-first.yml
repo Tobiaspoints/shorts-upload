@@ -1,0 +1,48 @@
+name: btw3-first
+on:
+  push:
+    branches: [claude/project-thread-xsp2qm]
+    paths: ["btw3/voices/first.py"]
+permissions: { contents: write }
+jobs:
+  v:
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    strategy: { fail-fast: false, matrix: { t: ["index 0", "index 1", "index 2", "chat 0", "qwen 0"] } }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: btw3/voices }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: |
+          set -e; cd $GITHUB_WORKSPACE; F=$GITHUB_WORKSPACE/btw3/voices/first.py
+          case "${{ matrix.t }}" in
+          index*) sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc; pip install -q uv
+            git clone -q https://github.com/index-tts/index-tts.git /tmp/it; cd /tmp/it; git checkout -q d9e41aac89fd00b3d71497fddb287b7f24613712
+            uv venv -q --python 3.11; uv pip install -q -e . --torch-backend cpu
+            uvx --from huggingface-hub hf download IndexTeam/IndexTTS-2.5 --local-dir=checkpoints > /dev/null
+            PYTHONPATH=. .venv/bin/python $F ${{ matrix.t }} ;;
+          chat*) pip install -q setuptools chatterbox-tts --extra-index-url https://download.pytorch.org/whl/cpu; python $F ${{ matrix.t }} ;;
+          qwen*) sudo apt-get install -y -q sox; pip install -q qwen-tts soundfile "torch==2.8.0" "torchaudio==2.8.0" --extra-index-url https://download.pytorch.org/whl/cpu; python $F ${{ matrix.t }} ;;
+          esac
+          echo "N=$(echo '${{ matrix.t }}' | tr ' ' '-')" >> $GITHUB_ENV
+      - uses: actions/upload-artifact@v4
+        with: { name: "${{ env.N }}", path: btw3/voices/out }
+  collect:
+    needs: v
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: btw3/voices }
+      - uses: actions/download-artifact@v4
+        with: { path: tmp, merge-multiple: true }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install -q faster-whisper soundfile numpy scipy && (cd tmp && ls *.wav | sed 's/.wav//' > /tmp/n.txt) && python btw3/voices/words.py tmp /tmp/n.txt
+      - run: |
+          mkdir -p btw3/voices/r7; cp tmp/* btw3/voices/r7/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --sparse btw3/voices/r7 && git commit -m "First line takes [skip ci]"
+          for i in 1 2 3 4 5; do git pull --rebase && git push && exit 0; sleep $((i*4)); done; exit 1
