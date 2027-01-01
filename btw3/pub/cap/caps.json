@@ -8,8 +8,7 @@
 "eighty",
 "seven",
 "2027",
-"magician",
-"headbutt"
+"magician"
 ],
 "y": 1330,
 "size": 124,
@@ -75,13 +74,6 @@
 "size": 260,
 "y": 300,
 "col": "#ffffff"
-},
-{
-"t": 88.34,
-"d": 0.7,
-"s": "BONK!",
-"size": 270,
-"y": 330
 }
 ]
 }
