@@ -55,9 +55,13 @@ while True:
     for c in chunks:
         if c[0] <= t + .02 < c[1]: q = word(c, t); im.paste(q, ((W - q.width) // 2, next((v for a, b, v in UP if a <= t < b), CY) - q.height // 2), q); break
     for st in META.get('stamps', []):
+        if st.get('bubble') and st['t'] <= t < st['t'] + st['d']:  # speech bubble: x,y = middle, tail = where it points
+            u = t - st['t']; z = min(1, u / .12); z = 1 + 1.9 * (z - 1) ** 3 + .9 * (z - 1) ** 2; S = 2; fz = font(st.get('size', 62) * S); ls = st['s'].split('\n'); bw = max(fz.getlength(q) for q in ls) / S + 70; bh = len(ls) * st.get('size', 62) * 1.12 + 46; q = Image.new('RGBA', (W * S, 700 * S), (0, 0, 0, 0)); dr = ImageDraw.Draw(q); cx, cy = W / 2, 350; tx, ty = st.get('tail', [0, 120])
+            for o, col in ((9, '#15100d'), (0, '#ffffff')): dr.polygon([((cx - 30 - o) * S, cy * S), ((cx + 30 + o) * S, cy * S), ((cx + tx) * S, (cy + ty + o * 1.6 * (1 if ty > 0 else -1)) * S)], fill=col); dr.rounded_rectangle([(cx - bw / 2 - o) * S, (cy - bh / 2 - o) * S, (cx + bw / 2 + o) * S, (cy + bh / 2 + o) * S], 44 * S, fill=col)
+            dr.polygon([((cx - 30) * S, cy * S), ((cx + 30) * S, cy * S), ((cx + tx) * S, (cy + ty) * S)], fill='#ffffff'); dr.multiline_text((cx * S, (cy - 4) * S), st['s'], font=fz, fill='#15100d', anchor='mm', align='center', spacing=8 * S); q = q.resize((max(2, int(W * z)), max(2, int(700 * z))), Image.LANCZOS).rotate(st.get('rot', -2), Image.BICUBIC); im.paste(q, (int(st['x'] - q.width / 2), int(st['y'] - q.height / 2)), q); continue
         if st['t'] <= t < st['t'] + st['d']:
             u = t - st['t']; z = 1 + 1.4 * max(0, 1 - u / .14) ** 2; a = min(1, (st['d'] - u) / .15); q = Image.new('RGBA', (W, 460), (0, 0, 0, 0)); dr = ImageDraw.Draw(q)
-            dr.text((W / 2, 230), st['s'], font=font(st.get('size', 330)), fill='#ffd92e', stroke_width=26, stroke_fill='#1a0f0a', anchor='mm', align='center', spacing=2); q = q.resize((int(W * z), int(460 * z))).rotate(-4 * 1, Image.BICUBIC)
+            dr.text((W / 2, 230), st['s'], font=font(st.get('size', 330)), fill=st.get('col', '#ffd92e'), stroke_width=26, stroke_fill='#1a0f0a', anchor='mm', align='center', spacing=2); q = q.resize((int(W * z), int(460 * z))).rotate(-4 * 1, Image.BICUBIC)
             if a < 1: q.putalpha(q.getchannel('A').point(lambda v: int(v * a)))
             im.paste(q, ((W - q.width) // 2, st.get('y', 330) - q.height // 2), q)
     if 'bar' in META: playbar(im, t)
