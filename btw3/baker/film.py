@@ -39,6 +39,7 @@ def shoulder(c, sg): bpy.context.view_layer.update(); return c.body.matrix_world
 def noarm(c, i):
     for o in (*c.arms[i], *c.hands[i].children): o.hide_render = True
 
+OB = man('OLD', '#f2b896', WHITE_, '#e9e6df', tch=1.15, vst=False, legs='#5a6478', fat=1.25, nose=1.3, eye='#4b7a4a'); cyl(.47, .26, (0, .03, .42), mat('#ffffff', .9), OB.head, r2=.49); [ball((.27, .27, .22), (.3 * math.cos(a), .03 + .3 * math.sin(a), .62), mat('#ffffff', .95), OB.head) for a in [i * pi / 3 for i in range(6)]]; ball((.36, .36, .24), (0, .03, .68), mat('#ffffff', .95), OB.head); buttons(OB, '#3a4d6a', 2)
 DART = random.Random(4); DR = [(DART.uniform(-1, 1), DART.uniform(-1, 1), DART.random()) for _ in range(400)]
 VOW = dict(a=(1, .14), e=(.72, .16), i=(.6, .165), o=(.95, .1), u=(.6, .085), y=(.5, .16))
 def talk(i, t, amp=1.):
@@ -50,9 +51,9 @@ def talk(i, t, amp=1.):
             near = 1 - .55 * cl(abs(k - p) / 1.6); ch = n[int(round(p))]; e = float(ENV[min(len(ENV) - 1, int(t * FPS))]) if ENV is not None else .55 + .45 * abs(math.sin(u * 13)); return (0. if ch in 'mbp' and len(n) > 1 else amp * o * near * (.25 + .85 * e)), wd
     return 0., .13
 def loud(t): return float(np.mean(ENV[max(0, int(t * FPS) - 3):int(t * FPS) + 2])) if ENV is not None and int(t * FPS) < len(ENV) else .5 + .4 * math.sin(t * 5)
-def act(c, t, i=None, sd=1, loc=(0, 0, 0), rz=0., head=(0, 0, 0), look=(0, 0), e=1., amp=1., smile=.1, lid=.14, brow=(.3, 0), L=None, R=None, lean=0., side=0., bob=0., mouth=None, jit=.02, **k):
+def act(c, t, i=None, sd=1, fr=0, loc=(0, 0, 0), rz=0., head=(0, 0, 0), look=(0, 0), e=1., amp=1., smile=.1, lid=.14, brow=(.3, 0), L=None, R=None, lean=0., side=0., bob=0., mouth=None, jit=.02, **k):
     """A body that is never still: weight shifts, breathing, small head turns, eye darts, nods on the loud words."""
-    sp = i is not None and TL[i]['at'] - .05 <= t <= S_(i) + .1; v = loud(t) if sp else 0.
+    sp = i is not None and max(fr, TL[i]['at'] - .05) <= t <= S_(i) + .1; v = loud(t) if sp else 0.
     j = int(t * 1.35 + sd * .77); f = t * 1.35 + sd * .77 - j; a, b = DR[(j + sd * 31) % 400], DR[(j + 1 + sd * 31) % 400]; q = ss(f, .9, 1.); dx, dy = (lerp(a[m], b[m], q) * (.16, .07)[m] for m in (0, 1))
     hd = (head[0] + e * (.13 * NZ(t, sd, .7) + .05 * NZ(t, sd + 9, 2.1)) + dx * .35, head[1] + e * (.06 * NZ(t, sd + 1, .9) + .10 * v - .03), head[2] + e * (.10 * NZ(t, sd + 2, .6) + .03 * NZ(t, sd + 7, 2.4)))
     o, wd = talk(i, t, amp) if sp else (0., .13); mo = mouth or dict(open=o, smile=smile * (.6 if o > .1 else 1), wide=wd)
@@ -64,6 +65,7 @@ def loaf(par, loc, rot=(0, 0, 0), k=1.):
     e_ = empty(loc, par); e_.rotation_euler = rot; e_.scale = (k, k, k); ball((.085, .19, .075), (0, 0, 0), mat('#c67d34', .6, noise=.18), e_); [box((.09, .022, .02), (0, y, .067), mat('#f0cf94', .8), e_, (0, 0, .5), bev=.008) for y in (-.1, -.03, .04, .11)]; return e_
 use('BUN'); BUN = empty(); ball((.085, .085, .06), (0, 0, 0), mat('#c9803a', .45, noise=.15), BUN); [box((.115, .017, .014), (0, 0, .055), mat('#f5dfb0', .8), BUN, (0, 0, a), bev=.006) for a in (0, pi / 2)]
 use('LOAVES'); LV = empty(); [loaf(LV, p, r, 1.15) for p, r in (((-.2, 0, 0), (0, 0, 1.3)), ((.02, -.03, .02), (0, 0, 1.75)), ((.22, .0, .0), (0, 0, 1.45)), ((-.1, .02, .13), (0, 0, 1.6)), ((.12, .02, .13), (0, 0, 1.35)), ((.0, .02, .25), (0, 0, 1.7)))]
+use('TABLE'); box((2.4, .8, .08), (0, .75, .82), mat('#b8814a', .5, noise=.12), bev=.02); [loaf(None, (x, y, z), (0, 0, r), 1.25) for x, y, z, r in ((-.75, .6, .95, 1.2), (-.42, .8, .95, 1.5), (.55, .62, .95, 1.8), (.82, .85, .95, 1.4), (-.62, .7, 1.1, 1.35), (.7, .72, 1.1, 1.6))]
 use('GLASS'); GL = empty(); g_ = lathe([(.0, 0), (.036, .0), (.04, .01), (.046, .12)], (0, 0, 0), mat('#dff0f5', .05, glass=.28), GL, sub=3); cyl(.039, .055, (0, 0, .036), mat('#d07a1e', .1, .5), GL, r2=.042, bev=.003)
 use('CHAIR'); CHR = empty(); wd_ = mat('#b98645', .6, noise=.12)
 for sg in (-1, 1): tube([(sg * .27, -.62, 0), (sg * .27, .1, .04), (sg * .27, .62, .42)], .022, wd_, CHR); tube([(sg * .27, -.4, .02), (sg * .27, -.45, -.28)], .02, wd_, CHR); tube([(sg * .27, .1, .04), (sg * .27, .28, -.28)], .02, wd_, CHR)
@@ -165,89 +167,11 @@ def attach(o, h, off=(0, 0, 0), rot=(0, 0, 0)): o.matrix_basis = Matrix.Translat
 STERN = ('SHIP', 'SEA', 'NIGHT_L')
 def on_rail(c, P, loc, t, sd, rz=0.):  # someone clinging on
     act(c, t, None, sd, loc=P(*loc), rz=rz, brow=(1.1, -.7), mouth=dict(open=.35 + .2 * math.sin(t * 3 + sd), smile=-.5, wide=.11), L=(-.35, -.42, 1.15), R=(.35, -.42, 1.15), lean=-.12)
-def s0(t, l, d, u):
-    e = W(0, 'And') - .12; night(.6); s.view_settings.exposure = 1.2; P = ship(17 - .5 * l, .33)
-    if t < e:
-        scene(*STERN, 'BAKER', 'STARS'); q = ss(l, 0, e - A(0)); pov(P(lerp(1.5, .8, q), lerp(-233.0, -231.5, q), lerp(-14.5, -14.85, q)), P(-.05, -228.2, lerp(-15.7, -15.0, q)), lerp(23, 25, q), .05, t, f=5, dof=P(0, -228.6, -14.8), sh=.8)
-        b = P(.0, -228.55, -16.15); act(BK, t, 0, 3, loc=b, rz=.25, head=(.12, -.16, .06), look=(.15, .08 - .25 * ss(l, .1, .3) * (1 - ss(l, .75, .95))), lid=.02, brow=(1.0, -.5), smile=-.25, L=(-.52, .32, 1.12), R=(.52, .30, 1.12), Lr=(0, 0, 0), lean=.10 + .03 * math.sin(t * 2), jit=.004, feet=[(-.16, .06, 0), (.16, .06, 0)])
-    else:
-        scene(*STERN, 'CROWD', 'BUN'); q = ss(t, e, e + .5); pov(P(.05, -228.42, -14.35), P(0, lerp(-206, -214, q), -16.4), 20, -.05, t, f=9, dof=P(0, -226, -15)); r = lambda x: P(x, -227.72, -14.84)
-        grip(HL, r(-.42), (.15, .2, .1), .95); up = ss(t, W(0, 'came') - .3, W(0, 'came') + .1); hnd(HR, .13, lerp(-.75, -.2, up), -.62, (.55, .1, -.25), .55, t); attach(BUN, HR, (0, .085, -.06), (.3, 0, .4))
-        [on_rail(CR[k], P, loc, t, 5 + k, z) for k, loc, z in ((0, (-1.5, -223.4, -16), 1.1), (3, (1.45, -221.5, -16), -.9), (2, (2.6, -217, -16), -1.2), (1, (-2.4, -216.5, -16), 1.0), (4, (.3, -213, -16), .1))]
 def bedcam(t, sit=0., roll=0., tgt=None, sh=1.): pov((lerp(-1.02, -.8, sit), lerp(-.42, .0, sit), lerp(.98, 1.45, sit)), tgt or (.2, 2.6, lerp(1.2, 1.32, sit)), 21, roll, t, f=5, dof=(.3, 2.2, 1.5), sh=sh)
 def off_door(t, i, **k): act(OF, t, i, 7, loc=k.pop('loc', (.34, 2.05, 0)), rz=face((.34, 2.05), cam.location) * .8, **k)
-def s1(t, l, d, u):
-    scene('CABIN', 'LID', *(['OFF'] if t > E(1) - .3 else [])); o = ss(t, E(1) - .32, E(1) - .08); cabin(o, lamp=.75); bedcam(t, .0, .32 - .2 * u, (.0, 2.6, 1.2)); k = 1 - .62 * ss(l, .15, .7) + .5 * math.exp(-((l - .95) * 5) ** 2) - .5 * ss(t, E(1) - .3, E(1) - .1); eyelids(cl(k)); OF.pose(loc=(.35, 2.9 if o < .1 else 2.45, 0), t=t)
-def s2(t, l, d, u):
-    scene('CABIN', 'OFF'); cabin(1.); z = ss(l, 0, .5); bedcam(t, .35 * z, .1 * (1 - z), (.22, 2.4, 1.4)); g = ss(t, W(2, 'lifeboats') - .3, W(2, 'lifeboats')); w = math.sin(t * 9) * (1 - g)
-    off_door(t, 2, amp=1.35, lid=.03, brow=(.9, .7), smile=-.2, lean=.12, R=(lerp(.5, .72, g), -.4, lerp(1.25, 1.75, g) + .06 * w), L=(-.46, -.1, 1.0), e=1.4)
-def s3(t, l, d, u):
-    scene('CABIN', 'OFF'); cabin(1.); bedcam(t, .35 + .3 * ss(u), 0, (.22, 2.4, 1.4)); off_door(t, None, lid=.1, brow=(.3, .9), smile=-.45, R=(.5, -.35, 1.2), L=(-.46, -.1, 1.0)); r = ss(l, .1, .4); hnd(HR, .15, lerp(-.6, -.26, r), -.6, (.9, .4, -.5), .22, t); hnd(HL, .15, lerp(-.6, -.28, r), -.6, (.9, -.4, .5), .22, t)
-def s4(t, l, d, u):
-    scene('CABIN', 'OFF'); cabin(1.); q = ss(l, 0, .3); bedcam(t, .65, 0, (.22, 2.2, 1.45)); off_door(t, 4, loc=(.2, lerp(2.05, 1.35, q), 0), amp=1.6, lid=.0, brow=(.8, 1.1), lean=.22 * q, R=(.7, lerp(-.3, .25, ss(l, .3, .5)), 1.5), L=(-.5, -.2, 1.0), e=1.5)
 def deck(t, roll=.0, e=1.): night(.62); s.view_settings.exposure = .85
-def s5(t, l, d, u):
-    k = W(5, 'They') - .15; scene(*DECKS, 'BOAT', 'ROPES', 'CROWD', 'LOAVES', 'BOAT_P'); deck(t); boat(.18, .02 * math.sin(t)); st = .035 * abs(math.sin(l * 6.2)) * (1 - ss(t, k - .5, k)); y = lerp(-2.6, -1.1, ss(l, 0, k - A(5))); pov((-.45, y, 1.58 + st), (lerp(2.6, .1, ss(t, W(5, 'nobody') - .6, W(5, 'nobody') + .1)) if t < k else .1, 3.2, 1.3), 21, .03, t, f=6, dof=(0, 2.2, 1.4))
-    [act(CR[j], t, None, 20 + j, loc=p, rz=face(p, cam.location) * .8 + z, head=(sh_ * .42 * math.sin(t * 7 + j) * ss(t, W(5, 'nobody'), W(5, 'nobody') + .3) * (1 - .6 * ss(t, k + 1, k + 1.6)), .0, 0), smile=-.35, brow=(.3, .4), L=L_, R=R_) for j, p, z, sh_, L_, R_ in ((0, (-1.35, 1.5, 0), 0, 1, (-.08, -.42, 1.02), (.1, -.44, .95)), (3, (-.35, 2.2, 0), 0, 1, None, (.14, -.42, 1.05)), (1, (.62, 1.55, 0), 0, 1, (-.4, -.35, .95), (.42, -.4, 1.2)), (4, (-1.1, 3.3, 0), .2, 1, None, None), (2, (.45, 3.5, 0), -.2, 1, None, (.42, -.38, 1.35)))]
-    LA.pose(loc=(0, -30, 0), t=t); LV.matrix_basis = cam.matrix_basis @ Matrix.Translation((.012 * NZ(t, 61), -.47 + .3 * st + .01 * NZ(t, 62), -.74)) @ Euler((-.9, 0, 0)).to_matrix().to_4x4(); hnd(HR, .25, -.44, -.62, (.2, .9, .5), .55, t); hnd(HL, .25, -.44, -.62, (.2, -.9, -.5), .55, t)
-def s6(t, l, d, u):
-    scene(*DECKS, 'BOAT', 'ROPES', 'BOAT_P', 'CROWD'); deck(t); boat(.18); pov((-.35, .1, 1.62), (.12, 2., 1.5), 23, .02, t, f=3.6, dof=(.1, 1.45, 1.6)); [act(CR[j], t, None, 20 + j, loc=p, rz=face(p, cam.location), smile=-.3, brow=(.6, -.3)) for j, p in ((0, (-1.3, 2.6, 0)), (3, (-.75, 3.6, 0)))]; [CR[j].pose(loc=(0, -30, 0), t=t) for j in (1, 2, 4)]
-    g = ss(t, W(6, 'that') - .15, W(6, 'that') + .1); p = (.12, 1.5, 0); act(LA, t, 6, 30, loc=p, rz=face(p, cam.location) + .1, amp=1.35, lid=.08, brow=(.9, .6 - .9 * g), smile=-.5, head=(.75 * g * (1 - ss(t, W(6, 'thing') + .1, W(6, 'thing') + .3)), -.06, .05), L=(-.3, -.42, 1.02), R=(lerp(.3, .75, g), lerp(-.42, -.1, g), lerp(1.02, 1.32, g)), e=1.4)
-def s7(t, l, d, u):
-    scene(*DECKS, 'BOAT', 'ROPES', 'BOAT_P', 'CROWD'); deck(t); boat(.18, .1 * math.exp(-max(0, t - E(7) + .45) * 4) * math.sin(max(0, t - E(7) + .45) * 14)); [act(CR[j], t, None, 20 + j, loc=p, rz=face(p, cam.location), smile=-.3, brow=(1.2, -.5), mouth=dict(open=.4 * ss(u, .5, .7), smile=-.3, wide=.11)) for j, p in ((0, (-1.3, 2.6, 0)), (3, (-.75, 3.6, 0)))]; [CR[j].pose(loc=(0, -30, 0), t=t) for j in (1, 2, 4)]
-    g = W(7, 'Yeah') - .1; a = ss(t, g, g + .35); b = cl((t - g - .35) / .75); p = Vector((.12, 1.5, 0)).lerp(Vector((.45, 1.35, .35)), a); q = p.lerp(Vector((3.3, 2.7, .55)), b) + Vector((0, 0, 1.5 * 4 * b * (1 - b) * .75)); pov((-.35, .1, 1.62), Vector((.12, 2, 1.5)).lerp(Vector((3.0, 2.8, 1.5)), ss(b)), 22, .02 - .1 * a, t, f=4, dof=q + V(0, 0, 1.4))
-    fl = a > .3; act(LA, t, None, 30, loc=q, rz=face(q, cam.location) + b * 5.5, lid=-.0 if fl else .15, side=.5 * math.sin(b * pi), lean=-.4 * math.sin(b * pi), brow=(1.4, -.6) if fl else (.6, .3), mouth=dict(open=1. if fl else .1, smile=-.2, wide=.13), L=(-.6, -.2, 1.5 + .25 * math.sin(t * 25)) if fl else (-.3, -.42, 1.02), R=(.6, -.2, 1.5 - .25 * math.sin(t * 25)) if fl else (.3, -.42, 1.02), e=.5)
-    r = ss(l, .05, .4); f = 1 - b; hd = q + V(0, 0, .95)
-    if b < .25: [grip(h, Vector((-.35, .1, 1.1)).lerp(hd + V(h.sg * .24, -.22, 0), r), (.5, -h.sg * .5, h.sg * .3), .35, 1.7) for h in (HR, HL)]
-    else: [hnd(h, .2, -.22 - .3 * ss(b, .5, 1), -.62, (.8, h.sg * .3, -h.sg * .3), .15, t) for h in (HR, HL)]
 def inboat(t, z=.18, up=0.):
     LA.pose(loc=(BX[0] + .2, BX[1] + .6, z + .1), rz=face((BX[0], BX[1] + .6), cam.location), t=t, head=(0, -.3 * up, .1), brow=(.5, .9 - 1.5 * up), lid=.15, mouth=dict(open=.0, smile=-.8, wide=.1), L=(-.2, -.44, .98), R=(.2, -.44, 1.02) if up < .5 else (.5, -.3, 1.7 + .12 * math.sin(t * 9)))
-def s8(t, l, d, u):
-    m = W(8, "I'm") - .1; scene(*DECKS, 'BOAT', 'ROPES', 'BOAT_P', 'CROWD'); deck(t); boat(.18, .02 * math.sin(t * 1.4)); q = ss(t, m, m + .6); pov((-.3, .1 + .35 * u, 1.6), (lerp(3.3, 2.65, q), lerp(3.0, 1.2, q), lerp(1.1, .75, q)), lerp(21, 25, q), .02, t, f=6, dof=(2.6, 1, .8)); inboat(t)
-    for j, (x, y) in ((3, (-.3, 2.2)), (4, (.15, -1.0))): act(CR[j], t, None, 20 + j, loc=(BX[0] + x, BX[1] + y, .3 - .18), rz=face((BX[0] + x, BX[1] + y), cam.location), smile=-.3, brow=(.8, -.5), L=(-.15, -.42, 1.05), R=(.15, -.42, 1.05))
-    [CR[j].pose(loc=(0, -30, 0), t=t) for j in (0, 1, 2)]; c = .05 * math.sin(l * 16) * (1 - q); r = ss(t, W(8, 'charge') - .4, W(8, 'charge') - .1); hnd(HR, lerp(.07, .1, r) + c, lerp(-.3, -.2, r), -.62, (.35 + .1 * r, .3, -.5 + .4 * r), (.4, .4, .4, .4) if r < .5 else (.03, 1, 1, 1), t, thumb=.6); hnd(HL, .07 - c, -.31 - .3 * r, -.63, (.35, -.3, .5), .4, t)
-def s9(t, l, d, u):
-    w = W(9, 'Lower') - .12; scene(*DECKS, 'BOAT', 'ROPES', 'OFF', 'SAIL', 'BOAT_P'); deck(t); boat(.18 - .9 * ss(t, w + .3, E(9) + .5)); p = (.55, 1.55, 0); pov((-.4, .1, 1.6), (lerp(.75, 1.2, ss(t, w, w + .3)), 2.2, 1.45), 21, .03, t, f=4.5, dof=(.5, 1.6, 1.6)); inboat(t, BO.location.z)
-    a = ss(t, w - .1, w + .1); act(OF, t, 9, 7, loc=p, rz=face(p, cam.location) * .8 - .5 * (1 - a) + .3 * a, amp=1.35, lid=.05, brow=(.7, .6), smile=-.2, e=1.4, head=(-.45 * (1 - a) + .3 * a, 0, 0), look=(-.3 + .5 * a, 0), R=(lerp(.35, .55, a), -.3, lerp(1.0, 1.9, a) + .05 * math.sin(t * 12) * a), L=(lerp(-.72, -.45, a), -.35, lerp(1.35, 1.0, a)))
-    for j, c in enumerate(SA): h = ss(l, .55 + .28 * j, 1.35 + .28 * j); q = Vector((-.95 + .1 * j, 2.7 + .55 * j, 0)).lerp(Vector((BX[0] - .5 + .4 * j, BX[1] + 1.4 - 1.2 * j, BO.location.z + .3 - .1)), h) + V(0, 0, 1.6 * h * (1 - h)); act(c, t, None, 40 + j, loc=q, rz=lerp(face(q, cam.location), 1.2, ss(h, 0, .3) * (1 - ss(h, .8, 1))), smile=.6, brow=(.7, 0), bob=.04 * abs(math.sin(t * 9)) * (h > 0) * (h < 1))
-def s10(t, l, d, u):
-    scene(*DECKS, 'BOAT', 'ROPES', 'SAIL', 'BOAT_P', 'DOWNL'); deck(t); z = -2.2 - 3.0 * u; boat(z, .03 * math.sin(t * 2)); q = ss(l, 0, .45); pov((lerp(.4, 1.72, q), 1.9, lerp(1.6, 1.72, q)), (3.1, 2.75, z + .8), 21, -.06, t, f=8, dof=(3, 2.7, z + 1)); inboat(t, z, 1. if t > W(10, 'that') - .5 else 0.)
-    for j, c in enumerate(SA): p = (BX[0] - .35 + .3 * j, BX[1] + 1.9 - 1.75 * j - (.6 if j == 1 else 0), z + .2); act(c, t, None, 40 + j, loc=p, rz=face(p, cam.location), head=(0, -.45, 0), look=(0, .2), smile=.7, brow=(.8, 0), L=(-.35, -.3, 1.0), R=(.45, -.3, 1.75 + .1 * math.sin(t * 8 + j)) if j == 0 else (.35, -.3, 1.0))
-    r = ss(t, W(10, 'on') - .3, W(10, 'on')); hnd(HR, .17, lerp(-.7, -.16, r), -.66, (.15, .1, -.1), .18, t, spread=.12); hnd(HL, .2, -.36, -.6, (.2, -.1, .15), .7, t)
-def s11(t, l, d, u):
-    h = W(11, 'went') - .15; k = W(11, 'had') - .2; scene('CABIN', 'GLASS'); cabin(.0, bed=False); BLK.location = (-1.02, .62, .5); r = ss(t, k, k + .5); dr = ss(t, W(11, 'drink') + .1, W(11, 'drink') + .55); pov((-.55, .15, 1.38), Vector((.75, 1.9, 1.0)) + V(0, 0, 1.1 * dr), 22, .16 + .03 * math.sin(t * .9), t, f=4, dof=(.9, 1.2, .95))
-    DR_.rotation_euler = (0, 0, .25 + .2 * math.sin(t * 1.3)); COR.data.energy = 10; pr = ss(l, .15, .6) * (1 - ss(t, k - .1, k + .25)); hnd(HR, lerp(.13, .045, dr), lerp(lerp(-.3, -.19, r), -.05, dr), lerp(-.62, -.36, dr), (.35 + .75 * dr, .15, 1.25), .78, t); attach(GL, HR, (-.0, -.075, .06), (pi / 2 - .3 + .2 - .35, 0, -1.25) if 0 else (0, 0, 0)); m = cam.matrix_basis @ Matrix.Translation((lerp(.085, .0, dr), lerp(lerp(-.38, -.27, r), -.07, dr), lerp(-.62, -.33, dr))) @ Euler((.12 - 1.35 * dr * 0 + 1.05 * dr, 0, -.05)).to_matrix().to_4x4() @ Matrix.Rotation(-pi / 2, 4, 'X') @ Matrix.Rotation(0, 4, 'X'); GL.matrix_basis = m; GL.scale = (1.7, 1.7, 1.7)
-    hnd(HL, .2, -.42, -.62, (.1, -.2, .2), .6, t)
-def s12(t, l, d, u):
-    c, f, th, w = W(12, 'chairs') - .2, W(12, 'Chairs', 1) - .2, W(12, 'So') - .1, W(12, 'fifty') - .1
-    if t < f:
-        scene('PROM', 'SEA', 'CHAIR', 'NIGHT_L'); night(.6); s.view_settings.exposure = .95; q = ss(t, c - .1, c + .25); pov((-.3, -.9, 1.55), Vector((.1, 3, 1.3)).lerp(Vector((.75, .7, .45)), q), lerp(22, 27, q), .08, t, f=5, dof=(.7, .7, .5)); CHR.location = (.75, .75, .32); CHR.rotation_euler = (0, 0, 2.6); r = ss(t, c, c + .3); hnd(HR, .13, lerp(-.8, -.22, r), -.62, (.1, .1, -.1), (.03, .95, 1, 1), t, thumb=1.)
-        return
-    scene('PROM', 'SEA', 'CHAIR', 'FLOATERS', 'AIRCH', 'NIGHT_L'); night(.6); s.view_settings.exposure = .95; per = .62; k = int(max(0, t - th) / per); a = ((t - th) % per) / per if t > th else 0.; pov((0, .2 + (.12 * math.sin(a * pi) if t > th else 0), 1.72), (0, 6, -1.9 if t > th - .2 else .2), 20, .09, t, f=9, dof=(0, 1.6, 1.4), sh=1.6)
-    n = 3 + int(ss(t, th, E(12)) * 11); R_ = random.Random(8)
-    for i, o in enumerate(FC): x, y, z = R_.uniform(-3.6, 3.6), R_.uniform(3.6, 13), R_.uniform(0, 6); o.location = (x, y, -8 + .12 * math.sin(t * 1.6 + z)) if i < n else (0, 0, -90); o.rotation_euler = (.12 * math.sin(t * 1.3 + z), .15 * math.sin(t * 1.1 + z), z)
-    SEA0.location = (0, 0, 19.9)
-    if t < th: r = ss(t, f, f + .3); CHR.location = (0, 1.05, lerp(.3, 1.22, r)); CHR.rotation_euler = (.35, 0, pi)
-    else:
-        y = lerp(.75, 1.9, ss(a, .3, .75)); CHR.location = (0, y, lerp(.7, 1.35, ss(a, 0, .3))); CHR.rotation_euler = (.2 - .8 * ss(a, .5, 1), 0, pi)
-        for j, o in enumerate(AC): v = (a + j) * per; ok = k - j >= 1; o.location = (.35 * (-1) ** (k - j), 2.1 + 3.2 * v, 1.3 - 4.9 * v * v) if ok else (0, 0, -90); o.rotation_euler = (-.6 - 3.5 * v, 1.2 * v * (-1) ** (k - j), pi)
-    for h in (HR, HL): w_ = CHR.location + V(h.sg * .29, -.12, .03); grip(h, w_ if (t < th or a < .72) else Vector((h.sg * .3, 1.0, 1.15)), (.25, h.sg * .2, 0), .8 if t < th or a < .55 else .2)
-def s13(t, l, d, u):
-    h = W(13, 'massive') - .1; scene(*DECKS, 'CROWD', 'SAIL'); deck(t); fl = 1. if t < h or t > h + 1.0 else (.15 if math.sin(t * 43) > 0 else 1.); [setattr(o.data, 'energy', o.data.energy * fl) for o in DKL]; j = .05 * math.exp(-max(0, t - h) * 2.2) * (t > h)
-    pov((-.7 + j * math.sin(t * 60), -1.6 + .3 * u, 1.62 + j * math.cos(t * 51)), (lerp(.6, -.2, ss(t, h, h + .3)), 6, 1.0), 20, .06 + .12 * ss(t, h, h + .6), t, f=8, dof=(0, 3, 1.4), sh=1.5)
-    r = W(13, 'everybody') - .7
-    for n, (c, x, st) in enumerate(((CR[0], -1.5, 0), (SA[1], .5, .35), (CR[3], -.5, .6), (CR[2], .9, .95), (SA[2], -1.7, 1.15), (CR[4], .1, 1.4), (CR[1], -1.0, 1.7), (SA[0], .7, 2.0))):
-        y = 9.5 + st * 2.6 - 4.6 * max(0, t - r); ph = t * 13 + n * 1.7; y = y if t > r else 9.5 + st * 2.6; robe = c.robe; act(c, t, None, 60 + n, loc=(x + .12 * math.sin(ph * .5), y, 0), rz=.08 * math.sin(ph * .5), lean=.22, bob=.07 * abs(math.sin(ph)), brow=(1.3, -.8), lid=0., mouth=dict(open=.75, smile=-.3, wide=.12), L=(-.45, -.35 + .3 * math.sin(ph), 1.1), R=(.45, -.35 - .3 * math.sin(ph), 1.1), **({} if robe else dict(feet=[(-.16, -.3 * math.sin(ph), .14 * max(0, math.cos(ph))), (.16, .3 * math.sin(ph), .14 * max(0, -math.cos(ph)))])))
-    q = ss(t, h, h + .2); hnd(HR, .2, lerp(-.8, -.2, q), -.6, (.6, .3, -.2), .12, t, spread=.1); hnd(HL, .2, lerp(-.8, -.24, q), -.6, (.6, -.3, .2), .12, t, spread=.1)
-def s14(t, l, d, u):
-    a, b, c = W(14, 'rode') - .35, W(14, 'Like') - .15, W(14, 'I', 2) - .15; night(.6); s.view_settings.exposure = 1.2
-    if t < a:
-        scene(*STERN, 'STARS'); P = ship(16.5, .36); q = ss(l, .1, a - A(14) - .1); y = lerp(-226.3, -228.45, q); z = -14.3 + .75 * math.sin(q * pi); pov(P(.1, y, z), P(.1, -236, -19 - 6 * q), 20, .12 * math.sin(q * pi), t, f=9, dof=P(0, -228, -15), sh=1.4); [grip(h, P(h.sg * .4, -227.75, -14.84), (.15, h.sg * .2, 0), .95) for h in (HR, HL)]
-    elif t < c:
-        q = ss(t, a, c); scene(*STERN, 'CROWD'); P = ship(lerp(14, 1.6, q ** 1.4), .36 + .06 * q); pov(P(.05, -228.42, -14.3), P(0, lerp(-208, -214, q), -17), lerp(20, 18, q), -.05 + .03 * math.sin(t * 3), t, f=9, dof=P(0, -226, -15), sh=1.8); [grip(h, P(h.sg * .4, -227.72, -14.84), (.15, h.sg * .2, 0), .97) for h in (HR, HL)]
-        lights(1 if t < b else (.05 if (math.sin(t * 40) > .3 or t > b + .7) else 1)); [on_rail(CR[k], P, loc, t, 5 + k, z) for k, loc, z in ((0, (-1.5, -223.4, -16), 1.1), (3, (1.45, -221.5, -16), -.9), (2, (2.6, -217, -16), -1.2), (1, (-2.4, -216.5, -16), 1.0), (4, (.3, -213, -16), .1))]
-    else:
-        q = ss(t, c, c + .6); wet(t); scene('WATER', 'NIGHT_L', 'STARS2', 'BAKER'); pov((.25, -1.15, .62), (0, .9, .62), 24, .03, t, f=4, dof=(0, .7, .8)); act(BK, t, 14, 3, loc=(0, .75, -1.36 + wav(0, .75, t) + .13 + .5 * (1 - q) * -1), rz=-.1, head=(.1, .02, .05), look=(0, .3 * ss(t, W(14, 'hair') - .2, W(14, 'hair'))), lid=.08, brow=(1., .1), smile=.35, L=(-.75, -.3, 1.32 + .06 * math.sin(t * 4)), R=(lerp(.75, .3, ss(t, W(14, 'hair') - .35, W(14, 'hair'))), -.35, lerp(1.32, 2.0, ss(t, W(14, 'hair') - .35, W(14, 'hair')))))
 def wet(t, e=.55): night(e, '#0a2c52', '#2f7390'); s.view_settings.exposure = 1.15; water(t)
 def swimcam(t, tgt, z=.36, lens=21, roll=0., f=6, dof=None, y=0., sh=1.6): pov((0, y, z + wav(0, y, t)), tgt, lens, roll + .05 * math.sin(t * 1.1), t, f=f, dof=dof, sh=sh)
 def paddle(t, sp=3.2, k=1.):
@@ -257,40 +181,137 @@ def onhull_people(t, face_you=1., k=1.):
     for n, (c, x, dy, z) in enumerate(((SA[1], -1.5, .25, .22), (CR[0], -.75, .35, .4), (SA[2], .85, .3, .42), (CR[2], 1.65, .2, .2), (CR[1], .1, .6, .42))): p = (x, HY[0] + dy, HU.location.z + z - .06); act(c, t, None, 70 + n, loc=p, rz=face(p, cam.location) * .7, side=.07 * math.sin(t * 1.1 + n), lid=.3, brow=(.7, -.7), smile=-.5, L=(-.1, -.4, 1.1 + .012 * math.sin(t * 31)), R=(.1, -.42, 1.08 + .012 * math.sin(t * 29)))
 HY = [6.]
 WET = ('WATER', 'NIGHT_L', 'STARS2', 'MYVEST')
-def s15(t, l, d, u):
-    a, b = W(15, 'Most') - .15, W(15, 'I', 0) - .15; wet(t, .5); scene(*WET); g = ss(t, a, a + .5)
-    if t < a: swimcam(t, (0, 2.2, -.05), .42, 21, f=5, dof=(0, .7, .1)); myvest(); sh_ = .006 * math.sin(t * 38); [hnd(h, .13, -.2 + sh_, -.55, (.75, h.sg * .5, -h.sg * .5), .3, t) for h in (HR, HL)]
-    else: swimcam(t, (lerp(-9, 9, ss(u, .25, 1)), 30, 3.2), .34, 20, f=11, dof=(0, 20, 0)); myvest(); paddle(t, 2.4)
-def s16(t, l, d, u):
-    q = ss(u, .05, 1); HY[0] = lerp(8.5, 3.3, q); wet(t); scene(*WET, 'HULL', 'SAIL', 'CROWD'); swimcam(t, (0, HY[0], lerp(1.2, 1.15, q)), .36, 21, f=8, dof=(0, HY[0], 1)); onhull_people(t); SA[0].pose(loc=(0, -30, 0), t=t); [c.pose(loc=(0, -30, 0), t=t) for c in (CR[3], CR[4])]; paddle(t, 6.0, 1.3); myvest()
-def s17(t, l, d, u):
-    HY[0] = 2.5; wet(t); scene(*WET, 'HULL', 'SAIL', 'CROWD'); g = W(17, 'Get') - .1; p = ss(t, g, g + .2); swimcam(t, (0, HY[0], 1.62), .5, 20, -.06 * p, f=4.5, dof=(0, 1.6, 1.2), y=-.5 * ss(t, g + .1, E(17))); onhull_people(t); [c.pose(loc=(0, -30, 0), t=t) for c in (CR[3], CR[4], CR[1])]
-    q = (.05, HY[0] - .25, .12); act(SA[0], t, 17, 80, loc=q, rz=face(q, cam.location), lean=.3 + .12 * p, amp=1.6, lid=.0, brow=(.8, .9), smile=-.3, e=1.5, L=(-.42, -.45 - .25 * p, .95), R=(.36, -.5 - .3 * p, 1.0 + .1 * p)); r = 1 - p; [grip(h, V(h.sg * .4, 1.25, .33), (.1, 0, 0), .45) if t < g + .1 else hnd(h, .26, -.1, -.6, (.7, h.sg * .4, -h.sg * .3), .1, t, spread=.12) for h in (HR, HL)]
-def s18(t, l, d, u):
-    HY[0] = 3.2 + 4.5 * ss(u, 0, 1); k = W(18, 'well') - .2; wet(t, .5); scene(*WET, 'HULL', 'SAIL', 'CROWD'); q = ss(t, k, E(18)); swimcam(t, (0, HY[0], lerp(1.0, 3.4, q)), lerp(.36, .2, q), 21, .1 * q, f=8, dof=(0, HY[0], 1)); onhull_people(t); act(SA[0], t, None, 80, loc=(.05, HY[0] - .3, .3), rz=0, brow=(.3, .8), smile=-.5); [c.pose(loc=(0, -30, 0), t=t) for c in (CR[3], CR[4])]; paddle(t, lerp(2.6, 1.0, q), 1 - .6 * q); myvest()
 def lant(p, e=60): LN.location = p; LNL.location = Vector(p) + V(0, -.25, .35); LNL.rotation_euler = (Vector((0, .9, .5)) - LNL.location).to_track_quat('-Z', 'Y').to_euler(); LNL.data.energy = e
 def cook(t, i, y=1.35, x=.12, **k): p = (x, y + .55, -.62 + .03 * math.sin(t * 1.3)); kk = dict(lean=.38, lid=.05, brow=(1.1, -.6), smile=.1, L=(-.25, -.62, .72), R=(.42, -.3, .9)); kk.update(k); act(CK, t, i, 90, loc=p, rz=face(p, cam.location), **kk); noarm(CK, 0)
-def s19(t, l, d, u):
-    g = W(19, 'grabs') - .1; HY[0] = 2.6; wet(t, .5); scene(*WET, 'HULL', 'COOK', 'OTHERHAND'); q = ss(t, g, g + .12); swimcam(t, Vector((0, 3, 2.2)).lerp(Vector((.0, 1.5, .85)), ss(t, g - .35, g + .1)), .26, 23, .08 * (1 - q), f=5, dof=(0, .9, .5)); HU.location = (0, HY[0] + .55, .02); HU.rotation_euler = (0, .04 * math.sin(t), 1.35); cook(t, None, 1.75)
-    I_ = cam.matrix_basis.inverted(); r = ss(t, W(19, 'then') - .1, g); y = lerp(-.38, -.3, r) + .03 * math.exp(-max(0, t - g) * 6) * math.sin((t - g) * 30) * (t > g); HR.pose((.03, y, -.62), (.95, .15, .25), .35 + .5 * q, (.42, -.95, .1)); k = ss(t, g - .3, g); HK.pose((lerp(-.2, .03, k), lerp(-.2, y + .06, k), lerp(-.92, -.66, k)), (.35, pi, .25), .15 + .65 * q, I_ @ shoulder(CK, -1))
-def s20(t, l, d, u):
-    HY[0] = 2.4; wet(t); scene(*WET, 'HULL', 'COOK', 'OTHERHAND', 'LANT'); lant((-.75, 1.9, .55)); swimcam(t, (.12, 1.9, 1.12), .5, 25 + 3 * u, .03, f=3.2, dof=(.1, 1.1, 1.2)); HU.location = (0, HY[0] + .55, .02); HU.rotation_euler = (0, .04 * math.sin(t), 1.35); cook(t, 20, 1.45, lid=-.02, brow=(1.3, -.5), smile=.5 * ss(l, .5, 1.1), amp=1.15); hold_(t)
 def hold_(t): I_ = cam.matrix_basis.inverted(); HR.pose((.07, -.33 + .008 * math.sin(t * 5), -.62), (.75, .15, .2), .85, (.42, -.95, .1)); HK.pose((.055, -.27 + .008 * math.sin(t * 5), -.66), (.35, pi, .25), .8, I_ @ shoulder(CK, -1)); noarm(CK, 0)
+def s0(t, l, d, u):
+    e = W(0, 'and') - .12; night(.6); s.view_settings.exposure = 1.2; P = ship(17 - .5 * l, .33)
+    if t < e:
+        scene(*STERN, 'BAKER', 'STARS'); q = ss(l, 0, e - A(0)); pov(P(lerp(1.5, .8, q), lerp(-233.0, -231.5, q), lerp(-14.5, -14.85, q)), P(-.05, -228.2, lerp(-15.7, -15.0, q)), lerp(23, 25, q), .05, t, f=5, dof=P(0, -228.6, -14.8), sh=.8)
+        b = P(.0, -228.55, -16.15); act(BK, t, None, 3, loc=b, rz=.25, head=(.12, -.16, .06), look=(.15, .08 - .25 * ss(l, .1, .3) * (1 - ss(l, .75, .95))), lid=.02, brow=(1.0, -.5), smile=-.4, L=(-.52, .32, 1.12), R=(.52, .30, 1.12), Lr=(0, 0, 0), lean=.10 + .03 * math.sin(t * 2), jit=.004, feet=[(-.16, .06, 0), (.16, .06, 0)])
+    else:
+        scene(*STERN, 'CROWD', 'BUN'); q = ss(t, e, e + .5); pov(P(.05, -228.42, -14.35), P(0, lerp(-206, -214, q), -16.4), 20, -.05, t, f=9, dof=P(0, -226, -15)); r = lambda x: P(x, -227.72, -14.84)
+        grip(HL, r(-.42), (.15, .2, .1), .95); up = ss(t, W(0, 'came') - .3, W(0, 'came') + .1); hnd(HR, .13, lerp(-.75, -.2, up), -.62, (.55, .1, -.25), .55, t); attach(BUN, HR, (0, .085, -.06), (.3, 0, .4))
+        [on_rail(CR[k], P, loc, t, 5 + k, z) for k, loc, z in ((0, (-1.5, -223.4, -16), 1.1), (3, (1.45, -221.5, -16), -.9), (2, (2.6, -217, -16), -1.2), (1, (-2.4, -216.5, -16), 1.0), (4, (.3, -213, -16), .1))]
+def s1(t, l, d, u):
+    scene('CABIN', 'LID', *(['OFF'] if t > E(1) - .1 else [])); o = ss(t, E(1) - .12, E(1) + .05); cabin(o, lamp=.75); bedcam(t, .0, .32 - .2 * u, (.0, 2.6, 1.2)); k = 1 - .45 * ss(l, .3, .9) + .35 * math.exp(-((l - 1.6) * 4) ** 2) - .3 * ss(t, E(1) - .25, E(1)); eyelids(cl(k)); OF.pose(loc=(.35, 2.9 if o < .1 else 2.45, 0), t=t)
+def s2(t, l, d, u):
+    scene('CABIN', 'OFF'); cabin(1.); o = ss(l, .1, .28); cabin(o); z = ss(l, .1, .6); bedcam(t, .35 * z, .1 * (1 - z), (.22, 2.4, 1.4)); g = ss(t, W(2, 'lifeboats') - .5, W(2, 'lifeboats') - .2); w = math.sin(t * 9) * (1 - g)
+    off_door(t, 2, fr=W(2, 'get') - .05, amp=1.35, lid=.03, brow=(.9, .7), smile=-.2, lean=.12, R=(lerp(.5, .72, g), -.4, lerp(1.25, 1.75, g) + .06 * w), L=(-.46, -.1, 1.0), e=1.4)
+def s3(t, l, d, u):
+    scene('CABIN', 'OFF'); cabin(1.); bedcam(t, .35 + .3 * ss(u), 0, (.22, 2.4, 1.4)); off_door(t, None, lid=.1, brow=(.3, .9), smile=-.45, R=(.5, -.35, 1.2), L=(-.46, -.1, 1.0)); r = ss(l, .1, .4); hnd(HR, .15, lerp(-.6, -.26, r), -.6, (.9, .4, -.5), .22, t); hnd(HL, .15, lerp(-.6, -.28, r), -.6, (.9, -.4, .5), .22, t)
+def s4(t, l, d, u):
+    k = E(4) + 9; scene(*DECKS, 'BOAT', 'ROPES', 'CROWD', 'LOAVES', 'BOAT_P'); deck(t); boat(.18, .02 * math.sin(t)); st = .035 * abs(math.sin(l * 6.2)) * (1 - ss(t, W(4, 'nobody') - .3, W(4, 'nobody'))); y = lerp(-2.6, -1.1, ss(l, 0, W(4, 'nobody') - A(4))); pov((-.45, y, 1.58 + st), (lerp(2.6, .1, ss(t, W(4, 'nobody') - .7, W(4, 'nobody') - .1)), 3.2, 1.3), 21, .03, t, f=6, dof=(0, 2.2, 1.4))
+    [act(CR[j], t, None, 20 + j, loc=p, rz=face(p, cam.location) * .8 + z, head=(sh_ * .42 * math.sin(t * 7 + j) * ss(t, W(4, 'nobody') - .1, W(4, 'nobody') + .15), .0, 0), smile=-.35, brow=(.3, .4), L=L_, R=R_) for j, p, z, sh_, L_, R_ in ((0, (-1.35, 1.5, 0), 0, 1, (-.08, -.42, 1.02), (.1, -.44, .95)), (3, (-.35, 2.2, 0), 0, 1, None, (.14, -.42, 1.05)), (1, (.62, 1.55, 0), 0, 1, (-.4, -.35, .95), (.42, -.4, 1.2)), (4, (-1.1, 3.3, 0), .2, 1, None, None), (2, (.45, 3.5, 0), -.2, 1, None, (.42, -.38, 1.35)))]
+    LA.pose(loc=(0, -30, 0), t=t); LV.matrix_basis = cam.matrix_basis @ Matrix.Translation((.012 * NZ(t, 61), -.47 + .3 * st + .01 * NZ(t, 62), -.74)) @ Euler((-.9, 0, 0)).to_matrix().to_4x4(); hnd(HR, .25, -.44, -.62, (.2, .9, .5), .55, t); hnd(HL, .25, -.44, -.62, (.2, -.9, -.5), .55, t)
+def s5(t, l, d, u):
+    scene(*DECKS, 'BOAT', 'ROPES', 'BOAT_P', 'CROWD'); deck(t); boat(.18); pov((-.35, .1, 1.62), (.12, 2., 1.5), 23, .02, t, f=3.6, dof=(.1, 1.45, 1.6)); [act(CR[j], t, None, 20 + j, loc=p, rz=face(p, cam.location), smile=-.3, brow=(.6, -.3)) for j, p in ((0, (-1.3, 2.6, 0)), (3, (-.75, 3.6, 0)))]; [CR[j].pose(loc=(0, -30, 0), t=t) for j in (1, 2, 4)]
+    g = ss(t, W(5, 'that') - .15, W(5, 'that') + .1); p = (.12, 1.5, 0); act(LA, t, 5, 30, fr=W(5, "I'm") - .05, loc=p, rz=face(p, cam.location) + .1, amp=1.35, lid=.08, brow=(.9, .6 - .9 * g), smile=-.5, head=(.75 * g * (1 - ss(t, W(5, 'thing') + .1, W(5, 'thing') + .3)), -.06, .05), L=(-.3, -.42, 1.02), R=(lerp(.3, .75, g), lerp(-.42, -.1, g), lerp(1.02, 1.32, g)), e=1.4)
+def s6(t, l, d, u):
+    scene(*DECKS, 'BOAT', 'ROPES', 'BOAT_P', 'CROWD'); deck(t); boat(.18, .1 * math.exp(-max(0, t - E(6) + .45) * 4) * math.sin(max(0, t - E(6) + .45) * 14)); [act(CR[j], t, None, 20 + j, loc=p, rz=face(p, cam.location), smile=-.3, brow=(1.2, -.5), mouth=dict(open=.4 * ss(u, .5, .7), smile=-.3, wide=.11)) for j, p in ((0, (-1.3, 2.6, 0)), (3, (-.75, 3.6, 0)))]; [CR[j].pose(loc=(0, -30, 0), t=t) for j in (1, 2, 4)]
+    g = W(6, 'throw') - .3; a = ss(t, g, g + .35); b = cl((t - g - .35) / .75); p = Vector((.12, 1.5, 0)).lerp(Vector((.45, 1.35, .35)), a); q = p.lerp(Vector((3.3, 2.7, .55)), b) + Vector((0, 0, 1.5 * 4 * b * (1 - b) * .75)); pov((-.35, .1, 1.62), Vector((.12, 2, 1.5)).lerp(Vector((3.0, 2.8, 1.5)), ss(b)), 22, .02 - .1 * a, t, f=4, dof=q + V(0, 0, 1.4))
+    fl = a > .3; act(LA, t, None, 30, loc=q, rz=face(q, cam.location) + b * 5.5, lid=-.0 if fl else .15, side=.5 * math.sin(b * pi), lean=-.4 * math.sin(b * pi), brow=(1.4, -.6) if fl else (.6, .3), mouth=dict(open=1. if fl else .1, smile=-.2, wide=.13), L=(-.6, -.2, 1.5 + .25 * math.sin(t * 25)) if fl else (-.3, -.42, 1.02), R=(.6, -.2, 1.5 - .25 * math.sin(t * 25)) if fl else (.3, -.42, 1.02), e=.5)
+    r = ss(l, .1, .6); f = 1 - b; hd = q + V(0, 0, .95)
+    if b < .25: [grip(h, Vector((-.35, .1, 1.1)).lerp(hd + V(h.sg * .24, -.22, 0), r), (.5, -h.sg * .5, h.sg * .3), .35, 1.7) for h in (HR, HL)]
+    else: [hnd(h, .2, -.22 - .3 * ss(b, .5, 1), -.62, (.8, h.sg * .3, -h.sg * .3), .15, t) for h in (HR, HL)]
+def s7(t, l, d, u):
+    m = W(7, 'Boat') - .1; scene(*DECKS, 'BOAT', 'ROPES', 'BOAT_P', 'CROWD'); deck(t); boat(.18, .02 * math.sin(t * 1.4)); q = ss(t, m, m + .6); pov((-.3, .1 + .35 * u, 1.6), (lerp(3.3, 2.65, q), lerp(3.0, 1.2, q), lerp(1.1, .75, q)), lerp(21, 25, q), .02, t, f=6, dof=(2.6, 1, .8)); inboat(t)
+    for j, (x, y) in ((3, (-.3, 2.2)), (4, (.15, -1.0))): act(CR[j], t, None, 20 + j, loc=(BX[0] + x, BX[1] + y, .3 - .18), rz=face((BX[0] + x, BX[1] + y), cam.location), smile=-.3, brow=(.8, -.5), L=(-.15, -.42, 1.05), R=(.15, -.42, 1.05))
+    [CR[j].pose(loc=(0, -30, 0), t=t) for j in (0, 1, 2)]; c = .05 * math.sin(l * 16) * (1 - q); r = ss(t, W(7, 'meant') - .3, W(7, 'meant')); hnd(HR, lerp(.07, .1, r) + c, lerp(-.3, -.2, r), -.62, (.35 + .1 * r, .3, -.5 + .4 * r), (.4, .4, .4, .4) if r < .5 else (.03, 1, 1, 1), t, thumb=.6); hnd(HL, .07 - c, -.31 - .3 * r, -.63, (.35, -.3, .5), .4, t)
+def s9(t, l, d, u):
+    h = W(9, 'back') - .15; k = W(9, 'have') - .45; scene('CABIN', 'GLASS'); cabin(.0, bed=False); BLK.location = (-1.02, .62, .5); r = ss(t, k, k + .5); dr = ss(t, W(9, 'drink') - .05, W(9, 'drink') + .35); pov((-.55, .15, 1.38), Vector((.75, 1.9, 1.0)) + V(0, 0, 1.1 * dr), 22, .16 + .03 * math.sin(t * .9), t, f=4, dof=(.9, 1.2, .95))
+    DR_.rotation_euler = (0, 0, .25 + .2 * math.sin(t * 1.3)); COR.data.energy = 10; pr = ss(l, .15, .6) * (1 - ss(t, k - .1, k + .25)); hnd(HR, lerp(.13, .045, dr), lerp(lerp(-.3, -.19, r), -.05, dr), lerp(-.62, -.36, dr), (.35 + .75 * dr, .15, 1.25), .78, t); attach(GL, HR, (-.0, -.075, .06), (pi / 2 - .3 + .2 - .35, 0, -1.25) if 0 else (0, 0, 0)); m = cam.matrix_basis @ Matrix.Translation((lerp(.085, .0, dr), lerp(lerp(-.38, -.27, r), -.07, dr), lerp(-.62, -.33, dr))) @ Euler((.12 - 1.35 * dr * 0 + 1.05 * dr, 0, -.05)).to_matrix().to_4x4() @ Matrix.Rotation(-pi / 2, 4, 'X') @ Matrix.Rotation(0, 4, 'X'); GL.matrix_basis = m; GL.scale = (1.7, 1.7, 1.7)
+    hnd(HL, .2, -.42, -.62, (.1, -.2, .2), .6, t)
+def s12(t, l, d, u):
+    h = W(12, 'crack') - .1; scene(*DECKS, 'CROWD', 'SAIL'); deck(t); fl = 1. if t < h or t > h + 1.0 else (.15 if math.sin(t * 43) > 0 else 1.); [setattr(o.data, 'energy', o.data.energy * fl) for o in DKL]; j = .05 * math.exp(-max(0, t - h) * 2.2) * (t > h)
+    pov((-.7 + j * math.sin(t * 60), -1.6 + .3 * u, 1.62 + j * math.cos(t * 51)), (lerp(.6, -.2, ss(t, h, h + .3)), 6, 1.0), 20, .06 + .12 * ss(t, h, h + .6), t, f=8, dof=(0, 3, 1.4), sh=1.5)
+    r = W(12, 'crack') + .1
+    for n, (c, x, st) in enumerate(((CR[0], -1.5, 0), (SA[1], .5, .35), (CR[3], -.5, .6), (CR[2], .9, .95), (SA[2], -1.7, 1.15), (CR[4], .1, 1.4), (CR[1], -1.0, 1.7), (SA[0], .7, 2.0))):
+        y = 9.5 + st * 2.6 - 4.6 * max(0, t - r); ph = t * 13 + n * 1.7; y = y if t > r else 9.5 + st * 2.6; robe = c.robe; act(c, t, None, 60 + n, loc=(x + .12 * math.sin(ph * .5), y, 0), rz=.08 * math.sin(ph * .5), lean=.22, bob=.07 * abs(math.sin(ph)), brow=(1.3, -.8), lid=0., mouth=dict(open=.75, smile=-.3, wide=.12), L=(-.45, -.35 + .3 * math.sin(ph), 1.1), R=(.45, -.35 - .3 * math.sin(ph), 1.1), **({} if robe else dict(feet=[(-.16, -.3 * math.sin(ph), .14 * max(0, math.cos(ph))), (.16, .3 * math.sin(ph), .14 * max(0, -math.cos(ph)))])))
+    q = ss(t, h, h + .2); hnd(HR, .2, lerp(-.8, -.2, q), -.6, (.6, .3, -.2), .12, t, spread=.1); hnd(HL, .2, lerp(-.8, -.24, q), -.6, (.6, -.3, .2), .12, t, spread=.1)
+def s15(t, l, d, u):
+    a, b = W(15, 'Most') - .15, E(15); wet(t, .5); scene(*WET); g = ss(t, a, a + .5)
+    if t < a: swimcam(t, (0, 2.2, -.05), .42, 21, f=5, dof=(0, .7, .1)); myvest(); sh_ = .006 * math.sin(t * 38); [hnd(h, .13, -.2 + sh_, -.55, (.75, h.sg * .5, -h.sg * .5), .3, t) for h in (HR, HL)]
+    else: swimcam(t, (lerp(-9, 9, ss(u, .25, 1)), 30, 3.2), .34, 20, f=11, dof=(0, 20, 0)); myvest(); paddle(t, 2.4)
+def s20(t, l, d, u):
+    g = W(20, 'grabs') - .1; HY[0] = 2.6; wet(t, .5); scene(*WET, 'HULL', 'COOK', 'OTHERHAND'); q = ss(t, g, g + .12); swimcam(t, Vector((0, 3, 2.2)).lerp(Vector((.0, 1.5, .85)), ss(t, g - .35, g + .1)), .26, 23, .08 * (1 - q), f=5, dof=(0, .9, .5)); HU.location = (0, HY[0] + .55, .02); HU.rotation_euler = (0, .04 * math.sin(t), 1.35); cook(t, None, 1.75)
+    I_ = cam.matrix_basis.inverted(); r = ss(t, W(20, 'then') - .1, g); y = lerp(-.38, -.3, r) + .03 * math.exp(-max(0, t - g) * 6) * math.sin((t - g) * 30) * (t > g); HR.pose((.03, y, -.62), (.95, .15, .25), .35 + .5 * q, (.42, -.95, .1)); k = ss(t, g - .3, g); HK.pose((lerp(-.2, .03, k), lerp(-.2, y + .06, k), lerp(-.92, -.66, k)), (.35, pi, .25), .15 + .65 * q, I_ @ shoulder(CK, -1))
 def s21(t, l, d, u):
-    a = W(21, 'And') - .15; HY[0] = 2.4; wet(t)
+    HY[0] = 2.4; wet(t); scene(*WET, 'HULL', 'COOK', 'OTHERHAND', 'LANT'); lant((-.75, 1.9, .55)); swimcam(t, (.12, 1.9, 1.12), .5, 25 + 3 * u, .03, f=3.2, dof=(.1, 1.1, 1.2)); HU.location = (0, HY[0] + .55, .02); HU.rotation_euler = (0, .04 * math.sin(t), 1.35); cook(t, None, 1.45, lid=.0, brow=(1.2, -.5), smile=lerp(.1, 1., ss(l, .3, .7)), mouth=None if l < .35 else dict(open=.25, smile=1., wide=.16)); hold_(t)
+def s22(t, l, d, u):
+    if t > W(22, 'And', 1) - .1: return bakery(t, l, d, u, (t - W(22, 'live') + .15) / (E(23) - W(22, 'live')))
+    a = W(22, 'till') - .2; HY[0] = 2.4; wet(t)
     if t < a: scene(*WET, 'HULL', 'COOK', 'OTHERHAND', 'LANT'); lant((-.75, 1.9, .55)); swimcam(t, (.12, 1.9, 1.12), .5, 24, .03, f=3.2, dof=(.1, 1.1, 1.2)); HU.location = (0, HY[0] + .55, .02); HU.rotation_euler = (0, .04 * math.sin(t), 1.35); cook(t, None, 1.45, smile=1.0, brow=(.9, -.7), lid=.08, mouth=dict(open=.28, smile=1., wide=.17)); hold_(t)
     else:
-        q = ss(t, a, E(21)); scene(*WET, 'COOK', 'OTHERHAND', 'BOAT', 'SAIL', 'LANT', 'HULL'); BO.location = (1.2, lerp(9, 5.2, q), -.18 + .05 * math.sin(t * 1.5)); BO.rotation_euler = (0, .03 * math.sin(t * 1.2), .55); OAR.location = (0, 0, .5); OAR.rotation_euler = (0, 0, pi / 2); [act(c, t, None, 95 + j, loc=BO.location + V((-.55, .35, .1)[j], (-1.6, -.7, .8)[j], .05), rz=0, smile=.6, brow=(.7, -.2), R=(.5, -.35, 1.75) if j == 0 else None) for j, c in enumerate(SA)]
+        q = ss(t, a, W(22, 'live') - .1); scene(*WET, 'COOK', 'OTHERHAND', 'BOAT', 'SAIL', 'LANT', 'HULL'); BO.location = (1.2, lerp(9, 5.2, q), -.18 + .05 * math.sin(t * 1.5)); BO.rotation_euler = (0, .03 * math.sin(t * 1.2), .55); OAR.location = (0, 0, .5); OAR.rotation_euler = (0, 0, pi / 2); [act(c, t, None, 95 + j, loc=BO.location + V((-.55, .35, .1)[j], (-1.6, -.7, .8)[j], .05), rz=0, smile=.6, brow=(.7, -.2), R=(.5, -.35, 1.75) if j == 0 else None) for j, c in enumerate(SA)]
         lant(BO.location + V(-.3, -3.4, 1.0), 160); HU.location = (-2.6, 3.4, 0); HU.rotation_euler = (0, 0, .5); swimcam(t, (.35, 5, .95), .5, 21, .02, f=5, dof=(0, 2.5, 1)); cook(t, None, 1.75, -.62, lean=.1, rz=0, smile=.8, head=(-.5 * (1 - 0), 0, 0)) if 0 else act(CK, t, None, 90, loc=(-.55, 1.75, -.62), rz=face((-.72, 1.7), cam.location) + 1.1 * ss(q, .05, .3) * (1 - ss(q, .7, .9)), smile=.9, lid=.2, brow=(.9, -.4), L=(-.2, -.55, 1.15), R=(.3, -.5, 1.2)); hold_(t)
-def s22(t, l, d, u):
-    wet(t, .6); scene('WATER', 'NIGHT_L', 'STARS2', 'BUN', 'MYVEST'); swimcam(t, (0, 1.6, .05), .42, 24 + 6 * ss(u), 0, f=4, dof=(0, 1.0, .0)); BUN.location = (.02 + .05 * math.sin(t * .8), 1.0 - .12 * u, .035 + wav(0, 1, t)); BUN.rotation_euler = (.2 * math.sin(t * 1.6), .2 * math.sin(t * 1.3), .4 + .3 * t % 6 * .2); BUN.scale = (1.5, 1.5, 1.5); r = ss(l, .3, 1.2); hnd(HR, .12, lerp(-.6, -.24, r), -.62, (.1, .1, -.1), .2, t)
+def bakery(t, l, d, u, a=0.):
+    """forty-four years later: same face, white hair, bread"""
+    scene('CABIN', 'OLD', 'TABLE'); cabin(0., bed=False); HATP.location = (0, 0, -9); pov((.0, -.75 + .35 * ss(a), 1.5), (.12, 1.5, 1.22), 23, 0, t, f=4, dof=(.1, 1.2, 1.5), sh=.8); p = (.12, 1.35, 0); k = ss(t, A(23) - .1, A(23) + .3)
+    act(OB, t, None, 3, loc=p, rz=face(p, cam.location) * .6, lid=.2, brow=(.7, -.2), smile=.9, mouth=dict(open=.0 if k < .5 else .2, smile=.9, wide=.14), head=(0, .0, .06), L=(-.32, -.48, 1.08), R=(.3, -.5, lerp(1.08, 1.42, k))); BUN.matrix_basis = Matrix.Translation((0, 0, -50))
+def s23(t, l, d, u): bakery(t, l, d, u, (t - W(22, 'live') + .15) / (E(23) - W(22, 'live')))
+def n8a(t, l, d, u):
+    w = W(8, 'leave') - .3; scene(*DECKS, 'BOAT', 'ROPES', 'OFF', 'SAIL', 'BOAT_P'); deck(t); boat(.18 - .9 * ss(t, w + .3, E(8))); p = (.55, 1.55, 0); pov((-.4, .1, 1.6), (lerp(.75, 1.2, ss(t, w, w + .3)), 2.2, 1.45), 21, .03, t, f=4.5, dof=(.5, 1.6, 1.6)); inboat(t, BO.location.z)
+    a = ss(t, w - .1, w + .1); act(OF, t, None, 7, mouth=dict(open=.35 + .35 * abs(math.sin(t * 9)), smile=-.2, wide=.14), loc=p, rz=face(p, cam.location) * .8 - .5 * (1 - a) + .3 * a, amp=1.35, lid=.05, brow=(.7, .6), smile=-.2, e=1.4, head=(-.45 * (1 - a) + .3 * a, 0, 0), look=(-.3 + .5 * a, 0), R=(lerp(.35, .55, a), -.3, lerp(1.0, 1.9, a) + .05 * math.sin(t * 12) * a), L=(lerp(-.72, -.45, a), -.35, lerp(1.35, 1.0, a)))
+    for j, c in enumerate(SA): h = ss(l, .15 + .2 * j, .8 + .2 * j); q = Vector((-.95 + .1 * j, 2.7 + .55 * j, 0)).lerp(Vector((BX[0] - .5 + .4 * j, BX[1] + 1.4 - 1.2 * j, BO.location.z + .3 - .1)), h) + V(0, 0, 1.6 * h * (1 - h)); act(c, t, None, 40 + j, loc=q, rz=lerp(face(q, cam.location), 1.2, ss(h, 0, .3) * (1 - ss(h, .8, 1))), smile=.6, brow=(.7, 0), bob=.04 * abs(math.sin(t * 9)) * (h > 0) * (h < 1))
+def n8b(t, l, d, u):
+    scene(*DECKS, 'BOAT', 'ROPES', 'SAIL', 'BOAT_P', 'DOWNL'); deck(t); z = -2.2 - 3.0 * u; boat(z, .03 * math.sin(t * 2)); q = ss(l, 0, .45); pov((lerp(.4, 1.72, q), 1.9, lerp(1.6, 1.72, q)), (3.1, 2.75, z + .8), 21, -.06, t, f=8, dof=(3, 2.7, z + 1)); inboat(t, z, 1. if t > W(8, 'without') else 0.)
+    for j, c in enumerate(SA): p = (BX[0] - .35 + .3 * j, BX[1] + 1.9 - 1.75 * j - (.6 if j == 1 else 0), z + .2); act(c, t, None, 40 + j, loc=p, rz=face(p, cam.location), head=(0, -.45, 0), look=(0, .2), smile=.7, brow=(.8, 0), L=(-.35, -.3, 1.0), R=(.45, -.3, 1.75 + .1 * math.sin(t * 8 + j)) if j == 0 else (.35, -.3, 1.0))
+    r = ss(t, W(8, 'without') - .3, W(8, 'without')); hnd(HR, .17, lerp(-.7, -.16, r), -.66, (.15, .1, -.1), .18, t, spread=.12); hnd(HL, .2, -.36, -.6, (.2, -.1, .15), .7, t)
+def s8(t, l, d, u):
+    e = W(8, 'leave') - .05
+    if t < e: n8a(t, l, e - A(8), l / (e - A(8)))
+    else: n8b(t, t - e, E(8) - e, (t - e) / (E(8) - e))
+def chairs(t, l, d, u):
+    c, f, th = W(10, 'chairs') - .2, W(10, 'Chairs', 1) - .15, W(11, 'throw') - .35
+    if t < f:
+        scene('PROM', 'SEA', 'CHAIR', 'NIGHT_L'); night(.6); s.view_settings.exposure = .95; q = ss(t, c - .1, c + .25); pov((-.3, -.9, 1.55), Vector((.1, 3, 1.3)).lerp(Vector((.75, .7, .45)), q), lerp(22, 27, q), .08, t, f=5, dof=(.7, .7, .5)); CHR.location = (.75, .75, .32); CHR.rotation_euler = (0, 0, 2.6); r = ss(t, c, c + .3); hnd(HR, .13, lerp(-.8, -.22, r), -.62, (.1, .1, -.1), (.03, .95, 1, 1), t, thumb=1.)
+        return
+    scene('PROM', 'SEA', 'CHAIR', 'FLOATERS', 'AIRCH', 'NIGHT_L'); night(.6); s.view_settings.exposure = .95; per = .5; k = int(max(0, t - th) / per); a = ((t - th) % per) / per if t > th else 0.; pov((0, .2 + (.12 * math.sin(a * pi) if t > th else 0), 1.72), (0, 6, -1.9 if t > th - .2 else .2), 20, .09, t, f=9, dof=(0, 1.6, 1.4), sh=1.6)
+    n = 3 + int(ss(t, th, E(11)) * 11); R_ = random.Random(8)
+    for i, o in enumerate(FC): x, y, z = R_.uniform(-3.6, 3.6), R_.uniform(3.6, 13), R_.uniform(0, 6); o.location = (x, y, -8 + .12 * math.sin(t * 1.6 + z)) if i < n else (0, 0, -90); o.rotation_euler = (.12 * math.sin(t * 1.3 + z), .15 * math.sin(t * 1.1 + z), z)
+    SEA0.location = (0, 0, 19.9)
+    if t < th: r = ss(t, f, f + .3); CHR.location = (0, 1.05, lerp(.3, 1.22, r)); CHR.rotation_euler = (.35, 0, pi)
+    else:
+        y = lerp(.75, 1.9, ss(a, .3, .75)); CHR.location = (0, y, lerp(.7, 1.35, ss(a, 0, .3))); CHR.rotation_euler = (.2 - .8 * ss(a, .5, 1), 0, pi)
+        for j, o in enumerate(AC): v = (a + j) * per; ok = k - j >= 1; o.location = (.35 * (-1) ** (k - j), 2.1 + 3.2 * v, 1.3 - 4.9 * v * v) if ok else (0, 0, -90); o.rotation_euler = (-.6 - 3.5 * v, 1.2 * v * (-1) ** (k - j), pi)
+    for h in (HR, HL): w_ = CHR.location + V(h.sg * .29, -.12, .03); grip(h, w_ if (t < th or a < .72) else Vector((h.sg * .3, 1.0, 1.15)), (.25, h.sg * .2, 0), .8 if t < th or a < .55 else .2)
+s10 = s11 = chairs
+def s13(t, l, d, u):
+    a, b, c = W(13, 'ride') - .35, W(13, 'like') - .1, E(13); night(.6); s.view_settings.exposure = 1.2
+    if t < a:
+        scene(*STERN, 'STARS'); P = ship(16.5, .36); q = ss(l, .1, a - A(13) - .1); y = lerp(-226.3, -228.45, q); z = -14.3 + .75 * math.sin(q * pi); pov(P(.1, y, z), P(.1, -236, -19 - 6 * q), 20, .12 * math.sin(q * pi), t, f=9, dof=P(0, -228, -15), sh=1.4); [grip(h, P(h.sg * .4, -227.75, -14.84), (.15, h.sg * .2, 0), .95) for h in (HR, HL)]
+    else:
+        q = ss(t, a, c); scene(*STERN, 'CROWD'); P = ship(lerp(14, 1.6, q ** 1.4), .36 + .06 * q); pov(P(.05, -228.42, -14.3), P(0, lerp(-208, -214, q), -17), lerp(20, 18, q), -.05 + .03 * math.sin(t * 3), t, f=9, dof=P(0, -226, -15), sh=1.8); [grip(h, P(h.sg * .4, -227.72, -14.84), (.15, h.sg * .2, 0), .97) for h in (HR, HL)]
+        lights(1 if t < b else (.05 if (math.sin(t * 40) > .3 or t > b + .7) else 1)); [on_rail(CR[k], P, loc, t, 5 + k, z) for k, loc, z in ((0, (-1.5, -223.4, -16), 1.1), (3, (1.45, -221.5, -16), -.9), (2, (2.6, -217, -16), -1.2), (1, (-2.4, -216.5, -16), 1.0), (4, (.3, -213, -16), .1))]
+def s14(t, l, d, u):
+    if 1:
+        h_ = W(14, 'hair'); q = ss(l, 0, .5); wet(t); scene('WATER', 'NIGHT_L', 'STARS2', 'BAKER'); pov((.25, -1.15, .62), (0, .9, .62), 24, .03, t, f=4, dof=(0, .7, .8)); act(BK, t, None, 3, loc=(0, .75, -1.36 + wav(0, .75, t) + .13 + .5 * (1 - q) * -1), rz=-.1, head=(.1, .02, .05), look=(0, .3 * ss(t, h_ - .2, h_)), lid=.08, brow=(1., .1), smile=.35, L=(-.75, -.3, 1.32 + .06 * math.sin(t * 4)), R=(lerp(.75, .3, ss(t, h_ - .35, h_)), -.35, lerp(1.32, 2.0, ss(t, h_ - .35, h_))))
+def s16(t, l, d, u):
+    j = W(16, 'Just') - .12
+    wet(t, .58); scene('WATER', 'NIGHT_L', 'STARS2', 'BAKER')
+    if t < j: pov((.9, -2.4 + .3 * u, .75), (0, .9, .5), 24, .03, t, f=5, dof=(0, .7, .8))
+    else: pov((-1.1, -.7, .5), (0, .75, .72), 24, -.04, t, f=4, dof=(0, .7, .8))
+    p = t * 4.2; act(BK, t, None, 3, loc=(.05 * math.sin(t * .9), .75, -1.24 + wav(0, .75, t)), rz=.2 * math.sin(t * .7) if t < j else -.9, head=(.15 * math.sin(t * .8), -.1, .08 * math.sin(t * 1.4)), look=(.3 * math.sin(t * .9), .15), lid=.3, brow=(.5, 0), mouth=dict(open=.12 + .1 * max(0, math.sin(t * 5)), smile=.2, wide=.07), L=(-.72 + .1 * math.cos(p), -.35 + .2 * math.sin(p), 1.25), R=(.72 + .1 * math.cos(p), -.35 - .2 * math.sin(p), 1.25))
+def n17a(t, l, d, u):
+    q = ss(u, .05, 1); HY[0] = lerp(8.5, 3.3, q); wet(t); scene(*WET, 'HULL', 'SAIL', 'CROWD'); swimcam(t, (0, HY[0], lerp(1.2, 1.15, q)), .36, 21, f=8, dof=(0, HY[0], 1)); onhull_people(t); SA[0].pose(loc=(0, -30, 0), t=t); [c.pose(loc=(0, -30, 0), t=t) for c in (CR[3], CR[4])]; paddle(t, 6.0, 1.3); myvest()
+def n17b(t, l, d, u):
+    HY[0] = 2.5; wet(t); scene(*WET, 'HULL', 'SAIL', 'CROWD'); g = W(17, 'no') - .1; p = ss(t, g, g + .2); swimcam(t, (0, HY[0], 1.62), .5, 20, -.06 * p, f=4.5, dof=(0, 1.6, 1.2), y=-.5 * ss(t, g + .1, E(17))); onhull_people(t); [c.pose(loc=(0, -30, 0), t=t) for c in (CR[3], CR[4], CR[1])]
+    q = (.05, HY[0] - .25, .12); act(SA[0], t, 17, 80, fr=W(17, 'no') - .05, loc=q, rz=face(q, cam.location), lean=.3 + .12 * p, amp=1.6, lid=.0, brow=(.8, .9), smile=-.3, e=1.5, L=(-.42, -.45 - .25 * p, .95), R=(.36, -.5 - .3 * p, 1.0 + .1 * p)); r = 1 - p; [grip(h, V(h.sg * .4, 1.25, .33), (.1, 0, 0), .45) if t < g + .1 else hnd(h, .26, -.1, -.6, (.7, h.sg * .4, -h.sg * .3), .1, t, spread=.12) for h in (HR, HL)]
+def s17(t, l, d, u):
+    e = W(17, 'they') - .25
+    if t < e: n17a(t, l, e - A(17), l / (e - A(17)))
+    else: n17b(t, t - e, E(17) - e, (t - e) / (E(17) - e))
+def back2(t, l, d, u):
+    HY[0] = 3.2 + 4.5 * ss(t, A(18), E(19)); k = W(19, 'well') - .2; wet(t, .5); scene(*WET, 'HULL', 'SAIL', 'CROWD'); q = ss(t, k, E(19)); swimcam(t, (0, HY[0], lerp(1.0, 3.4, q)), lerp(.36, .2, q), 21, .1 * q, f=8, dof=(0, HY[0], 1)); onhull_people(t); act(SA[0], t, None, 80, loc=(.05, HY[0] - .3, .3), rz=0, brow=(.3, .8), smile=-.5); [c.pose(loc=(0, -30, 0), t=t) for c in (CR[3], CR[4])]; paddle(t, lerp(2.6, 1.0, q), 1 - .6 * q); myvest()
+s18 = s19 = back2
 # stars live in their own collections so near scenes stay clean
 for nm, h in (('STARS', 0), ('STARS2', 28)):
     use(nm); e_ = STR.children[0].copy(); COL[0].objects.link(e_); e_.parent = None; e_.location = (0, 0, h)
 [c.unlink(STR.children[0]) for c in list(STR.children[0].users_collection)] if False else setattr(STR.children[0], 'scale', (1, 1, 1))
 SEA0 = [o for o in bpy.data.collections['SEA'].objects if o.type == 'MESH'][0]
 L_ = len(TL); END = E(L_ - 1); CUT = [(A(i), globals()[f's{i}']) for i in range(L_)]
-SUB = [W(0, 'And') - .12, W(5, 'They') - .15, W(7, 'Yeah') + .5, W(8, "I'm") + .3, W(9, 'Lower') - .1, W(11, 'had') - .2, W(12, 'Chairs', 1) - .2, W(12, 'So') - .1, W(13, 'massive') + .6, W(14, 'rode') - .35, W(14, 'I', 2) - .15, W(15, 'Most') - .1, W(19, 'grabs') - .1, W(21, 'And') - .1]
+SUB = [W(0, 'and') - .12, W(5, 'One'), W(6, 'throw') + .3, W(7, 'Boat') + .3, W(8, 'leave'), W(9, 'have') - .2, W(10, 'Chairs', 1) - .2, W(12, 'crack') + .5, W(13, 'ride') - .35, W(15, 'Most') - .1, W(16, 'Just') - .1, W(17, 'they') - .2, W(20, 'grabs') - .1, W(22, 'till'), W(22, 'live')]
 lights(1); BUN.scale = (1, 1, 1); RESET = freeze()
 def frame(f):
     RESET(); s.view_settings.exposure = 1.; lights(1); SHAKE[0] = 0.; [setattr(o.data, 'energy', o.data.energy) for o in DKL]

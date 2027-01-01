@@ -1,23 +1,24 @@
-Y|So... I'm hanging off the back of the Titanic. And I only came here to make bread.
-Y|Couple of hours ago, I was fast asleep.
-O|Baker! Get the bread up to the lifeboats. All of it!
-Y|What d'you mean, lifeboats?
-O|Just move!
-Y|So I get up there, right, and nobody will get in. They all think the ship's safer.
-W|I am not getting in that little thing!
-Y|Sorry, love. Yeah, you are.
-Y|And then it's my turn. I'm meant to be in charge of boat ten.
-O|You three, take this one. Lower away!
-Y|Hang on... that was my boat.
-Y|So I did what anyone would do. I went back to my room, and I had a drink.
-Y|And I'm sat there, and I thought... chairs. Chairs float. So I threw about fifty of them out the window.
-Y|Then there's this massive crack, and everybody starts running.
-Y|So I climbed over the rail, and I just... rode it down. Like a lift. I barely got my hair wet.
-Y|But that water's below freezing. Most people were gone in half an hour. I was in it for two.
-Y|And then I see a boat. It's upside down, there's men stood all over it. So I swim up...
-M|There's no room! Get off!
-Y|And they push me back in. And I thought, well, that's it then.
-Y|And then somebody grabs my hand.
-K|Baker? Is that you?
-Y|It's the cook. From my own kitchen. And he held on to me till a lifeboat came.
-Y|And I only came here to make bread.
+Y|You're hanging off the back of the Titanic, and you only came here to make bread.
+Y|Couple of hours ago, you're in bed. You're the baker. Life's good.
+Y|Then the door goes, and there's an officer. He goes, get the bread up to the lifeboats!
+Y|And you go... what lifeboats?
+Y|So you run up there with fifty loaves of bread, and nobody will get in the boats.
+Y|They think the ship's safer. One woman goes, I'm not getting in that little thing!
+Y|So you pick her up, and you throw her in.
+Y|Then it's your turn. Boat ten. You're meant to be in charge of it.
+Y|And three sailors just get in, and leave without you.
+Y|So you do what anyone would do. You go back to your room, and you have a drink.
+Y|And then you think... chairs. Chairs float.
+Y|So you throw fifty deck chairs out the window. On your own.
+Y|Then the whole ship goes crack, and everybody runs for it.
+Y|And you just climb over the rail, hold on, and ride the Titanic down like a lift.
+Y|You step off at the bottom. Your hair's not even wet.
+Y|But the water's minus two. Most people last about half an hour.
+Y|You're in it for two hours. Just paddling about.
+Y|Then you see a boat. It's upside down, but it's a boat. So you swim over, and they go, no room, mate!
+Y|And they push you back in.
+Y|So now you're thinking, well, that's me done.
+Y|And then a hand grabs yours. You look up...
+Y|and it's your mate from the kitchen.
+Y|And he holds on to you till a lifeboat comes. And you live for another forty-four years.
+Y|Still making bread.
