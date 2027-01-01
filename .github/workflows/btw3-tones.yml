@@ -1,0 +1,40 @@
+name: btw3-tones
+on:
+  push:
+    branches: [claude/project-thread-xsp2qm]
+    paths: ["btw3/plane/tones.json"]
+permissions:
+  contents: write
+jobs:
+  v:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix: { t: [0,1,2,3,4,5,6,7,8,9,10,11,12,13] }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: btw3 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install -q setuptools chatterbox-tts --extra-index-url https://download.pytorch.org/whl/cpu
+      - run: python btw3/plane/say.py make ${{ matrix.t }} 14
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: { name: "t${{ matrix.t }}", path: out }
+  collect:
+    needs: v
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: btw3 }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - uses: actions/download-artifact@v4
+        with: { path: btw3/plane/takes, merge-multiple: true }
+      - run: pip install -q faster-whisper soundfile scipy && python btw3/plane/say.py words btw3/plane/takes || true
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --sparse btw3/plane/takes && git commit -m "Plane voice takes [skip ci]" && git pull --rebase && git push

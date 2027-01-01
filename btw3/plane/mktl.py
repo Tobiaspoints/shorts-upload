@@ -1,6 +1,6 @@
 """Cut the pauses, quicken, and carry the word timings along. usage: mktl.py voice.mp3 words.json lines.txt"""
 import sys,json,subprocess,re,numpy as np,soundfile as sf
-src,wj,lt=sys.argv[1:4]; SP=1.12; MP=.16
+src,wj,lt=sys.argv[1:4]; SP=1.091; MP=.16
 subprocess.run(['ffmpeg','-v','error','-y','-i',src,'-ac','1','-ar','48000','/tmp/t.wav'],check=True); x,sr=sf.read('/tmp/t.wav'); h=480
 e=np.array([np.sqrt(np.mean(x[k:k+h]**2)) for k in range(0,len(x)-h,h)]); q=e<max(e)*.02; out=[]; A=[(0,0)]; k=0; n0=0
 while k<len(q):
