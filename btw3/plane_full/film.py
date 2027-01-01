@@ -197,7 +197,7 @@ def nose(u): return 24 * (1 - (1 - min(1, u / .62)) ** 2)
 def p18d(t, l, d, u):   # sliding on its nose towards everyone, and it stops
     sky(1.2); scene('TRACK', 'PLANE', 'PUFF', 'CROWD', 'OUT'); y = 17.6 - nose(u) + 0; m = u < .6; plane(0, y, 0, .2, .0, nose=1); ny = y - 11; SHAKE[0] = .07 * (1 - ss(u, .3, .62))
     if m: sparks(t, (0, ny, .15)); puffs(t, t - .5, (0, ny + 2, .2), 12, 1.0, 0, 3.)
-    for i, (c, x, yy, rz, z) in enumerate(CRW): stand(c, t, 60 + i, x + (0 if i < 16 else 1.5 * (1 if x > -.3 else -1)), yy, rz, z, pop=1.3, e=.2, brow=(1.3, -.5), smile=-.4)
+    for i, (c, x, yy, rz, z) in enumerate(CRW): stand(c, t, 60 + i, x + (0 if i < 16 else (1.5 if x > -.3 else -.7)), yy, rz, z, pop=1.3, e=.2, brow=(1.3, -.5), smile=-.4)
     pov((lerp(2.6, 1.6, u), -25.5, lerp(2.5, 2.1, u)), (-.3, -12, 2.5), 24, 0, t, f=20, hand=.02)
 def p19(t, l, d, u):   # everyone is fine
     sky(1.2); scene('TRACK', 'PLANE', 'CROWD', 'KIDS', 'OUT'); plane(0, -6.4, 0, .2, nose=1); k = ss(u, .25, .4)
