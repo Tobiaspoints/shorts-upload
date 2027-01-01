@@ -94,7 +94,8 @@ def onhull(s_):  # arc length from the very end of the stern -> point and outwar
 box((1.7, .16, 13), (0, -227.95, -23.55), BLACK, SH, bev=0); box((1.7, .16, .95), (0, -227.95, -16.5), WHITE, SH, bev=0)
 for y1, w, z0, z1 in ((-186, 13.6, -16, -12.8), (-178, 13.2, -12.8, -9.6), (-170, 12.6, -9.6, -6.4), (-160, 8.5, -6.4, -4.2)): quads([(x, y1 - .08, (z0 + z1) / 2 + .1) for x in [-w + 1.3 + 1.7 * j for j in range(int((2 * w - 1.6) / 1.7))]], 'y', .5, .62); o_ = area((0, y1 - 5, z1 + 2.5), (0, y1, z0 + 1), 900, 6, '#ffc67a'); o_.parent = SH; SHL.append((o_, 900))
 for wd2, z, sz in (('TITANIC', -17.75, 1.05), ('LIVERPOOL', -18.75, .62)):
-    for i, ch in enumerate(wd2): (x, y), an = onhull((i - (len(wd2) - 1) / 2) * sz * .86); text(ch, (x + .1 * math.sin(an), y - .1 * math.cos(an) - .03, z), mat('#f7dd9a', .4, 1.2), sz, SH, (pi / 2, 0, an), ext=.03)
+    wt = [{'I': .45, 'L': .8, 'E': .82, 'T': .92, 'R': .95, 'P': .9, 'O': 1.15}.get(c, 1.) for c in wd2]; ct = [sum(wt[:i]) + wt[i] / 2 - sum(wt) / 2 for i in range(len(wt))]
+    for i, ch in enumerate(wd2): (x, y), an = onhull(ct[i] * sz * .9); text(ch, (x + .1 * math.sin(an), y - .1 * math.cos(an) - .03, z), mat('#f7dd9a', .4, 1.2), sz, SH, (pi / 2, 0, an), ext=.03)
 for loc, tgt, e, sz, c in (((0, -200, -9), (0, -224, -15.5), 900, 4, '#ffcb80'), ((2.6, -233, -12.6), (0, -228, -15), 330, 1.4, '#ffd9a0'), ((-6, -234, -13), (0, -228, -16), 420, 3, '#8fc4ff')): o_ = area(loc, tgt, e, sz, c); o_.parent = SH; SHL.append((o_, e))
 cyl(.09, 3.2, (0, -219, -14.4), WHITE, SH, bev=0); LMP2 = ball(.16, (0, -219, -12.7), mat('#ffe0a0', .3, 9), SH); [box((1.8, .5, .45), (x, -210, -15.7), mat('#a8713a', .6), SH, bev=.04) for x in (-3, 3)]
 def ship(h, th, roll=0.):
@@ -167,8 +168,8 @@ def on_rail(c, P, loc, t, sd, rz=0.):  # someone clinging on
 def s0(t, l, d, u):
     e = W(0, 'And') - .12; night(.6); s.view_settings.exposure = 1.2; P = ship(17 - .5 * l, .33)
     if t < e:
-        scene(*STERN, 'BAKER', 'STARS'); q = ss(l, 0, e - A(0)); pov(P(lerp(1.5, .8, q), lerp(-233.0, -231.5, q), lerp(-14.1, -14.6, q)), P(-.05, -228.2, lerp(-15.7, -15.0, q)), lerp(23, 25, q), .05, t, f=5, dof=P(0, -228.6, -14.8), sh=.8)
-        b = P(.0, -228.55, -16.15); act(BK, t, 0, 3, loc=b, rz=.25, head=(.12, .02, .06), look=(.15, -.02 - .25 * ss(l, .1, .3) * (1 - ss(l, .75, .95))), lid=.02, brow=(1.0, -.5), smile=-.25, L=(-.52, .32, 1.12), R=(.52, .30, 1.12), Lr=(0, 0, 0), lean=.10 + .03 * math.sin(t * 2), jit=.004, feet=[(-.16, .06, 0), (.16, .06, 0)])
+        scene(*STERN, 'BAKER', 'STARS'); q = ss(l, 0, e - A(0)); pov(P(lerp(1.5, .8, q), lerp(-233.0, -231.5, q), lerp(-14.5, -14.85, q)), P(-.05, -228.2, lerp(-15.7, -15.0, q)), lerp(23, 25, q), .05, t, f=5, dof=P(0, -228.6, -14.8), sh=.8)
+        b = P(.0, -228.55, -16.15); act(BK, t, 0, 3, loc=b, rz=.25, head=(.12, -.16, .06), look=(.15, .08 - .25 * ss(l, .1, .3) * (1 - ss(l, .75, .95))), lid=.02, brow=(1.0, -.5), smile=-.25, L=(-.52, .32, 1.12), R=(.52, .30, 1.12), Lr=(0, 0, 0), lean=.10 + .03 * math.sin(t * 2), jit=.004, feet=[(-.16, .06, 0), (.16, .06, 0)])
     else:
         scene(*STERN, 'CROWD', 'BUN'); q = ss(t, e, e + .5); pov(P(.05, -228.42, -14.35), P(0, lerp(-206, -214, q), -16.4), 20, -.05, t, f=9, dof=P(0, -226, -15)); r = lambda x: P(x, -227.72, -14.84)
         grip(HL, r(-.42), (.15, .2, .1), .95); up = ss(t, W(0, 'came') - .3, W(0, 'came') + .1); hnd(HR, .13, lerp(-.75, -.2, up), -.62, (.55, .1, -.25), .55, t); attach(BUN, HR, (0, .085, -.06), (.3, 0, .4))
@@ -270,8 +271,8 @@ def s18(t, l, d, u):
 def lant(p, e=60): LN.location = p; LNL.location = Vector(p) + V(0, -.25, .35); LNL.rotation_euler = (Vector((0, .9, .5)) - LNL.location).to_track_quat('-Z', 'Y').to_euler(); LNL.data.energy = e
 def cook(t, i, y=1.35, x=.12, **k): p = (x, y + .55, -.62 + .03 * math.sin(t * 1.3)); kk = dict(lean=.38, lid=.05, brow=(1.1, -.6), smile=.1, L=(-.25, -.62, .72), R=(.42, -.3, .9)); kk.update(k); act(CK, t, i, 90, loc=p, rz=face(p, cam.location), **kk); noarm(CK, 0)
 def s19(t, l, d, u):
-    g = W(19, 'grabs') - .1; HY[0] = 2.6; wet(t, .5); scene(*WET, 'HULL', 'COOK', 'OTHERHAND'); q = ss(t, g, g + .12); swimcam(t, Vector((0, 3, 2.2)).lerp(Vector((.0, 1.3, .55)), ss(t, g - .35, g + .1)), .26, 23, .08 * (1 - q), f=5, dof=(0, .9, .5)); HU.location = (0, HY[0] + .55, .02); HU.rotation_euler = (0, .04 * math.sin(t), 1.35); cook(t, None, 1.75)
-    I_ = cam.matrix_basis.inverted(); r = ss(t, W(19, 'then') - .1, g); y = lerp(-.38, -.3, r) + .03 * math.exp(-max(0, t - g) * 6) * math.sin((t - g) * 30) * (t > g); HR.pose((.03, y, -.62), (.95, .15, .25), .35 + .5 * q, (.42, -.95, .1)); k = ss(t, g - .3, g); HK.pose((lerp(-.16, .03, k), lerp(-.06, y + .06, k), lerp(-.98, -.66, k)), (.35, pi, .25), .15 + .65 * q, I_ @ shoulder(CK, -1))
+    g = W(19, 'grabs') - .1; HY[0] = 2.6; wet(t, .5); scene(*WET, 'HULL', 'COOK', 'OTHERHAND'); q = ss(t, g, g + .12); swimcam(t, Vector((0, 3, 2.2)).lerp(Vector((.0, 1.5, .85)), ss(t, g - .35, g + .1)), .26, 23, .08 * (1 - q), f=5, dof=(0, .9, .5)); HU.location = (0, HY[0] + .55, .02); HU.rotation_euler = (0, .04 * math.sin(t), 1.35); cook(t, None, 1.75)
+    I_ = cam.matrix_basis.inverted(); r = ss(t, W(19, 'then') - .1, g); y = lerp(-.38, -.3, r) + .03 * math.exp(-max(0, t - g) * 6) * math.sin((t - g) * 30) * (t > g); HR.pose((.03, y, -.62), (.95, .15, .25), .35 + .5 * q, (.42, -.95, .1)); k = ss(t, g - .3, g); HK.pose((lerp(-.2, .03, k), lerp(-.2, y + .06, k), lerp(-.92, -.66, k)), (.35, pi, .25), .15 + .65 * q, I_ @ shoulder(CK, -1))
 def s20(t, l, d, u):
     HY[0] = 2.4; wet(t); scene(*WET, 'HULL', 'COOK', 'OTHERHAND', 'LANT'); lant((-.75, 1.9, .55)); swimcam(t, (.12, 1.9, 1.12), .5, 25 + 3 * u, .03, f=3.2, dof=(.1, 1.1, 1.2)); HU.location = (0, HY[0] + .55, .02); HU.rotation_euler = (0, .04 * math.sin(t), 1.35); cook(t, 20, 1.45, lid=-.02, brow=(1.3, -.5), smile=.5 * ss(l, .5, 1.1), amp=1.15); hold_(t)
 def hold_(t): I_ = cam.matrix_basis.inverted(); HR.pose((.07, -.33 + .008 * math.sin(t * 5), -.62), (.75, .15, .2), .85, (.42, -.95, .1)); HK.pose((.055, -.27 + .008 * math.sin(t * 5), -.66), (.35, pi, .25), .8, I_ @ shoulder(CK, -1)); noarm(CK, 0)
