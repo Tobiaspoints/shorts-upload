@@ -1,0 +1,44 @@
+name: btw3-fill
+# a render part died: draw its frames again in small pieces and join them with the parts that worked. fill-queue.txt: "slug run_id dead_part"
+on:
+  push:
+    branches: [claude/project-thread-xsp2qm]
+    paths: ["btw3/fill-queue.txt"]
+permissions:
+  contents: write
+  actions: read
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix: { shard: [0,1,2,3,4,5,6,7,8,9,10,11] }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13" }
+      - run: sudo apt-get update -q && sudo apt-get install -y -q libxi6 libxxf86vm1 libxfixes3 libxrender1 libsm6 libxkbcommon0 libgl1 libegl1 && pip install -q bpy
+      - run: read S R D < btw3/fill-queue.txt; python btw3/$S/film.py btw3/$S/tl.json out $(seq $D 19 2148 | awk 'NR%12==${{ matrix.shard }}' | paste -sd,) 80 12 | grep -v Fra | tail -3; ls out | wc -l
+      - uses: actions/upload-artifact@v4
+        with: { name: "g${{ matrix.shard }}", path: out, compression-level: 0 }
+  collect:
+    needs: render
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env: { GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: tmp, merge-multiple: true }
+      - run: |
+          read S R D < btw3/fill-queue.txt; echo "R=$R" >> $GITHUB_ENV
+          for k in $(seq 100); do n=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$R/artifacts?per_page=100" --jq '[.artifacts[].name|select(startswith("f"))]|unique|length'); echo $n parts; [ "$n" -ge 18 ] && break; sleep 30; done
+      - uses: actions/download-artifact@v4
+        with: { path: tmp, merge-multiple: true, pattern: "f*", run-id: "${{ env.R }}", github-token: "${{ github.token }}" }
+      - run: |
+          read S R D < btw3/fill-queue.txt; sudo apt-get update -q; sudo apt-get install -y -q ffmpeg
+          for i in $(seq 0 2148); do [ -f tmp/$(printf %05d $i).png ] || { echo missing $i; M=1; }; done; [ -z "$M" ]
+          ffmpeg -v error -framerate 24 -i tmp/%05d.png -frames:v 2149 -c:v libx264 -preset slow -crf 14 -pix_fmt yuv420p btw3/$S/clean.mp4; ls -la btw3/$S/clean.mp4
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add btw3/$S/clean.mp4 && git commit -m "BTW render, filled in [skip ci]"; for k in 1 2 3 4 5; do git pull --rebase origin claude/project-thread-xsp2qm && git push origin HEAD:claude/project-thread-xsp2qm && exit 0; sleep 5; done; exit 1
