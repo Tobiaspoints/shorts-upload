@@ -1,0 +1,29 @@
+name: btw3-collect
+on:
+  push:
+    branches: [claude/project-thread-xsp2qm]
+    paths: ["btw3/voices/collect.txt"]
+permissions: { contents: write, actions: read }
+jobs:
+  c:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env: { GH_TOKEN: "${{ github.token }}" }
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: btw3/voices }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: pip install -q faster-whisper soundfile numpy
+      # collect.txt lines: <run id> <artifact count> <folder>
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          while read r n d; do
+            for i in $(seq 60); do [ "$(gh api repos/$GITHUB_REPOSITORY/actions/runs/$r/artifacts --jq .total_count)" -ge $n ] && break; sleep 15; done
+            rm -rf tmp; mkdir tmp; gh run download $r -D tmpd -R $GITHUB_REPOSITORY; find tmpd -type f -exec cp {} tmp/ \; ; rm -rf tmpd
+            python btw3/voices/words.py tmp || true
+            mkdir -p btw3/voices/$d; cp tmp/* btw3/voices/$d/
+            git add --sparse btw3/voices/$d; git commit -qm "Voice samples $d [skip ci]"
+            for i in 1 2 3 4 5; do git pull -q --rebase && git push -q && break; sleep $((i*4)); done
+          done < btw3/voices/collect.txt

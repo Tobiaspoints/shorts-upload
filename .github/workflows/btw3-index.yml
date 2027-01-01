@@ -36,7 +36,7 @@ jobs:
         with: { path: tmp, merge-multiple: true }
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
-      - run: pip install -q faster-whisper && python btw3/voices/words.py tmp
+      - run: pip install -q faster-whisper soundfile numpy && python btw3/voices/words.py tmp
       - run: |
           mkdir -p btw3/voices/r5; cp tmp/* btw3/voices/r5/
           git config user.name "github-actions[bot]"
